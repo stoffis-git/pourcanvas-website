@@ -4,6 +4,7 @@ import type { FinishInputs } from "@/lib/tools/finish";
 import type { FinishId } from "@/lib/tools/data/finish";
 import type { PoolDeckInputs } from "@/lib/tools/poolDeck";
 import type { SvpInputs } from "@/lib/tools/stampedVsPavers";
+import type { ColorInputs } from "@/lib/tools/stampedColor";
 
 export type Pillar = "patio" | "driveway" | "walkway";
 
@@ -139,7 +140,7 @@ export type PavingView = "cost" | "pavers" | "base" | "sand" | "poly" | "flagsto
 
 export interface ToolConfig {
   slug: string;
-  engine: "paving" | "finish" | "pool-deck" | "stamped-vs-pavers";
+  engine: "paving" | "finish" | "pool-deck" | "stamped-vs-pavers" | "stamped-color";
   category: "paving" | "finish";
   /** <title>, no site suffix (guide §3). */
   title: string;
@@ -156,6 +157,7 @@ export interface ToolConfig {
   finishDefaults?: Partial<FinishInputs>;
   poolDeckDefaults?: Partial<PoolDeckInputs>;
   svpDefaults?: Partial<SvpInputs>;
+  colorDefaults?: Partial<ColorInputs>;
   tips: string[];
   sections: ArticleSection[];
   faqs: FAQ[];

@@ -66,6 +66,27 @@ import {
   STAMPED_SLAB_IN,
   PAVER_THICKNESS,
 } from "@/lib/tools/data/lifetime";
+import {
+  BASE_FAMILIES,
+  CHIPS,
+  COLOR_SOURCES,
+  COLOR_WORK_TEMP_F,
+  CONTRAST_SOURCES,
+  DEG_F_PER_SR_POINT,
+  DOCUMENTED_COMBOS,
+  FADE_SOURCES,
+  HARDENER_SQFT_PER_BUCKET,
+  HARMONY_SOURCES,
+  PEAK_PAVEMENT_F,
+  PIGMENT_LOADING_PCT,
+  RELEASE_SQFT_PER_BUCKET,
+  RESEAL_YEARS,
+  SECONDARY_SHARE,
+  SYSTEM_LABELS,
+  SYSTEM_SOURCES,
+  TEXTURE_SHARE,
+  type ColorSystem,
+} from "@/lib/tools/data/stampedColor";
 import { CURRENT_YEAR } from "@/lib/year";
 
 type Row = { label: string; value: string; sources: Source[]; note?: string; pending?: boolean };
@@ -180,6 +201,39 @@ const groups: { title: string; rows: Row[] }[] = [
       rv("Paver thickness, patio", PAVER_THICKNESS.patio, (n) => `${n} mm`),
       rv("Paver thickness, residential driveway", PAVER_THICKNESS.driveway, (n) => `${n} mm`),
       rv("Paver thickness, heavier vehicle traffic", PAVER_THICKNESS.heavy, (n) => `${n} mm`),
+    ],
+  },
+  {
+    title: "Stamped concrete color picker: chart colors and heat",
+    rows: [
+      ...(["brickform", "butterfield", "solomon"] as ColorSystem[]).map((s) => ({
+        label: `${SYSTEM_LABELS[s]} chart colors`,
+        value: `${CHIPS.filter((c) => c.system === s).length} names and codes as printed; swatches are screen approximations sampled from the online chart, not color matches`,
+        sources: SYSTEM_SOURCES[s],
+      })),
+      {
+        label: "Documented base + release combinations",
+        value: `${DOCUMENTED_COMBOS.length} pairs as printed in manufacturer guides`,
+        sources: [COLOR_SOURCES.sikaGuide, COLOR_SOURCES.brickformBlog, COLOR_SOURCES.brickformRelease, COLOR_SOURCES.solomonBlog, COLOR_SOURCES.brickformWalkway],
+      },
+      ...BASE_FAMILIES.map((f) => rr(`Solar reflectance: ${f.label.toLowerCase()} base`, f.sr, "", "")),
+      rv("Surface temperature per 10 points of solar reflectance", DEG_F_PER_SR_POINT, (n) => `${Math.round(n * 10)}°F`),
+      rr("Peak summer surface temperature, conventional pavements", PEAK_PAVEMENT_F, "", "°F"),
+      rr("Share of the surface in secondary (release) color", SECONDARY_SHARE, "", ""),
+      {
+        label: "Release share used by the picker (coarse / medium / smooth texture)",
+        value: `${TEXTURE_SHARE.coarse} / ${TEXTURE_SHARE.medium} / ${TEXTURE_SHARE.smooth}`,
+        note: "PourCanvas assumption inside the published range; the blended reflectance and preview use it",
+        sources: SECONDARY_SHARE.sources,
+      },
+      rr("Integral pigment loading, optimum", PIGMENT_LOADING_PCT, "", "% of cement weight"),
+      rr("Color hardener coverage", HARDENER_SQFT_PER_BUCKET, "", " sq ft per 60 lb bucket"),
+      rr("Antique release coverage", RELEASE_SQFT_PER_BUCKET, "", " sq ft per 30 lb bucket"),
+      rr("Air temperature for surface color work", COLOR_WORK_TEMP_F, "", "°F"),
+      rr("Reseal interval, colored stamped concrete", RESEAL_YEARS, "", " years"),
+      { label: "Release vs base contrast rule", value: "Qualitative: darker release over a lighter base; similar shades read subtle, contrasting ones dramatic", sources: CONTRAST_SOURCES },
+      { label: "House and trim harmony", value: "Qualitative: complement rather than match, coordinate with trim and landscape; house and trim swatches are illustrative, scoring weights are editorial", sources: HARMONY_SOURCES },
+      { label: "Fade and upkeep notes", value: "Qualitative: carbon black dissipation, lightfast iron oxide, lime bloom on dark color, dirt on light color, sealer wear", sources: FADE_SOURCES },
     ],
   },
 ];

@@ -14,6 +14,7 @@ import { poolDeckFinishSelector } from "./pool-deck-finish-selector";
 import { drivewayFinishSelector } from "./driveway-finish-selector";
 import { poolDeckResurfacingCostCalculator } from "./pool-deck-resurfacing-cost-calculator";
 import { stampedConcreteVsPaversCostCalculator } from "./stamped-concrete-vs-pavers-cost-calculator";
+import { stampedConcreteColorPicker } from "./stamped-concrete-color-picker";
 
 export const toolPages: ToolConfig[] = [
   paverPatioCostCalculator,
@@ -31,6 +32,7 @@ export const toolPages: ToolConfig[] = [
   drivewayFinishSelector,
   poolDeckResurfacingCostCalculator,
   stampedConcreteVsPaversCostCalculator,
+  stampedConcreteColorPicker,
 ];
 
 export const toolsBySlug = new Map<string, ToolConfig>(toolPages.map((t) => [t.slug, t]));
