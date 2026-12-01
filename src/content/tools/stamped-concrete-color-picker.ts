@@ -153,6 +153,9 @@ export const stampedConcreteColorPicker: ToolConfig = {
     },
     {
       heading: "Stamped Concrete Color Combinations That Work",
+      image: "https://images.pourcanvas.com/buff-stamped-concrete-patio-walnut-release-ashlar-slate.jpg",
+      imageAlt: "Buff stamped concrete patio in an ashlar slate pattern with dark walnut release in the grout lines beside a white farmhouse",
+      imageCaption: "Buff base, walnut release: darker in the grout lines.",
       body: `<p>These pairs are printed in manufacturer guides, so a contractor can order them by name.</p>${table(
         ["Pattern (as printed)", "Base + release", "Contrast"],
         SHOWCASE.map((c) => [`${c.patternName} (${sourceShort(c)})`, combo(c), contrastWord(c)]),
@@ -172,6 +175,9 @@ export const stampedConcreteColorPicker: ToolConfig = {
     },
     {
       heading: "Matching Stamped Concrete Colors to Your House",
+      image: "https://images.pourcanvas.com/terracotta-stamped-concrete-walkway-cobblestone-tan-stucco-home.jpg",
+      imageAlt: "Terra cotta stamped concrete front walkway in a cobblestone pattern with walnut release leading to a tan stucco home",
+      imageCaption: "A warm terra cotta base shares the undertone of tan stucco.",
       body: `<p>Manufacturers agree: complement the house and existing hardscape, don't copy it. Undertone matters most. Warm bases suit warm houses, grays suit cool ones, neutrals go anywhere. The picker's top picks per exterior, with a walnut release on ashlar slate:</p>${table(["House exterior", "Pairs well", "Clashes or blends in"], houseRows)}<p>A release that echoes the trim ties the two together: Brickform's Akron driveway used a Walnut-tinted border to match brown trim. For driveway palettes, see the ${a("/blog/driveway/concrete-driveway-color-guide", "concrete driveway color guide")}.</p>`,
     },
     {
@@ -187,6 +193,9 @@ export const stampedConcreteColorPicker: ToolConfig = {
     },
     {
       heading: "Gray Stamped Concrete Color Combinations",
+      image: "https://images.pourcanvas.com/gray-stamped-concrete-charcoal-release-ashlar-slate-closeup.jpg",
+      imageAlt: "Close-up of gray stamped concrete in ashlar slate with charcoal release darkening the grout lines and slate texture",
+      imageCaption: "Gray base, charcoal release: the stones read as slate.",
       body: `<p>Gray is the modern default. Gray with a charcoal release reads as slate; black on black flattens the pattern.</p>${table(
         ["Pattern (as printed)", "Base", "Release"],
         grayCombos.slice(0, 5).map((c) => [`${c.patternName} (${sourceShort(c)})`, short(c.base), short(c.release)]),

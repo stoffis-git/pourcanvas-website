@@ -87,6 +87,20 @@ const ToolPage = () => {
               <div key={section.heading}>
                 <h2 className="text-xl md:text-2xl font-display font-bold text-foreground mb-3">{section.heading}</h2>
                 <div className="font-body text-foreground/80 leading-relaxed prose-table space-y-3" dangerouslySetInnerHTML={{ __html: section.body }} />
+                {section.image && (
+                  <figure className="mt-4">
+                    <img
+                      src={section.image}
+                      alt={section.imageAlt ?? section.heading}
+                      loading="lazy"
+                      decoding="async"
+                      width={1200}
+                      height={800}
+                      className="w-full rounded-xl object-cover aspect-[3/2]"
+                    />
+                    {section.imageCaption && <figcaption className="mt-2 text-xs font-body text-muted-foreground">{section.imageCaption}</figcaption>}
+                  </figure>
+                )}
               </div>
             ))}
           </div>
