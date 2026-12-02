@@ -193,6 +193,9 @@ export const stampedConcreteColorPicker: ToolConfig = {
     },
     {
       heading: "Stamped Concrete Colors and Heat: Light vs Dark",
+      image: "https://images.pourcanvas.com/light-medium-dark-stamped-concrete-color-sample-panels.jpg",
+      imageAlt: "Three 2x2 ft ashlar slate stamped concrete sample panels on gray gravel in buff, medium gray and charcoal, with darker release in the grout lines and a yellow tape measure for scale",
+      imageCaption: `Buff reflects about ${pct(fam("buff").sr.typical)} of sunlight, charcoal about ${pct(fam("charcoal").sr.typical)}.`,
       body: `<p>Pavements reach ${PEAK_PAVEMENT_F.low}–${PEAK_PAVEMENT_F.high}°F at peak (EPA), and each 10 points of solar reflectance moves surface temperature about ${Math.round(DEG_F_PER_SR_POINT.value * 10)}°F (LBNL). Reflectance below comes from Solomon's tested integral colors, LBNL's range for new gray concrete, and, for medium gray and blue-gray, values derived between the two. Aged, dirty gray concrete drops to 20–35%.</p>${table(["Base", "Sunlight reflected", "Hotter than white"], heatRows)}<p>Red iron oxide surprises: terra cotta reflects about as much as buff. A charcoal pool deck in a hot climate scores ${hotPool.evaluation.score}/100 here; compare deck surfaces with the ${a("/tools/pool-deck-finish-selector", "pool deck finish selector")}.</p>`,
     },
     {

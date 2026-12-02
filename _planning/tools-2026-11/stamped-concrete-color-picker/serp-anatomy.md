@@ -89,3 +89,8 @@ Also covered because the head query and PAA ask: fading (Solomon + PAA-style), c
 
 ## Intent verdict
 Mixed visual SERP (image pack first) dominated by manufacturers and contractor galleries; searchers want to see combinations and pick names to hand to a contractor. No tool ranks. The AI Overview explicitly asks for project type and style. → Tool-first page: inputs searchers expect are base color, release color, pattern, project type, and the house look; the must-cover set wraps the tool. Patterns are covered only as far as they change how the release color reads (tool 4, stamped-concrete-pattern-selector, owns pattern choice).
+
+## Re-check 2026-12-02 (DataForSEO)
+- Volumes unchanged: stamped concrete colors 1,900 (Oct 1,300, seasonal low Dec-Jan), concrete stain colors 5,400, color combinations 90, colors and patterns 880, color chart 320, stamped concrete patio colors 260.
+- "stamped concrete colors" top 10: Todd's Services, Brickform blog, SikaStamp PDF, Pinterest, Solomon blog, YouTube, Grimm, Proline, Butterfield gallery, YouTube. Same top 5 as 2026-11-19; image pack + AI Overview. PAA now: What colors does stamped concrete come in? · 20x20 stamped patio cost · downsides of stamped concrete · Can I stamp concrete myself?
+- "stamped concrete color chart" top 10: Brickform blog, Todd's, SikaStamp PDF, Solomon charts, Denver Concrete (Brickform hardener/release chart), Davis Colors PDF, Ozinga integral chart, Proline, Pinterest, Concrete Network. Same intent as the primary; the page's cross-brand chart names cover it.
