@@ -5,7 +5,7 @@ Auth: gcloud auth application-default login --scopes=https://www.googleapis.com/
 Usage: python3 scripts/gsc-pull.py [--inspect]
 Writes CSVs to _data/gsc/<today>/api/.
 """
-import csv, datetime as dt, json, os, subprocess, sys, urllib.parse, urllib.request
+import csv, datetime as dt, json, os, subprocess, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 SITE = "sc-domain:pourcanvas.com"
@@ -24,7 +24,7 @@ TOKEN = subprocess.check_output(["gcloud", "auth", "application-default", "print
 def call(url, body):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
         "Authorization": f"Bearer {TOKEN}", "x-goog-user-project": QUOTA_PROJECT, "Content-Type": "application/json"})
-    with urllib.request.urlopen(req) as r:
+    with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
 
 
@@ -84,13 +84,17 @@ def inspect_urls():
         w = csv.writer(f)
         w.writerow(["url", "verdict", "coverageState", "indexingState", "lastCrawlTime", "googleCanonical", "userCanonical"])
         for u in urls:
-            try:
-                r = call("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
-                         {"inspectionUrl": u, "siteUrl": SITE})["inspectionResult"]["indexStatusResult"]
-            except Exception as e:
-                r = {"verdict": f"ERROR {e}"}
+            for attempt in range(3):
+                try:
+                    r = call("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+                             {"inspectionUrl": u, "siteUrl": SITE})["inspectionResult"]["indexStatusResult"]
+                    break
+                except Exception as e:
+                    r = {"verdict": f"ERROR {e}"}
+                    time.sleep(2)
             w.writerow([u, r.get("verdict"), r.get("coverageState"), r.get("indexingState"),
                         r.get("lastCrawlTime"), r.get("googleCanonical"), r.get("userCanonical")])
+            f.flush()
     print(f"url_inspection: {len(urls)} urls")
 
 

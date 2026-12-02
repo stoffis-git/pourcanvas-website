@@ -1,4 +1,4 @@
-# Tool Build Schedule (tools 3–6, one every two weeks)
+# Tool Build Schedule (tools 3–7, one every two weeks)
 
 A T3 Code scheduled task runs every Tuesday at 09:00. It builds the first row whose `due` date is today or earlier and whose status is `scheduled`. The process is `tool-build-process.md`, phases 1–6. The user approved publishing (merge to main + push) on 2026-11-19.
 
@@ -10,6 +10,7 @@ A T3 Code scheduled task runs every Tuesday at 09:00. It builds the first row wh
 | 4 | 2026-12-15 | scheduled | stamped-concrete-pattern-selector | stamped concrete patterns | 50K (head; ranks image pos ~27); ashlar slate 2,400; wood stamped 1,300; cobblestone 390 |
 | 5 | 2026-12-29 | scheduled | driveway-material-cost-comparison | cheapest driveway material | cheap driveway ideas 1,000; cheapest driveway material 320; asphalt vs concrete driveway 4,400; gravel vs concrete 140; pavers vs concrete driveway 210 |
 | 6 | 2027-01-12 | scheduled | ribbon-driveway-calculator | ribbon driveway | 880 (ad competition 3); circular driveway dimensions 140 |
+| 7 | 2027-01-26 | scheduled | concrete-resurfacing-cost-calculator | concrete resurfacing cost | 1,600; concrete overlay cost 720; stamped concrete overlay cost 170 (DataForSEO 2026-12-01) |
 
 ## Per-tool notes
 
@@ -20,6 +21,8 @@ A T3 Code scheduled task runs every Tuesday at 09:00. It builds the first row wh
 **5. Driveway material cost comparison.** Inputs: driveway size, region, climate, horizon years. Materials: gravel, asphalt, plain concrete (link slabcalc for detail), stamped/exposed aggregate, pavers, permeable pavers/grass pavers. Outputs: upfront vs lifetime cost, cheapest-by-horizon verdict. Host widget candidates: /blog/driveway/concrete-driveway-vs-asphalt, /blog/driveway/modern-driveway-ideas (FROZEN, widget only per guide §9).
 
 **6. Ribbon driveway calculator.** Inputs: driveway length, strip width, strip spacing (track width), material (concrete strips, pavers, stone), center infill (grass/gravel/pebbles). Outputs: strip area, materials, cost vs full-width driveway, % permeable surface. Add a circular-driveway size widget to /blog/driveway/circular-driveway-ideas (indexed, ~1,660 impressions/28d): additive only. Links: driveway-border-ideas, inspiration/large-slab-driveway-grass-joints.
+
+**7. Concrete resurfacing cost calculator.** See `_planning/rank-push-2026-12/plan.md` row 4b. Inputs: surface (patio/driveway/walkway/pool deck), size, slab condition, method (microtopping/skim, spray knockdown, stampable overlay, self-leveling). Outputs: cost range and a resurface-or-replace verdict. Reuse method data from pool-deck-resurfacing-cost-calculator; hand plain replacement cost off to slabcalc. After launch, 301 /blog/patio/patio-resurfacing-cost to the tool; keep concrete-patio-resurfacing as the decision guide.
 
 ## Log
 - 2026-11-19: schedule created; tools 1–2 started.
