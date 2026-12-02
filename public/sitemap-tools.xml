@@ -85,6 +85,15 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://pourcanvas.com/tools/stamped-concrete-color-picker</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://images.pourcanvas.com/buff-stamped-concrete-patio-walnut-release-ashlar-slate.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/terracotta-stamped-concrete-walkway-cobblestone-tan-stucco-home.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/gray-stamped-concrete-charcoal-release-ashlar-slate-closeup.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://pourcanvas.com/tools/stamped-concrete-vs-pavers-cost-calculator</loc>
     <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
