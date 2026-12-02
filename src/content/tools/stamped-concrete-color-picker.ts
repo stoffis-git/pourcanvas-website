@@ -96,7 +96,12 @@ const houseRows = HOUSES.map((h) => {
   const bad = scored.filter(flagged).sort((p, q) => p.ev.score - q.ev.score);
   const names = (xs: typeof scored) => xs.slice(0, 2).map((x) => x.f.label.split(" / ")[0].toLowerCase()).join(", ");
   return [h.label, names(good), names(bad) || "None"];
-});
+}).reduce<string[][]>((rows, r) => {
+  const same = rows.find((x) => x[1] === r[1] && x[2] === r[2]);
+  if (same) same[0] = `${same[0]} / ${r[0].toLowerCase()}`;
+  else rows.push(r);
+  return rows;
+}, []);
 
 const HEAT_BASIS: Partial<Record<BaseFamily, string>> = { "light-gray": "LBNL, plain gray", "medium-gray": "derived", bluestone: "derived" };
 const heatRows = (["white", "buff", "terra-cotta", "light-gray", "medium-gray", "brown", "charcoal"] as BaseFamily[]).map((id) => {
@@ -154,7 +159,7 @@ export const stampedConcreteColorPicker: ToolConfig = {
       image: "https://images.pourcanvas.com/buff-stamped-concrete-patio-walnut-release-ashlar-slate.jpg",
       imageAlt: "Buff stamped concrete patio in an ashlar slate pattern with dark walnut release in the grout lines beside a white farmhouse",
       imageCaption: "Buff base, walnut release: darker in the grout lines.",
-      body: `<p>Contractors can order these printed pairs by name. The SikaStamp guide's rule of thumb is a darker release over a lighter base. Brickform: similar shades read subtle, contrasting ones dramatic.</p>${table(
+      body: `<p>Contractors can order these printed pairs by name. The SikaStamp guide's rule of thumb is a darker release over a lighter base; the wider the step between the two, the bolder the grout lines read.</p>${table(
         ["Pattern (as printed)", "Base + release", "Contrast"],
         SHOWCASE.map((c) => [`${c.patternName} (${sourceShort(c)})`, combo(c), contrastWord(c)]),
       )}<p>U, P, R = Butterfield integral, hardener, release. See a warm version in the ${a("/inspiration/terracotta-stamped-patio", "terracotta stamped patio")} and a lighter one on the ${a("/inspiration/stamped-concrete-walkway-buff", "buff stamped walkway")}. Color adds to the stamped price; price the slab with the ${a(SLABCALC.stampedCost, "stamped concrete cost calculator")} on SlabCalc.</p>`,
@@ -176,7 +181,7 @@ export const stampedConcreteColorPicker: ToolConfig = {
       image: "https://images.pourcanvas.com/terracotta-stamped-concrete-walkway-cobblestone-tan-stucco-home.jpg",
       imageAlt: "Terra cotta stamped concrete front walkway in a cobblestone pattern with walnut release leading to a tan stucco home",
       imageCaption: "A warm terra cotta base shares the undertone of tan stucco.",
-      body: `<p>Solomon Colors tells homeowners to weigh the house's exterior colors and materials and the landscaping. Brickform and the SikaStamp guide say to complement existing surfaces rather than try to match them. The undertone check is PourCanvas guidance: warm bases with warm houses, grays with cool ones, neutrals anywhere. Picker results with a walnut release on ashlar slate:</p>${table(["House exterior", "Pairs well", "Clashes or blends in"], houseRows)}<p>A release or border that echoes the trim ties the two together: on Brickform's Akron driveway the border was Walnut color hardener mixed with Oyster White to match the brown trim. For driveway palettes, see the ${a("/blog/driveway/concrete-driveway-color-guide", "concrete driveway color guide")}.</p>`,
+      body: `<p>Solomon Colors tells homeowners to weigh the house's exterior colors and materials and the landscaping. Brickform says to complement existing surfaces, and the SikaStamp guide to complement them rather than try to match them. The undertone check is PourCanvas guidance: warm bases with warm houses, grays with cool ones, neutrals anywhere. Picker results with a walnut release on ashlar slate:</p>${table(["House exterior", "Pairs well", "Clashes or blends in"], houseRows)}<p>A release or border that echoes the trim ties the two together: on Brickform's Akron driveway the border was Walnut color hardener mixed with Oyster White to match the brown trim. For driveway palettes, see the ${a("/blog/driveway/concrete-driveway-color-guide", "concrete driveway color guide")}.</p>`,
     },
     {
       heading: "How the Pattern Changes the Release Color",
@@ -217,7 +222,7 @@ export const stampedConcreteColorPicker: ToolConfig = {
     },
     {
       heading: "How to Approve Stamped Concrete Colors Before the Pour",
-      body: `<p>Approve real concrete, not a screen or chip. Solomon's chips show unsealed concrete and its sealer may darken them; The SikaStamp guide adds that final colors only appear once the slab is cured and sealed.</p>${table(
+      body: `<p>Approve real concrete, not a screen or chip. Solomon's chips show unsealed concrete and its sealer may darken them; the SikaStamp guide adds that final colors only appear once the slab is cured and sealed.</p>${table(
         ["Step", "Why"],
         [
           ["Name brand and colors in the quote", "Base and release by chart name"],

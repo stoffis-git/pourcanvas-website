@@ -330,7 +330,7 @@ const refs = (list: Ref[]) => list.map(([s, code, name]) => chip(s, code, name))
 
 /**
  * Same-name or same-family chart colors per family, listed first in the picker before any hex-distance match.
- * PourCanvas picks: names read off each chart; within a family, the closer shade comes first.
+ * PourCanvas picks: names read off each chart; within a family, same-name chips come first, then related shades.
  */
 export const BASE_EQUIVALENTS: Record<BaseFamily, Chip[]> = {
   white: refs([["brickform", "1000"], ["brickform", "1030"], ["butterfield", "P34"], ["solomon", "600", "Ceramic"], ["solomon", "600", "Fog"]]),

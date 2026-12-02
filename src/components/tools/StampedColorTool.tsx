@@ -101,7 +101,7 @@ function MatchLine({ m }: { m: ChipMatch }) {
   );
 }
 
-const matchLine = (m: ChipMatch[]) => m.map((x) => `${chipLabel(x.chip)} (${x.closeness})`).join("; ");
+const matchLine = (m: ChipMatch[]) => m.map((x) => `${chipLabel(x.chip)}${x.closeness === "chart equivalent" ? "" : " (nearest shade)"}`).join("; ");
 
 export function colorCopyText(r: ColorResult, inputs: ColorInputs, url: string) {
   const ev = r.evaluation;
@@ -113,7 +113,7 @@ export function colorCopyText(r: ColorResult, inputs: ColorInputs, url: string) 
     `Verdict: ${VERDICT_LABELS[ev.verdict]} (${ev.score}/100)`,
     ...ev.notes.map((n) => `  - ${n.text}`),
     `Heat: reflects about ${Math.round(ev.sr * 100)}% of sunlight; ${heatComparison(r)} (estimate)`,
-    ...r.alternatives.map((a, i) => `${r.alternativesAreUpgrades ? "Better match" : "Also documented"} ${i + 1}: ${chipLabel(a.combo.base)} + ${chipLabel(a.combo.release)} release (${a.combo.patternName}, ${a.combo.source.label.split(":")[0]})`),
+    ...r.alternatives.map((a, i) => `${r.alternativesAreUpgrades ? "Better match" : "Also documented"} ${i + 1}: ${chipLabel(a.combo.base)} + ${chipLabel(a.combo.release)} release (${a.combo.patternName}, ${a.combo.source.label.startsWith("SikaStamp") ? "Butterfield" : a.combo.source.label.split(":")[0]})`),
     "Colors are screen approximations of the manufacturer charts; confirm with a physical sample.",
     `Calculated with PourCanvas.com · ${url}`,
   ].join("\n");
