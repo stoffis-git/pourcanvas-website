@@ -120,7 +120,7 @@ export const paverInstallationCostCalculator: ToolConfig = {
     { label: "concrete patio vs pavers guide", to: "/blog/patio/concrete-patio-vs-pavers" },
     { label: "concrete pavers material guide", to: "/materials/concrete-pavers" },
     { label: "Complete Concrete Patio Guide", to: "/guides/concrete-patio" },
-    { label: "Stamped Concrete vs Pavers", to: "/blog/patio/stamped-concrete-vs-pavers" },
+    { label: "Stamped Concrete vs Pavers Cost Calculator", to: "/tools/stamped-concrete-vs-pavers-cost-calculator" },
     { label: "Travertine Pool Deck: Cost, Durability and What to Expect", to: "/materials/travertine" },
     { label: "Patio design ideas", to: "/patio" },
   ],

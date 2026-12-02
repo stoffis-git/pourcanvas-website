@@ -34,11 +34,11 @@ export const concretePagersPage: MaterialPage = {
     },
     {
       heading: "Styles and Formats",
-      body: "Pavers come in three main formats. Brick-style pavers (4\"×8\" or similar) mimic the look of clay brick in dozens of colors. Large-format pavers (12\"×12\", 16\"×16\", 24\"×24\") have a cleaner, more contemporary look. Tumbled or antiqued pavers have irregular edges and a worn surface that mimics old stone. Within each format, colors range from standard gray and buff to deep charcoal, terracotta, and multicolor blends.",
+      body: "Pavers come in three main formats. Brick-style pavers (4\"×8\" or similar) mimic the look of clay brick in dozens of colors. Large-format pavers (12\"×12\", 16\"×16\", 24\"×24\") have a cleaner, more contemporary look. Tumbled or antiqued pavers have irregular edges and a worn surface that mimics old stone. Within each format, colors range from standard gray and buff to deep charcoal, terracotta, and multicolor blends. Smaller formats mean more pieces per square foot; the <a href=\"/tools/paver-calculator\">paver calculator</a> counts the units for your patio size, paver format and laying pattern.",
     },
     {
       heading: "Cost",
-      body: `Concrete paver installation runs about ${PAV} per sq ft, compared to ${PLAIN} for plain poured concrete and ${STAMPED} for stamped. The cost breakdown: materials ($3–8/sq ft for the pavers themselves), base preparation (gravel, sand), installation labor, and edging restraints. On a 300 sq ft patio, budget about ${PAV300} installed. The higher upfront cost versus a plain slab is the primary reason most homeowners choose poured concrete — but the repair advantage can offset this over time.`,
+      body: `Concrete paver installation runs about ${PAV} per sq ft, compared to ${PLAIN} for plain poured concrete and ${STAMPED} for stamped. The cost breakdown: materials ($3–8/sq ft for the pavers themselves), base preparation (gravel, sand), installation labor, and edging restraints. On a 300 sq ft patio, budget about ${PAV300} installed. The higher upfront cost versus a plain slab is the primary reason most homeowners choose poured concrete — but the repair advantage can offset this over time. Price your own size with the <a href="/tools/paver-patio-cost-calculator">paver patio cost calculator</a>, or see the labor and materials split in the <a href="/tools/paver-installation-cost-calculator">paver installation cost calculator</a>.`,
     },
     {
       heading: "The Repair Advantage",

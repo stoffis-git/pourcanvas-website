@@ -2,6 +2,7 @@ import type { Article } from "../types";
 import { DRIVEWAY_MULTIPLIER, INSTALLED, REMOVAL_PER_SQFT, type CompareMaterial, type Range } from "@/lib/tools/data/paving";
 import { perSqftRange, moneyRange, num } from "@/lib/format";
 import { CURRENT_YEAR } from "@/lib/year";
+import { SLABCALC } from "@/content/tools/_shared";
 
 /** Black integral color = plain concrete + about $2–4/sq ft pigment premium (verified, see methodology). */
 const BLACK_PER_SQFT = { low: INSTALLED["plain-concrete"].low + 2, typical: INSTALLED["plain-concrete"].typical + 3, high: INSTALLED["plain-concrete"].high + 4 };
@@ -196,19 +197,19 @@ export const drivewayArticles: Article[] = [
     slug: "concrete-driveway-cost",
     relatedTools: ["driveway-finish-selector", "paver-driveway-cost-calculator"],
     pillar: "driveway",
-    title: "Concrete Driveway Cost: What to Budget in 2026",
+    title: `Concrete Driveway Cost: What to Budget in ${CURRENT_YEAR}`,
     headline: "How Much Does a Concrete Driveway Cost?",
     metaDescription:
-      `A plain concrete driveway costs ${sqft("plain-concrete")}/sq ft installed. Stamped finishes run $12–20. Full installed cost breakdown by finish, size, and region for 2026.`,
+      `A plain concrete driveway costs ${sqft("plain-concrete")}/sq ft installed. Stamped finishes run $12–20. Full installed cost breakdown by finish, size, and region for ${CURRENT_YEAR}.`,
     targetKeywords: ["concrete driveway cost", "driveway installation price"],
     ogImage: "https://images.pourcanvas.com/driveway-concrete-cost.jpg",
     publishedAt: "2026-03-27",
     intro:
-      `A plain concrete driveway costs ${sqft("plain-concrete")} per sq ft installed. Stamped finishes run $12–20 per sq ft; exposed aggregate falls in between at $8–14. On a 400–500 sq ft two-car driveway, that's a range of $2,400 to $10,000 depending on finish and region. Finish type and local labor rates are the two biggest variables. If you're also pricing a patio or walkway, the same per-sq-ft logic applies — bundling projects with one contractor typically saves 10–15% on mobilization.`,
+      `A plain concrete driveway costs ${sqft("plain-concrete")} per sq ft installed. Stamped finishes run $12–20 per sq ft; exposed aggregate falls in between at $8–14. On a 400–500 sq ft two-car driveway, that's a range of $2,400 to $10,000 depending on finish and region. Finish type and local labor rates are the two biggest variables. If you're also pricing a patio or walkway, the same per-sq-ft logic applies — bundling projects with one contractor typically saves 10–15% on mobilization. For a plain-slab estimate at your exact size, use SlabCalc's <a href="${SLABCALC.driveCost}">concrete driveway cost calculator</a>.`,
     sections: [
       {
         heading: "Plain Broom-Finish Driveway",
-        body: `A standard broom-finish concrete driveway costs ${sqft("plain-concrete")} per sq ft installed. For a typical two-car driveway (400–600 sq ft), budget ${span(plainC, 400, 600)}. This includes site prep, forming, reinforcement (rebar or wire mesh), pouring, and finishing. It does not include demo of an existing driveway.`,
+        body: `A standard broom-finish concrete driveway costs ${sqft("plain-concrete")} per sq ft installed. For a typical two-car driveway (400–600 sq ft), budget ${span(plainC, 400, 600)}. This includes site prep, forming, reinforcement (rebar or wire mesh), pouring, and finishing. It does not include demo of an existing driveway. To price a plain slab by size and thickness, use SlabCalc's <a href="${SLABCALC.driveCost}">concrete driveway cost calculator</a>.`,
         inspirationSlugs: ["light-grey-brushed-concrete-driveway", "poured-concrete-driveway"],
       },
       {
@@ -349,10 +350,10 @@ export const drivewayArticles: Article[] = [
   {
     slug: "circular-driveway-ideas",
     pillar: "driveway",
-    title: "Circular Driveway Ideas: Designs, Sizing & Cost (2026)",
+    title: `Circular Driveway Ideas: Designs, Sizing & Cost (${CURRENT_YEAR})`,
     headline: "Circular Driveway Designs That Actually Work",
     metaDescription:
-      "Circular driveway ideas in concrete: $15,000–40,000 installed depending on size and finish. Design options, sizing rules, and landscaping tips for 2026.",
+      `Circular driveway ideas in concrete: $15,000–40,000 installed depending on size and finish. Design options, sizing rules, and landscaping tips for ${CURRENT_YEAR}.`,
     targetKeywords: ["circular driveway ideas", "round driveway", "curved driveway design"],
     ogImage: "https://images.pourcanvas.com/driveway-circular-ideas.jpg",
     publishedAt: "2026-03-27",
@@ -936,10 +937,10 @@ export const drivewayArticles: Article[] = [
   {
     slug: "stamped-concrete-driveway-cost",
     pillar: "driveway",
-    title: "Stamped Concrete Driveway Cost: 2025 Price Guide",
+    title: `Stamped Concrete Driveway Cost: ${CURRENT_YEAR} Price Guide`,
     headline: "What You'll Actually Pay for a Stamped Concrete Driveway",
     metaDescription:
-      "Stamped concrete driveway cost in 2026: $12–20/sq ft by pattern, $4,800–10,000 for a two-car driveway. Breakdown by region, pattern, and lifecycle cost.",
+      `Stamped concrete driveway cost in ${CURRENT_YEAR}: $12–20/sq ft by pattern, $4,800–10,000 for a two-car driveway. Breakdown by region, pattern, and lifecycle cost.`,
     targetKeywords: [
       "stamped concrete driveway cost",
       "stamped concrete driveway cost per square foot",
@@ -1044,7 +1045,7 @@ export const drivewayArticles: Article[] = [
       },
       {
         heading: "Pavers as Edging: Visual Separation With Texture",
-        body: "Using concrete or natural stone pavers as a driveway edge creates a visible band of contrasting texture and color between the driveway field and the lawn or planting bed. This works particularly well on stamped concrete driveways where the paver color or material echoes the stamp pattern. Installed cost: $15–25 per linear foot for a single-course paver border, set in sand or mortar. The cost scales with paver type — concrete pavers are on the lower end; tumbled travertine or natural granite runs higher. Unlike metal edging, pavers allow you to create design continuity between the driveway and adjacent walkways or patio areas. If you're planning a coordinated driveway-and-walkway project, specifying the same paver species for both edging runs is a straightforward way to visually tie the spaces together.",
+        body: "Using concrete or natural stone pavers as a driveway edge creates a visible band of contrasting texture and color between the driveway field and the lawn or planting bed. This works particularly well on stamped concrete driveways where the paver color or material echoes the stamp pattern. Installed cost: $15–25 per linear foot for a single-course paver border, set in sand or mortar. The cost scales with paver type — concrete pavers are on the lower end; tumbled travertine or natural granite runs higher. Unlike metal edging, pavers allow you to create design continuity between the driveway and adjacent walkways or patio areas. If you're planning a coordinated driveway-and-walkway project, specifying the same paver species for both edging runs is a straightforward way to visually tie the spaces together. For a wider paver band or apron, the <a href=\"/tools/paver-calculator\">paver calculator</a> counts the units by area.",
       },
       {
         heading: "Gravel or River Rock Borders: Casual and Low-Maintenance",

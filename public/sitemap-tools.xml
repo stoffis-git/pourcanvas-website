@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://pourcanvas.com/tools/paver-patio-cost-calculator</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -96,8 +96,9 @@
   </url>
   <url>
     <loc>https://pourcanvas.com/tools/stamped-concrete-vs-pavers-cost-calculator</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://images.pourcanvas.com/stamped-concrete-that-looks-like-pavers-grey.jpg</image:loc></image:image>
   </url>
 </urlset>

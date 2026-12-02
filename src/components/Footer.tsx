@@ -54,7 +54,7 @@ const columns: { title: string; links: { label: string; to: string }[] }[] = [
       { label: "Concrete Patio Ideas", to: "/blog/patio/concrete-patio-ideas" },
       { label: "Concrete Pathways", to: "/blog/walkway/concrete-walkway-ideas" },
       { label: "Stamped Concrete Patterns", to: "/blog/patio/stamped-concrete-patterns" },
-      { label: "Stamped Concrete vs Pavers", to: "/blog/patio/stamped-concrete-vs-pavers" },
+      { label: "Stamped Concrete vs Pavers Cost", to: "/tools/stamped-concrete-vs-pavers-cost-calculator" },
     ],
   },
 ];

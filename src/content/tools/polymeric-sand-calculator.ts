@@ -122,7 +122,7 @@ export const polymericSandCalculator: ToolConfig = {
     { label: "concrete patio vs pavers comparison", to: "/blog/patio/concrete-patio-vs-pavers" },
     { label: "Concrete Walkway Design Guide: Styles, Costs & Ideas", to: "/guides/concrete-walkway" },
     { label: "What Is Flagstone? Types, Uses and Setting Methods", to: "/materials/flagstone" },
-    { label: "Stamped Concrete vs Pavers: Cost, Durability and Looks", to: "/blog/patio/stamped-concrete-vs-pavers" },
+    { label: "Stamped Concrete vs Pavers Cost Calculator", to: "/tools/stamped-concrete-vs-pavers-cost-calculator" },
     { label: "Patio design ideas", to: "/patio" },
   ],
 };

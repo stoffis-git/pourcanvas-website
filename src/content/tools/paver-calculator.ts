@@ -169,7 +169,7 @@ export const paverCalculator: ToolConfig = {
   relatedGuides: [
     { label: "concrete pavers material guide", to: "/materials/concrete-pavers" },
     { label: "concrete patio vs pavers comparison", to: "/blog/patio/concrete-patio-vs-pavers" },
-    { label: "Stamped Concrete vs Pavers", to: "/blog/patio/stamped-concrete-vs-pavers" },
+    { label: "Stamped Concrete vs Pavers Cost Calculator", to: "/tools/stamped-concrete-vs-pavers-cost-calculator" },
     { label: "Complete Concrete Patio Guide", to: "/guides/concrete-patio" },
     { label: "Herringbone Brick Pattern Patio Ideas", to: "/inspiration/herringbone-brick-patio" },
     { label: "Patio design ideas", to: "/patio" },

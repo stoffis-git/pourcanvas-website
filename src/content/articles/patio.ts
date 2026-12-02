@@ -7,14 +7,12 @@ import { scoreMatrix } from "@/lib/tools/finishTables";
 const pavers = perSqftRange(INSTALLED["concrete-paver"]);
 const plain = perSqftRange(INSTALLED["plain-concrete"]);
 const removal = perSqftRange(REMOVAL_PER_SQFT.concrete);
-const paversAt = (area: number) => moneyRange({ low: INSTALLED["concrete-paver"].low * area, typical: INSTALLED["concrete-paver"].typical * area, high: INSTALLED["concrete-paver"].high * area });
-const paverTypeHigh = Math.max(INSTALLED["clay-brick"].high, INSTALLED.travertine.high, INSTALLED.porcelain.high);
 
 export const patioArticles: Article[] = [
   {
     slug: "stamped-concrete-ideas",
     pillar: "patio",
-    title: "15 Stamped Concrete Patio Ideas for 2026",
+    title: `15 Stamped Concrete Patio Ideas for ${CURRENT_YEAR}`,
     headline: "15 Stamped Concrete Patio Ideas That Look Expensive",
     metaDescription:
       "15 stamped concrete patio ideas with real cost ranges — ashlar slate at $12–18/sq ft to wood plank and cobblestone. Find the pattern that fits your home.",
@@ -88,10 +86,10 @@ export const patioArticles: Article[] = [
   {
     slug: "concrete-patio-cost",
     pillar: "patio",
-    title: "How Much Does a Concrete Patio Cost in 2026?",
+    title: `How Much Does a Concrete Patio Cost in ${CURRENT_YEAR}?`,
     headline: "Concrete Patio Cost: What Homeowners Actually Pay",
     metaDescription:
-      "Concrete patio cost in 2026: plain finish $6–10/sq ft, stamped $12–18/sq ft, exposed aggregate $8–14/sq ft. Breakdown by finish, size, and cost drivers.",
+      `Concrete patio cost in ${CURRENT_YEAR}: plain finish $6–10/sq ft, stamped $12–18/sq ft, exposed aggregate $8–14/sq ft. Breakdown by finish, size, and cost drivers.`,
     targetKeywords: ["concrete patio cost", "patio installation price", "concrete slab cost"],
     ogImage: "https://images.pourcanvas.com/patio-concrete-cost.jpg",
     publishedAt: "2026-03-31",
@@ -128,7 +126,7 @@ export const patioArticles: Article[] = [
       },
       {
         heading: "Concrete Patio Cost vs. Pavers vs. Natural Stone",
-        body: `Poured concrete patios ($6–18/sq ft) generally undercut paver patios (${pavers}/sq ft for concrete pavers) and natural stone ($25–50/sq ft). On a 400 sq ft patio, concrete saves $3,600–12,800 versus stone — with much of the same visual result at normal viewing distance. The trade-off is repairability: a cracked concrete slab is difficult to patch invisibly, while a cracked paver can be lifted and replaced. In freeze-thaw climates where cracking is more likely, pavers' repairability can justify the premium. In mild climates, concrete's cost advantage is harder to argue against. For front walkways, the same cost comparison holds — stamped concrete walkways run half the per-linear-foot cost of comparable stone options.`,
+        body: `Poured concrete patios ($6–18/sq ft) generally undercut paver patios (${pavers}/sq ft for concrete pavers) and natural stone ($25–50/sq ft). On a 400 sq ft patio, concrete saves $3,600–12,800 versus stone — with much of the same visual result at normal viewing distance. The trade-off is repairability: a cracked concrete slab is difficult to patch invisibly, while a cracked paver can be lifted and replaced. In freeze-thaw climates where cracking is more likely, pavers' repairability can justify the premium. In mild climates, concrete's cost advantage is harder to argue against. For front walkways, the same cost comparison holds — stamped concrete walkways run half the per-linear-foot cost of comparable stone options. To price a paver patio at your size, use the <a href="/tools/paver-patio-cost-calculator">paver patio cost calculator</a>; to see how many pavers it takes, use the <a href="/tools/paver-calculator">paver calculator</a>.`,
       },
       {
         heading: "Seasonal Cost Variation",
@@ -250,9 +248,9 @@ export const patioArticles: Article[] = [
       heading: "Price your patio both ways",
       compareMaterials: ["concrete-paver", "plain-concrete"],
     },
-    relatedTools: ["patio-cost-calculator", "paver-patio-cost-calculator", "paver-installation-cost-calculator", "paver-base-calculator"],
+    relatedTools: ["patio-cost-calculator", "paver-patio-cost-calculator", "paver-installation-cost-calculator", "stamped-concrete-vs-pavers-cost-calculator", "paver-calculator", "paver-base-calculator"],
     pillar: "patio",
-    title: "Concrete Patio vs Pavers: Which Wins in 2026?",
+    title: `Concrete Patio vs Pavers: Which Wins in ${CURRENT_YEAR}?`,
     headline: "Concrete Patio vs Pavers: An Honest Comparison",
     metaDescription:
       `Concrete patio vs pavers: plain concrete costs ${plain}/sq ft installed, concrete pavers ${pavers}. A straight comparison to help you choose for your backyard.`,
@@ -264,7 +262,7 @@ export const patioArticles: Article[] = [
     sections: [
       {
         heading: "Cost: Concrete Wins",
-        body: `A poured concrete patio runs $6–18 per sq ft installed depending on finish. Concrete paver patios cost ${pavers} per sq ft. On a 400 sq ft patio at typical prices, plain concrete costs about $2,000 less. Concrete's lower cost is the single biggest reason most homeowners choose it.`,
+        body: `A poured concrete patio runs $6–18 per sq ft installed depending on finish. Concrete paver patios cost ${pavers} per sq ft. On a 400 sq ft patio at typical prices, plain concrete costs about $2,000 less. Concrete's lower cost is the single biggest reason most homeowners choose it. To price a paver patio at your exact size, use the <a href='/tools/paver-patio-cost-calculator'>paver patio cost calculator</a>; the <a href='/tools/paver-installation-cost-calculator'>paver installation cost calculator</a> splits that price into labor and materials, and the <a href='/tools/paver-calculator'>paver calculator</a> counts the pavers you need.`,
         inspirationSlugs: ["poured-concrete-patio", "stamped-concrete-patio-grey"],
       },
       {
@@ -277,7 +275,7 @@ export const patioArticles: Article[] = [
       },
       {
         heading: "Appearance: Depends on Finish",
-        body: "Plain concrete looks plain. Stamped and colored concrete can look exceptional. Pavers naturally have variation and texture. Up close, high-quality pavers have a depth and authenticity that stamped concrete doesn't fully replicate — but from a normal outdoor viewing distance, the difference shrinks considerably. Weighing a decorative finish instead of plain concrete? Our <a href='/blog/patio/stamped-concrete-vs-pavers'>stamped concrete vs pavers cost comparison</a> covers that matchup.",
+        body: "Plain concrete looks plain. Stamped and colored concrete can look exceptional. Pavers naturally have variation and texture. Up close, high-quality pavers have a depth and authenticity that stamped concrete doesn't fully replicate — but from a normal outdoor viewing distance, the difference shrinks considerably. Weighing stamped concrete instead of plain? The <a href='/tools/stamped-concrete-vs-pavers-cost-calculator'>stamped concrete vs pavers cost calculator</a> prices that matchup at your size, including upkeep.",
         inspirationSlugs: ["herringbone-brick-patio", "cobblestone-stamped-patio"],
       },
       {
@@ -295,7 +293,7 @@ export const patioArticles: Article[] = [
       },
       {
         heading: "Concrete vs. Pavers for a Walkway",
-        body: "For front walkways, the pavers-vs-concrete decision is more evenly balanced than for patios. Natural stone or clay brick pavers on a walkway ($20–35/sq ft) have a texture and authenticity that reads well at close range — important because walkways are the surface visitors interact with most closely. Stamped concrete ($12–18/sq ft) replicates the look convincingly from 5+ feet away. For a primary front entry on a higher-value home, real stone or brick pavers on the walkway can be a worthwhile premium. For most residential applications, stamped concrete is the stronger value — half the cost, indistinguishable from the street, and lower long-term maintenance than jointed pavers in cold climates.",
+        body: "For front walkways, the pavers-vs-concrete decision is more evenly balanced than for patios. Natural stone or clay brick pavers on a walkway ($20–35/sq ft) have a texture and authenticity that reads well at close range — important because walkways are the surface visitors interact with most closely. Stamped concrete replicates the look convincingly from 5+ feet away. For a primary front entry on a higher-value home, real stone or brick pavers on the walkway can be a worthwhile premium. For most residential applications, stamped concrete is the stronger value — indistinguishable from the street and lower long-term maintenance than jointed pavers in cold climates. To compare the two at your walkway size, use the <a href='/tools/stamped-concrete-vs-pavers-cost-calculator'>stamped concrete vs pavers cost calculator</a>.",
         inspirationSlugs: ["stamped-concrete-walkway-grey"],
       },
       {
@@ -311,12 +309,12 @@ export const patioArticles: Article[] = [
         body: "Most reputable concrete contractors offer a 1-year warranty on residential patio work — covering installation defects like significant cracking or surface delamination within 12 months of the pour. A few offer longer terms (2–5 years) for stamped and decorative work. What warranties typically don't cover: surface crazing or minor hairline cracking (considered normal concrete behavior), color fading from sealer neglect, or damage from impact or chemical exposure. Ask for the warranty terms in writing before signing a contract. A contractor who refuses to offer any written warranty is a red flag — most professionals in this trade stand behind their work. Compare warranty terms alongside price when evaluating quotes: a 2-year warranty from a slightly more expensive contractor may be the better overall value if the base price difference is modest.",
       },
     ],
-    relatedSlugs: ["stamped-concrete-vs-pavers", "stamped-concrete-ideas", "concrete-patio-cost"],
+    relatedSlugs: ["stamped-concrete-ideas", "concrete-patio-cost"],
     relatedMaterials: ["concrete-pavers", "flagstone"],
     faqs: [
       {
         question: "Is concrete or pavers cheaper for a patio?",
-        answer: `Plain concrete is cheaper. A poured concrete patio runs $6–18 per sq ft depending on finish; concrete paver patios cost ${pavers} per sq ft. On a 400 sq ft patio at typical prices, plain concrete costs about $2,000 less. Decorative stamped concrete overlaps with paver pricing.`,
+        answer: `Plain concrete is cheaper. A poured concrete patio runs $6–18 per sq ft depending on finish; concrete paver patios cost ${pavers} per sq ft. On a 400 sq ft patio at typical prices, plain concrete costs about $2,000 less.`,
       },
       {
         question: "How long do concrete patios last compared to pavers?",
@@ -1043,102 +1041,6 @@ All costs are per square foot installed in 2026 and assume standard site conditi
         question: "How thick should a concrete patio be?",
         answer:
           "Standard residential patios should be 4 inches thick with a 4-inch compacted gravel sub-base. This handles normal foot traffic, patio furniture, and light grill loads. For hot tubs (2,000–5,000 lbs filled), heavy stone planters, or outdoor kitchen structures, pour 5–6 inches with reinforced wire mesh or rebar. Control joints should be cut every 8–10 feet in each direction to manage shrinkage cracking. Thicker slabs cost $1–2/sq ft more but prevent cracking under concentrated loads.",
-      },
-    ],
-  },
-  {
-    slug: "stamped-concrete-vs-pavers",
-    toolWidget: {
-      tool: "patio-cost-calculator",
-      variant: "compare",
-      heading: "Stamped concrete or pavers: price your patio",
-      compareMaterials: ["concrete-paver", "stamped-concrete"],
-    },
-    relatedTools: ["patio-cost-calculator", "paver-patio-cost-calculator", "paver-sand-calculator", "polymeric-sand-calculator"],
-    pillar: "patio",
-    title: "Stamped Concrete vs Pavers: Cost, Durability and Looks",
-    headline: "Stamped Concrete vs Pavers",
-    metaDescription:
-      `Stamped concrete costs $12–18/sq ft vs ${pavers} for concrete pavers and more for brick or stone. A real comparison of repair, durability, looks and 10-year cost.`,
-    targetKeywords: [
-      "stamped concrete vs pavers",
-      "stamped concrete patio vs pavers",
-      "pavers vs stamped concrete cost",
-      "cost of pavers vs stamped concrete",
-      "concrete vs paver patio cost",
-      "stamped concrete or pavers",
-      "is stamped concrete cheaper than pavers",
-    ],
-    ogImage: "https://images.pourcanvas.com/stamped-concrete-patio-meeting-paver-walkway.jpg",
-    ogImageAlt: "Grey stamped concrete patio meeting a charcoal concrete paver walkway in the same backyard",
-    publishedAt: "2026-05-25",
-    updatedAt: "2026-05-25",
-    intro:
-      `Stamped concrete costs $12–18 per sq ft installed. Pavers run ${pavers} for concrete pavers and up to about $${paverTypeHigh} for clay brick, travertine or porcelain. On a 400 sq ft patio, that's $4,800–7,200 for stamped vs ${paversAt(400)} for concrete pavers — similar money — and more for brick or stone. Cost favors stamped concrete against brick and stone, but the full ownership picture includes repair difficulty, long-term durability, climate performance, visual fidelity, and resale impact. Each factor shifts the calculus differently depending on your specific situation. This comparison covers all angles with real numbers so you can make the right call rather than the cheapest one.`,
-    sections: [
-      {
-        heading: "Upfront Cost: Stamped Concrete Wins",
-        body: `Stamped concrete runs $12–18 per sq ft installed in 2026. Pavers cost ${pavers} per sq ft for concrete pavers and up to about $${paverTypeHigh} for clay brick, travertine or porcelain, depending on material and pattern complexity. On a 400 sq ft patio, that translates to $4,800–7,200 for stamped concrete vs ${paversAt(400)} for concrete pavers. Where pavers cost more, the gap comes down to labor intensity: stamped concrete is a single pour with pattern stamps pressed into wet concrete by a crew of 3–4 in one day. Pavers require individual piece setting — each unit hand-placed on a compacted sand bed, cut to fit edges, and swept with joint sand. That per-piece labor on a 400 sq ft patio means 800–1,200 individual pavers set by hand vs one continuous pour. The labor hours alone account for most of the price difference. Material cost matters too — concrete pavers themselves run $3–8 per sq ft wholesale vs $2–4 for the concrete mix in a stamped pour — but the labor gap is the primary driver.`,
-        inspirationSlugs: ["stamped-concrete-patio-grey", "cobblestone-stamped-patio"],
-      },
-      {
-        heading: "10-Year Ownership Cost: Pavers Close the Gap",
-        body: "Stamped concrete requires resealing every 2–3 years at $1–3 per sq ft to maintain color depth and surface protection. On a 400 sq ft patio, that's $400–1,200 per application — roughly $1,600–4,800 over a decade assuming 4 resealing cycles. Add potential crack repair at $300–800 per occurrence if settling or freeze-thaw damage develops, and the 10-year stamped concrete total lands at roughly $6,500–10,000 including the initial install. Pavers need joint sand replacement every 3–5 years at $200–400 per application and occasional individual paver replacement at $5–15 per unit if one chips or settles. Brick or stone pavers remain more expensive over the ownership window, while basic concrete pavers can end the decade close to stamped concrete or below it. The longer you own the patio, the smaller the cost advantage of stamped concrete becomes. To run the same comparison for your own size, region and climate over 10 to 30 years, use the <a href='/tools/stamped-concrete-vs-pavers-cost-calculator'>stamped concrete vs pavers cost calculator</a>.",
-      },
-      {
-        heading: "Repair: The Biggest Difference",
-        body: "This is where pavers have their strongest advantage. A damaged paver can be pulled out with a flat pry bar, a matching replacement dropped in, and joint sand swept back into place — a 30-minute fix that costs $5–15 in materials and leaves zero visible evidence of the repair. Stamped concrete crack repair is a fundamentally different situation. Matching the existing pattern, color, texture, and wear level of a stamped surface is extremely difficult even for experienced contractors. The stamp impression must align perfectly with the surrounding pattern. The color must match concrete that has aged and weathered for years. The texture must blend with a surface that has been sealed multiple times. In practice, stamped concrete repairs are almost always visible — the patch reads as newer and slightly different from the surrounding area regardless of how skilled the repair contractor is. A cracked stamped patio is a harder, more expensive, and less satisfying fix than a cracked paver patio. If you live in a climate or on soil conditions where cracking is likely, this single factor may justify the paver premium.",
-      },
-      {
-        heading: "Appearance: How Close Does Stamped Get?",
-        image: "https://images.pourcanvas.com/stamped-concrete-that-looks-like-pavers-grey.jpg",
-        imageAlt: "Grey stamped concrete patio that looks like pavers, stamped in a large running bond paver pattern",
-        imageCaption: "Stamped concrete made to look like pavers: a running bond paver stamp with a two-tone grey release. Up close, the missing sand joints give it away.",
-        body: "Modern stamped concrete replicates brick, stone, and slate patterns at 80–90% visual fidelity from normal viewing distance — standing height, 6+ feet away. A well-executed stamped patio with quality color layering is genuinely difficult to distinguish from real pavers in photographs and at conversational distance. Up close, the difference becomes apparent. Real pavers have genuine material depth — each unit is a separate physical object with its own slight color variation, edge wear, and surface texture. Sand-filled joints between pavers have a width and depth that stamped joint lines only simulate. The slight imperfections of individual manufactured or natural units create a visual richness that a continuous concrete surface approximates but cannot fully replicate. For specific patterns, stamped concrete is more convincing in some styles than others. Herringbone brick and cobblestone patterns are where stamped concrete is most successful — the regular geometry and uniform unit size play to stamped concrete's strengths. Natural flagstone with irregular thickness variation and organic edge shapes is where real stone retains a clear visual advantage over the stamped approximation.",
-        inspirationSlugs: ["herringbone-brick-patio", "flagstone-stamped-patio-buff", "ashlar-slate-patio-charcoal"],
-      },
-      {
-        heading: "Climate Performance: Freeze-Thaw and Heat",
-        body: "In freeze-thaw climates, pavers have a structural advantage. The joints between individual pavers act as expansion gaps — when the ground shifts with seasonal freeze-thaw cycling, the flexible joint system absorbs movement without cracking. Individual pavers may shift slightly but they don't fracture. Stamped concrete handles freeze-thaw stress at its control joints, but those joints are rigid cuts in a continuous slab. When movement exceeds what the control joints can handle, the slab cracks — and that crack is permanent and difficult to repair invisibly. Air-entrained concrete (with microscopic air bubbles mixed into the pour) mitigates freeze-thaw damage significantly but doesn't eliminate it entirely. In severe freeze-thaw markets — the upper Midwest, New England, and mountain regions — pavers' flexibility gives them a measurable durability advantage over any concrete surface. In hot, dry climates the picture reverses somewhat. Light-colored stamped concrete reflects solar radiation effectively and runs cooler than dark-colored pavers because the continuous slab has less thermal mass per unit of surface area. Neither material has a universal climate advantage — your specific region determines which performs better long-term.",
-      },
-      {
-        heading: "Resale Value: What Buyers Actually See",
-        body: "Real estate agents consistently report that paver patios signal higher-end construction and carry a slight premium in buyer perception. Pavers read as a deliberate material investment — buyers associate them with custom landscaping and higher property values. However, the actual resale premium of pavers vs stamped concrete is smaller than the installation cost gap. A well-maintained stamped concrete patio in a neutral color (medium grey, charcoal, or warm buff) photographs beautifully for listings, shows well during walkthroughs, and doesn't meaningfully discount the property compared to pavers in the same price tier neighborhood. The scenario where pavers clearly win on resale: higher-end properties ($500K+) in markets where competing listings feature paver hardscaping as a standard expectation. In that context, stamped concrete can read as a cost-cutting decision. For mid-range properties where both options would represent a quality outdoor living upgrade, the difference in buyer response is marginal. The ROI gap between stamped concrete and pavers at resale is substantially smaller than the upfront cost gap — stamped concrete's cost savings are not fully erased by a lower resale premium.",
-        inspirationSlugs: ["stamped-concrete-patio-grey"],
-      },
-      {
-        heading: "The Verdict: Which to Choose by Scenario",
-        body: "Choose stamped concrete when: budget is the primary driver and you are comparing against brick or stone pavers; you're covering a large surface area where the per-sq-ft savings multiply significantly; you want a seamless, continuous look without joint lines; or you're in a warm, dry climate where freeze-thaw isn't a concern and light-colored concrete stays cool. Choose pavers when: individual repairability matters — you're on expansive soil or in a severe freeze-thaw climate where cracking is probable rather than possible; you value genuine material texture and depth over visual approximation; you're covering a smaller, high-visibility area where the cost premium is manageable in absolute dollars; you're building a pool surround where drainage between joints and thermal expansion tolerance matter; or you're building a high-end property where buyer expectations include real stone or brick hardscaping. For most homeowners in moderate climates with moderate budgets, stamped concrete delivers 85–90% of the visual result of brick or stone pavers at a lower cost. The 10–15% gap in appearance and the repairability disadvantage are real trade-offs — but for the majority of residential patios, stamped concrete is the stronger overall value.",
-        inspirationSlugs: ["poured-concrete-patio", "herringbone-brick-patio"],
-      },
-    ],
-    relatedSlugs: [
-      "concrete-patio-vs-pavers",
-      "stamped-concrete-ideas",
-      "concrete-patio-cost",
-      "stamped-concrete-patterns",
-    ],
-    relatedMaterials: ["stamped-concrete", "concrete-pavers"],
-    faqs: [
-      {
-        question: "Is stamped concrete cheaper than pavers?",
-        answer:
-          `Usually, compared with brick or stone. Stamped concrete runs $12–18/sq ft installed vs ${pavers} for concrete pavers and up to about $${paverTypeHigh} for clay brick, travertine or porcelain. On a 400 sq ft patio, stamped saves several thousand dollars over brick or stone but costs about the same as basic concrete pavers. The gap narrows over 10+ years due to resealing costs ($400–1,200 every 2–3 years).`,
-      },
-      {
-        question: "Does stamped concrete crack more than pavers?",
-        answer:
-          "Stamped concrete can develop cracks along control joints, especially in freeze-thaw climates. Pavers don't crack in the same way — individual pavers can chip but the flexible joint system absorbs ground movement. For areas with significant freeze-thaw cycling, pavers have a durability advantage. Air-entrained concrete mitigates freeze-thaw damage but doesn't eliminate it entirely.",
-      },
-      {
-        question: "Can you tell the difference between stamped concrete and pavers?",
-        answer:
-          "At normal viewing distance (standing height, 6+ feet away), high-quality stamped concrete is difficult to distinguish from real pavers. Up close, pavers have genuine material depth, slight color variation per unit, and sand-filled joints that stamped concrete approximates but doesn't replicate. Herringbone brick and cobblestone patterns are where stamped is most convincing; irregular flagstone is where real stone retains a clear edge.",
-      },
-      {
-        question: "Which is better around a pool: stamped concrete or pavers?",
-        answer:
-          "Pavers have a slight edge for pool surrounds. The joints between pavers provide drainage, the individual pieces handle thermal expansion well, and a damaged paver near the pool can be replaced without touching the surrounding surface. However, stamped concrete with a non-slip finish and proper drainage slope works fine for most residential pools — the cost savings of $3,000–5,000 on a typical pool deck make it the more common choice.",
       },
     ],
   },

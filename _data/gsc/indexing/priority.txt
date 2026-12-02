@@ -1,6 +1,11 @@
 # Requested first, top to bottom (one URL per line). Validated demand, existing page unknown to Google (2026-11-19).
-https://pourcanvas.com/tools/stamped-concrete-color-picker
+# 2026-12-02 rank push batch 1 (stamped-vs-pavers 301 target, paver calculator consolidation):
 https://pourcanvas.com/tools/stamped-concrete-vs-pavers-cost-calculator
+https://pourcanvas.com/
+https://pourcanvas.com/blog/patio/concrete-patio-vs-pavers
+https://pourcanvas.com/tools/paver-calculator
+https://pourcanvas.com/tools
+https://pourcanvas.com/tools/stamped-concrete-color-picker
 https://pourcanvas.com/tools/pool-deck-resurfacing-cost-calculator
 https://pourcanvas.com/blog/driveway/concrete-driveway-vs-asphalt
 https://pourcanvas.com/blog/patio/cool-deck-vs-kool-deck
@@ -9,7 +14,6 @@ https://pourcanvas.com/materials/salt-finish
 https://pourcanvas.com/materials/concrete-overlay
 https://pourcanvas.com/blog/patio/stamped-concrete-ideas
 https://pourcanvas.com/blog/patio/pool-deck-ideas-concrete
-https://pourcanvas.com/tools
 https://pourcanvas.com/walkway
 https://pourcanvas.com/patio
 https://pourcanvas.com/driveway

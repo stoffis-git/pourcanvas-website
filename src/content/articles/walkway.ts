@@ -143,7 +143,7 @@ export const walkwayArticles: Article[] = [
       },
       {
         heading: "Applying the Same Decision to a Patio or Driveway",
-        body: "The flagstone vs. concrete trade-off for a walkway is identical when applied to a patio or driveway — just scaled up. A flagstone patio runs $25–45/sq ft vs. $12–18/sq ft for stamped concrete; a flagstone driveway is impractical for most vehicles. The cost and maintenance comparison holds at every surface size. If you're deciding on materials for multiple outdoor surfaces simultaneously, stamped concrete wins on value at every scale unless authentic material texture is a hard requirement for the property's sale price. If flagstone is out of budget, these <a href='/blog/walkway/concrete-walkway-ideas'>concrete pathway ideas</a> and <a href='/blog/walkway/stepping-stone-walkway-ideas'>stepping stone walkway ideas</a> get a similar look for less. For patios, compare <a href='/blog/patio/stamped-concrete-vs-pavers'>stamped concrete vs pavers</a>.",
+        body: "The flagstone vs. concrete trade-off for a walkway is identical when applied to a patio or driveway — just scaled up. A flagstone patio runs $25–45/sq ft vs. $12–18/sq ft for stamped concrete; a flagstone driveway is impractical for most vehicles. The cost and maintenance comparison holds at every surface size. If you're deciding on materials for multiple outdoor surfaces simultaneously, stamped concrete wins on value at every scale unless authentic material texture is a hard requirement for the property's sale price. If flagstone is out of budget, these <a href='/blog/walkway/concrete-walkway-ideas'>concrete pathway ideas</a> and <a href='/blog/walkway/stepping-stone-walkway-ideas'>stepping stone walkway ideas</a> get a similar look for less. For patios, compare costs with the <a href='/tools/stamped-concrete-vs-pavers-cost-calculator'>stamped concrete vs pavers cost calculator</a>.",
       },
       {
         heading: "Resale Value: Does Flagstone Add More Than Concrete?",
@@ -269,10 +269,10 @@ export const walkwayArticles: Article[] = [
     slug: "concrete-walkway-cost",
     relatedTools: ["paver-walkway-cost-calculator", "paver-base-calculator", "polymeric-sand-calculator"],
     pillar: "walkway",
-    title: "Concrete Walkway Cost: What Homeowners Pay in 2026",
+    title: `Concrete Walkway Cost: What Homeowners Pay in ${CURRENT_YEAR}`,
     headline: "How Much Does a Concrete Walkway Cost?",
     metaDescription:
-      "Concrete walkway cost in 2026: plain $6–10/sq ft, stamped $12–18/sq ft, exposed aggregate $8–14/sq ft. Breakdown by finish, width, and regional labor.",
+      `Concrete walkway cost in ${CURRENT_YEAR}: plain $6–10/sq ft, stamped $12–18/sq ft, exposed aggregate $8–14/sq ft. Breakdown by finish, width, and regional labor.`,
     targetKeywords: ["concrete walkway cost", "walkway installation price"],
     ogImage: "https://images.pourcanvas.com/walkway-concrete-cost.jpg",
     publishedAt: "2026-03-31",
@@ -376,7 +376,7 @@ export const walkwayArticles: Article[] = [
       },
       {
         heading: "Curved Concrete vs. Curved Pavers",
-        body: "Curved walkways are easier to execute in concrete than in pavers. Concrete forms can follow any curve — the material is poured and shaped. Paver installations require cutting individual units at the inside of the curve, which is labor-intensive and produces visible cut edges if not done carefully. Concrete with a flagstone stamp achieves the same natural, organic appearance as a paver path without the cutting labor. The total cost of a quality curved concrete walkway with stamped finish ($12–18/sq ft) is comparable to a paver installation ($14–22/sq ft), but concrete is lower-maintenance and structurally monolithic — individual pavers sink and shift; a poured path doesn't.",
+        body: "Curved walkways are easier to execute in concrete than in pavers. Concrete forms can follow any curve — the material is poured and shaped. Paver installations require cutting individual units at the inside of the curve, which is labor-intensive and produces visible cut edges if not done carefully. Concrete with a flagstone stamp achieves the same natural, organic appearance as a paver path without the cutting labor. The total cost of a quality curved concrete walkway with stamped finish ($12–18/sq ft) is comparable to a paver installation ($14–22/sq ft), but concrete is lower-maintenance and structurally monolithic — individual pavers sink and shift; a poured path doesn't. If you still prefer pavers, the <a href=\"/tools/paver-calculator\">paver calculator</a> adds the extra waste allowance for curved edges to the unit count.",
       },
       {
         heading: "Designing Curves That Connect Front and Back",
@@ -477,7 +477,7 @@ export const walkwayArticles: Article[] = [
     pillar: "walkway",
     title: "Walkway Lighting Ideas: What Works and What to Avoid",
     headline: "Front Walkway Lighting Ideas That Actually Look Good",
-    metaDescription: "Walkway lighting ideas: low-voltage LED path lights $150–300 DIY or $500–2,000 installed. Path lights, uplighting, and step lighting options for 2026.",
+    metaDescription: `Walkway lighting ideas: low-voltage LED path lights $150–300 DIY or $500–2,000 installed. Path lights, uplighting, and step lighting options for ${CURRENT_YEAR}.`,
     targetKeywords: ["walkway lighting ideas", "front path lighting", "outdoor walkway lights"],
     ogImage: "https://images.pourcanvas.com/walkway-lighting-ideas.jpg",
     publishedAt: "2026-03-31",

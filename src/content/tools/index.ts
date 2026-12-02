@@ -17,10 +17,10 @@ import { stampedConcreteVsPaversCostCalculator } from "./stamped-concrete-vs-pav
 import { stampedConcreteColorPicker } from "./stamped-concrete-color-picker";
 
 export const toolPages: ToolConfig[] = [
+  paverCalculator,
   paverPatioCostCalculator,
   paverInstallationCostCalculator,
   patioCostCalculator,
-  paverCalculator,
   paverBaseCalculator,
   paverSandCalculator,
   polymericSandCalculator,

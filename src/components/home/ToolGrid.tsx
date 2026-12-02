@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { TOOL_CATEGORIES, toolPages } from "@/content/tools";
+import { FeaturedPaverCard } from "@/components/tools/FeaturedPaverCard";
 
 /** All tools grouped by category, as cards. */
 const ToolGrid = () => (
@@ -10,8 +11,9 @@ const ToolGrid = () => (
         <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Calculators for every step</h2>
         <p className="text-muted-foreground leading-relaxed">From choosing a material to ordering base gravel and joint sand.</p>
       </div>
+      <FeaturedPaverCard />
       {TOOL_CATEGORIES.map((cat) => {
-        const tools = toolPages.filter((t) => t.category === cat.id);
+        const tools = toolPages.filter((t) => t.category === cat.id && t.slug !== "paver-calculator");
         if (tools.length === 0) return null;
         return (
           <div key={cat.id} className="mb-10">

@@ -164,6 +164,8 @@ export interface ToolConfig {
   relatedTools: string[];
   relatedGuides: { label: string; to: string }[];
   nextStep?: { slug: string; label: string };
+  /** Small cross-link under "Last updated", e.g. to hand count intent to the paver calculator. */
+  topLink?: { lead: string; to: string; label: string };
   /** Text that must appear in the prerendered HTML (QA). */
   expectedDefaultResult: string;
   keywords: string[];

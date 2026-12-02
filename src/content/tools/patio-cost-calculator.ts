@@ -72,7 +72,7 @@ export const patioCostCalculator: ToolConfig = {
     },
     {
       heading: "Stamped Concrete vs. Pavers: Price per Sq Ft",
-      body: `<p>Stamped concrete (${pr("stamped-concrete")} per sq ft) overlaps with concrete pavers (${pr("concrete-paver")}). A 12×16 stamped patio comes to about ${moneyRange(stamped.total)}, against ${moneyRange(paver.total)} for pavers.</p>${materialComparison(["concrete-paver", "stamped-concrete", "clay-brick"], [12, 16])}<p>Stamped concrete gives a paver or stone look without joints for weeds, but it needs resealing and shows cracks. Price it in detail with the ${a(SLABCALC.stampedCost, "stamped concrete cost calculator")}, browse finishes on our ${a("/materials/stamped-concrete", "stamped concrete")} page, and compare upkeep in ${a("/blog/patio/stamped-concrete-vs-pavers", "stamped concrete vs pavers")}. For upkeep over the years, the break-even year, regional prices and driveways, use the ${a("/tools/stamped-concrete-vs-pavers-cost-calculator", "stamped concrete vs pavers cost calculator")}.</p>`,
+      body: `<p>Stamped concrete (${pr("stamped-concrete")} per sq ft) overlaps with concrete pavers (${pr("concrete-paver")}). A 12×16 stamped patio comes to about ${moneyRange(stamped.total)}, against ${moneyRange(paver.total)} for pavers.</p>${materialComparison(["concrete-paver", "stamped-concrete", "clay-brick"], [12, 16])}<p>Stamped concrete gives a paver or stone look without joints for weeds, but it needs resealing and shows cracks. Price it in detail with the ${a(SLABCALC.stampedCost, "stamped concrete cost calculator")}, browse finishes on our ${a("/materials/stamped-concrete", "stamped concrete")} page. For upkeep over the years, the break-even year, regional prices and driveways, use the ${a("/tools/stamped-concrete-vs-pavers-cost-calculator", "stamped concrete vs pavers cost calculator")}.</p>`,
     },
     {
       heading: "Flagstone vs. Concrete Patio Cost",
@@ -138,7 +138,7 @@ export const patioCostCalculator: ToolConfig = {
   relatedGuides: [
     { label: "concrete patio vs pavers guide", to: "/blog/patio/concrete-patio-vs-pavers" },
     { label: "flagstone vs concrete comparison", to: "/blog/walkway/flagstone-vs-concrete-walkway" },
-    { label: "Stamped Concrete vs Pavers", to: "/blog/patio/stamped-concrete-vs-pavers" },
+    { label: "15 Stamped Concrete Patio Ideas", to: "/blog/patio/stamped-concrete-ideas" },
     { label: "How Much Does a Concrete Patio Cost?", to: "/blog/patio/concrete-patio-cost" },
     { label: "What Is Flagstone? Types, Uses and Setting Methods", to: "/materials/flagstone" },
     { label: "Stamped Concrete: Cost, Patterns and When to Use It", to: "/materials/stamped-concrete" },

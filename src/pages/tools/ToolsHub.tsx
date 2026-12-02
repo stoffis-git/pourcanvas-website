@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SeoHead } from "@/components/SeoHead";
 import { TOOL_CATEGORIES, toolPages } from "@/content/tools";
+import { FeaturedPaverCard } from "@/components/tools/FeaturedPaverCard";
 
 const SITE_URL = "https://pourcanvas.com";
 
@@ -33,8 +34,9 @@ const ToolsHub = () => (
       <p className="max-w-3xl text-base md:text-lg font-body text-foreground/80 leading-relaxed mb-12">
         Plan a patio, walkway or driveway in minutes. Every calculator gives you the material list and the installed cost together, uses dated, sourced U.S. pricing, and lets you share your result with a link.
       </p>
+      <FeaturedPaverCard headingTag="h2" />
       {TOOL_CATEGORIES.map((cat) => {
-        const tools = toolPages.filter((t) => t.category === cat.id);
+        const tools = toolPages.filter((t) => t.category === cat.id && t.slug !== "paver-calculator");
         if (tools.length === 0) return null;
         return (
           <section key={cat.id} className="mb-12">

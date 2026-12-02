@@ -177,6 +177,6 @@ export const paverSandCalculator: ToolConfig = {
     { label: "concrete patio vs pavers comparison", to: "/blog/patio/concrete-patio-vs-pavers" },
     { label: "Concrete Walkway Design Guide: Styles, Costs & Ideas", to: "/guides/concrete-walkway" },
     { label: "Complete Concrete Patio Guide", to: "/guides/concrete-patio" },
-    { label: "Stamped Concrete vs Pavers", to: "/blog/patio/stamped-concrete-vs-pavers" },
+    { label: "Stamped Concrete vs Pavers Cost Calculator", to: "/tools/stamped-concrete-vs-pavers-cost-calculator" },
   ],
 };

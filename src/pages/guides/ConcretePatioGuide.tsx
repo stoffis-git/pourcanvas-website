@@ -242,8 +242,8 @@ const ConcretePatioGuide = () => (
           Climate should drive the decision more than aesthetics. In freeze-thaw regions (Midwest, Northeast), pavers' flexible joints handle ground movement better. In hot, dry climates (Southwest, Southeast), concrete's rigid slab is an advantage — no joint sand to wash out, no weed growth between pavers. If budget is the deciding factor, concrete wins clearly; if long-term repairability matters most, pavers are worth the premium.
         </p>
         <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-          <Link to="/blog/patio/stamped-concrete-vs-pavers" className="text-primary hover:underline">
-            Full comparison: Stamped Concrete vs Pavers — Cost, Durability & Maintenance →
+          <Link to="/tools/stamped-concrete-vs-pavers-cost-calculator" className="text-primary hover:underline">
+            Stamped Concrete vs Pavers Cost Calculator: upfront and lifetime cost →
           </Link>
           <Link to="/blog/patio/concrete-patio-vs-pavers" className="text-primary hover:underline">
             Full comparison: Concrete Patio vs Pavers — Which Is Right for You? →

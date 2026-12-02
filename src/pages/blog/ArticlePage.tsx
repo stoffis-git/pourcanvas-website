@@ -99,9 +99,7 @@ const ArticlePage = () => {
             : new Date(article.publishedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}
         </p>
 
-        <p className="text-base md:text-lg font-body text-foreground/80 leading-relaxed mb-10">
-          {article.intro}
-        </p>
+        <p className="text-base md:text-lg font-body text-foreground/80 leading-relaxed mb-10" dangerouslySetInnerHTML={{ __html: article.intro }} />
 
         {article.toolWidget && <LeanWidget widget={article.toolWidget} source={`blog/${article.pillar}/${article.slug}`} />}
 

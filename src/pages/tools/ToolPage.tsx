@@ -66,7 +66,12 @@ const ToolPage = () => {
 
         <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground leading-tight mb-4">{tool.h1}</h1>
         <p className="max-w-3xl text-base md:text-lg font-body text-foreground/80 leading-relaxed mb-3">{tool.intro}</p>
-        <p className="text-xs font-body text-muted-foreground mb-8">Last updated: {fmtDate(tool.lastUpdated)}</p>
+        <p className={`text-xs font-body text-muted-foreground ${tool.topLink ? "mb-2" : "mb-8"}`}>Last updated: {fmtDate(tool.lastUpdated)}</p>
+        {tool.topLink && (
+          <p className="text-sm font-body text-foreground/80 mb-8">
+            {tool.topLink.lead} → <Link to={tool.topLink.to} className="text-primary hover:underline">{tool.topLink.label}</Link>
+          </p>
+        )}
 
         {tool.engine === "paving" ? <PavingTool config={tool} /> : tool.engine === "pool-deck" ? <PoolDeckTool config={tool} /> : tool.engine === "stamped-vs-pavers" ? <StampedVsPaversTool config={tool} /> : tool.engine === "stamped-color" ? <StampedColorTool config={tool} /> : <FinishTool config={tool} />}
 

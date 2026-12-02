@@ -20,6 +20,7 @@
     { "source": "/inspiration/exposed-aggregate-driveway-grey-contemporary", "destination": "/inspiration/exposed-aggregate-driveway-grey", "permanent": true },
     { "source": "/inspiration/stamped-concrete-walkway-grey-ranch", "destination": "/inspiration/stamped-concrete-walkway-grey", "permanent": true },
     { "source": "/inspiration/pool-deck-broom-finish", "destination": "/inspiration/concrete-pool-deck-grey", "permanent": true },
-    { "source": "/inspiration/modern-large-slab-driveway", "destination": "/inspiration/large-slab-driveway-grass-joints", "permanent": true }
+    { "source": "/inspiration/modern-large-slab-driveway", "destination": "/inspiration/large-slab-driveway-grass-joints", "permanent": true },
+    { "source": "/blog/patio/stamped-concrete-vs-pavers", "destination": "/tools/stamped-concrete-vs-pavers-cost-calculator", "permanent": true }
   ]
 }

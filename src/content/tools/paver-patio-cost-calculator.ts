@@ -28,6 +28,7 @@ import { pavingAt, SLABCALC, a } from "./_shared";
 const defaults = { length: 12, width: 16, material: "concrete-paver" as const };
 const d = pavingAt(defaults);
 const big = pavingAt({ ...defaults, length: 20, width: 20 });
+const twelve = pavingAt({ ...defaults, length: 12, width: 12 });
 const brick = pavingAt({ ...defaults, material: "clay-brick" });
 const sod = pavingAt({ ...defaults, removal: "sod" });
 const old = pavingAt({ ...defaults, removal: "concrete" });
@@ -63,9 +64,10 @@ export const paverPatioCostCalculator: ToolConfig = {
   metaDescription: `How much does a paver patio cost? ${perSqftRange(d.proPerSqft)} per sq ft installed: about ${moneyRange(d.pro)} for a 12×16 and ${moneyRange(big.pro)} for a 20×20. Labor, materials and base included.`,
   intro: `As of ${CURRENT_YEAR}, a paver patio costs ${perSqftRange(d.proPerSqft)} per square foot installed with concrete pavers. A 12×16 patio runs ${moneyRange(d.pro)}; a 20×20 runs ${moneyRange(big.pro)}. Enter your size and material to get the installed cost, the materials-vs-labor split and the full material list.`,
   datePublished: "2026-10-10",
-  lastUpdated: "2026-10-10",
+  lastUpdated: "2026-12-02",
   pavingDefaults: defaults,
   pavingView: "cost",
+  topLink: { lead: "Need counts, not cost?", to: "/tools/paver-calculator", label: "Paver Calculator" },
   nextStep: { slug: "paver-calculator", label: "Get the exact material list" },
   expectedDefaultResult: moneyRange(d.pro),
   keywords: ["paver patio cost calculator", "estimate paver patio cost", "cost calculator for paver patio", "patio paving cost calculator", "paver patio cost"],
@@ -118,7 +120,7 @@ export const paverPatioCostCalculator: ToolConfig = {
       body: `<p>The laying pattern changes how many pavers you buy, because diagonal and interlocking layouts need more cuts at the edges. The installed estimate in the calculator uses one flat rate per square foot, so the table shows where the pattern shows up first: the waste allowance, the number of 6×9 pavers and the materials bill for a 12×16 patio.</p>${htmlTable(
         ["Pattern", "Extra for cuts", "Pavers to buy", "Materials (DIY, typical)"],
         byPattern.map(([p, r]) => [PATTERN_LABELS[p], `${Math.round(r.wastePct * 100)}%`, num(r.paverCount), money(r.materials.typical)]),
-      )}<p>Herringbone needs ${num(herring.paverCount - d.paverCount)} more pavers than running bond on the same patio, and every edge piece is an angled cut, so contractors usually quote it higher on labor too. Running bond is the cheapest pattern to buy and to lay. Get the exact count for your size and pattern with the ${a("/tools/paver-calculator", "paver calculator")}, and see how a patterned paver patio compares with the stamped look in our ${a("/blog/patio/stamped-concrete-vs-pavers", "stamped concrete vs pavers comparison")}.</p>`,
+      )}<p>Herringbone needs ${num(herring.paverCount - d.paverCount)} more pavers than running bond on the same patio, and every edge piece is an angled cut, so contractors usually quote it higher on labor too. Running bond is the cheapest pattern to buy and to lay. Get the exact count for your size and pattern with the ${a("/tools/paver-calculator", "paver calculator")}, and see how a patterned paver patio compares with the stamped look in the ${a("/tools/stamped-concrete-vs-pavers-cost-calculator", "stamped concrete vs pavers cost calculator")}.</p>`,
     },
     {
       heading: "Paver Patio Cost per Square Foot Explained",
@@ -139,6 +141,10 @@ export const paverPatioCostCalculator: ToolConfig = {
     {
       question: "How much does a 12×16 paver patio cost?",
       answer: `According to PourCanvas, a 12×16 (192 sq ft) concrete paver patio costs about ${moneyRange(d.pro)} installed, or ${perSqftRange(d.proPerSqft)} per square foot. The typical estimate is ${money(d.pro.typical)}. Clay brick raises it to about ${moneyRange(brick.pro)}.`,
+    },
+    {
+      question: "How much should a 12x12 paver patio cost?",
+      answer: `A 12x12 (${num(twelve.area)} sq ft) concrete paver patio should cost about ${moneyRange(twelve.pro)} installed, or ${perSqftRange(twelve.proPerSqft)} per square foot. Small patios often carry a contractor minimum, so quotes near the top of that range are common.`,
     },
     {
       question: "How much does a 20×20 paver patio cost?",
@@ -173,7 +179,7 @@ export const paverPatioCostCalculator: ToolConfig = {
   ],
   relatedGuides: [
     { label: "concrete patio vs pavers guide", to: "/blog/patio/concrete-patio-vs-pavers" },
-    { label: "stamped concrete vs pavers comparison", to: "/blog/patio/stamped-concrete-vs-pavers" },
+    { label: "Stamped Concrete vs Pavers Cost Calculator", to: "/tools/stamped-concrete-vs-pavers-cost-calculator" },
     { label: "Concrete Pavers: Cost, Styles and Installation", to: "/materials/concrete-pavers" },
     { label: "Concrete Patio Ideas", to: "/blog/patio/concrete-patio-ideas" },
     { label: "Complete Concrete Patio Guide", to: "/guides/concrete-patio" },

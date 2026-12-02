@@ -1,5 +1,6 @@
 import type { InspirationPage } from "../types";
 import { moneyRange, perSqftRange } from "@/lib/format";
+import { CURRENT_YEAR } from "@/lib/year";
 import { INSTALLED, type Range } from "@/lib/tools/data/paving";
 
 const plainR = INSTALLED["plain-concrete"];
@@ -105,7 +106,7 @@ export const inspirationPages: InspirationPage[] = [
     title: "Cobblestone Border Driveway Ideas | PourCanvas",
     headline: "Cobblestone Border Driveway",
     metaDescription:
-      "A cobblestone border instantly elevates a plain concrete driveway. See how it's done and what it costs in 2026.",
+      `A cobblestone border instantly elevates a plain concrete driveway. See how it's done and what it costs in ${CURRENT_YEAR}.`,
     ogImage: "https://images.pourcanvas.com/inspiration-cobblestone-driveway-border.jpg",
     heroAlt: "Concrete driveway with cobblestone stamped border detail",
     dominantColor: "#98978c",
@@ -251,7 +252,7 @@ export const inspirationPages: InspirationPage[] = [
     slug: "concrete-pool-deck-grey",
     title: "Grey Concrete Pool Deck Ideas & Inspiration | PourCanvas",
     headline: "Grey Concrete Pool Deck",
-    metaDescription: "A grey concrete pool deck stays cool underfoot and pairs with any pool style. See the best grey tones and finishes for 2026.",
+    metaDescription: `A grey concrete pool deck stays cool underfoot and pairs with any pool style. See the best grey tones and finishes for ${CURRENT_YEAR}.`,
     ogImage: "https://images.pourcanvas.com/inspiration-concrete-pool-deck-grey.jpg",
     heroAlt: "Grey concrete pool deck with cool-toned finish surrounding a modern pool",
     dominantColor: "#9a9a92",

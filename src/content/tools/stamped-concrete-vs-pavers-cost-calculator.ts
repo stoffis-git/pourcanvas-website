@@ -63,7 +63,7 @@ export const stampedConcreteVsPaversCostCalculator: ToolConfig = {
   metaDescription: `Is stamped concrete cheaper than pavers? A 15×20 patio runs ${moneyRange(d.stamped.upfront)} stamped vs ${moneyRange(d.pavers.upfront)} in pavers. See upkeep, 20-year cost and break-even.`,
   intro: `As of ${CURRENT_YEAR}, stamped concrete costs ${sqft(stampedStd)} per square foot installed and concrete pavers ${sqft(paverStd)}. A 15×20 patio runs ${moneyRange(d.stamped.upfront)} stamped vs ${moneyRange(d.pavers.upfront)} in pavers; with 20 years of estimated upkeep in a freeze-thaw climate, about ${money(d.stamped.lifetime.typical)} vs ${money(d.pavers.lifetime.typical)}. Enter your size, climate and design to compare both.`,
   datePublished: "2026-11-19",
-  lastUpdated: "2026-11-19",
+  lastUpdated: "2026-12-02",
   svpDefaults: {},
   expectedDefaultResult: moneyRange(d.stamped.upfront),
   keywords: [
@@ -73,6 +73,9 @@ export const stampedConcreteVsPaversCostCalculator: ToolConfig = {
     "pavers vs stamped concrete price",
     "pavers vs concrete driveway",
     "cost of pavers vs stamped concrete",
+    "stamped concrete patio vs pavers",
+    "stamped concrete or pavers",
+    "is stamped concrete cheaper than pavers",
   ],
   tips: [
     `Compare quotes per square foot: mid-range stamped runs ${sqft(STAMPED_TIER.standard)}, concrete pavers ${sqft(INSTALLED["concrete-paver"])}.`,
@@ -156,8 +159,11 @@ export const stampedConcreteVsPaversCostCalculator: ToolConfig = {
       )}<p>Expected lifespans overlap: about ${yrs(LIFESPAN_YEARS.stamped)} for stamped concrete and ${yrs(LIFESPAN_YEARS.pavers)} for pavers when maintained. Our ${a("/blog/patio/concrete-patio-crack-repair", "concrete patio crack repair guide")} explains which cracks are cosmetic.</p>`,
     },
     {
-      heading: "Looks, Resale and Combining Both",
-      body: `<p>Stamped concrete gives a seamless surface and can mimic slate, cobblestone or wood plank. Pavers are real units with real joints, depth and color variation, which reads as higher-end up close. Neither has a published resale premium.</p>${table(
+      heading: "Stamped Concrete That Looks Like Pavers: Looks and Resale",
+      image: "https://images.pourcanvas.com/stamped-concrete-that-looks-like-pavers-grey.jpg",
+      imageAlt: "Grey stamped concrete patio that looks like pavers, stamped in a large running bond paver pattern",
+      imageCaption: "Stamped concrete made to look like pavers: a running bond paver stamp with a two-tone grey release. Up close, the missing sand joints give it away.",
+      body: `<p>Stamped concrete gives a seamless surface and can mimic slate, cobblestone or wood plank. From standing height, a well-colored stamped patio is hard to tell from real pavers, especially in photos. Up close the difference shows: pavers are real units with sand-filled joints, edge wear and color variation from piece to piece, which stamp lines only imitate and which reads as higher-end. Regular patterns such as herringbone brick and cobblestone are where stamped concrete is most convincing; irregular natural flagstone is where real stone keeps a clear edge. Neither has a published resale premium.</p>${table(
         ["If you want", "Better pick", "Why"],
         [
           ["The lowest price for a pattern", "Basic stamped", `${sqft(STAMPED_TIER.basic)} per sq ft`],
@@ -167,6 +173,20 @@ export const stampedConcreteVsPaversCostCalculator: ToolConfig = {
           ["A paver look on a budget", "Stamped field + paver border", "Pavers only where they show most"],
         ],
       )}<p>Browse the ${a("/materials/stamped-concrete", "stamped concrete guide")} and the ${a("/materials/concrete-pavers", "concrete pavers guide")} for finishes, or let the ${a("/tools/concrete-finish-selector", "concrete finish selector")} rank poured finishes for your patio.</p>`,
+    },
+    {
+      heading: "Stamped Concrete or Pavers? Verdict by Scenario",
+      body: `<p>Price alone rarely settles it, because mid-range stamped concrete and concrete pavers start close together (on a 15×20 patio: ${gap(d)}). The situation usually decides:</p>${table(
+        ["Your situation", "Better pick", "Why"],
+        [
+          ["Large surface, one crew, one pour", "Stamped concrete", "No hand-setting of hundreds of units"],
+          ["Expansive soil or hard freeze-thaw winters", "Pavers", "Units flex and can be relaid; slab cracks are permanent"],
+          ["Small, high-visibility spot such as a front entry", "Pavers", "The premium stays small in dollars, and real texture shows up close"],
+          ["Pool surround", "Pavers", "Joints drain and absorb movement; a damaged unit swaps out"],
+          ["Higher-end home where buyers expect stone or brick", "Brick or stone pavers", "Stamped can read as a cost cut"],
+          ["Warm, dry climate", "Light-colored stamped concrete", "No freeze-thaw cracking, and light colors stay cooler"],
+        ],
+      )}<p>For most patios in moderate climates on a moderate budget, stamped concrete is the stronger value; where cracking is likely or repairs must be invisible, pavers earn their premium. Run your own size and climate through the calculator above to see which one is cheaper over the years you plan to stay.</p>`,
     },
     {
       heading: "DIY Pavers vs Hiring Out Stamped Concrete",
@@ -235,11 +255,11 @@ export const stampedConcreteVsPaversCostCalculator: ToolConfig = {
     "paver-calculator",
   ],
   relatedGuides: [
-    { label: "stamped concrete vs pavers comparison", to: "/blog/patio/stamped-concrete-vs-pavers" },
     { label: "concrete patio vs pavers guide", to: "/blog/patio/concrete-patio-vs-pavers" },
     { label: "Stamped Concrete: Patterns, Cost and Care", to: "/materials/stamped-concrete" },
     { label: "Concrete Pavers: Cost, Styles and Installation", to: "/materials/concrete-pavers" },
     { label: "Stamped Concrete Patterns", to: "/blog/patio/stamped-concrete-patterns" },
     { label: "Stamped Concrete Driveway Cost", to: "/blog/driveway/stamped-concrete-driveway-cost" },
+    { label: "15 Stamped Concrete Patio Ideas", to: "/blog/patio/stamped-concrete-ideas" },
   ],
 };
