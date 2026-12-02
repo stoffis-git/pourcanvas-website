@@ -13,6 +13,7 @@ import {
   HOUSES,
   PATTERNS,
   RELEASE_FAMILIES,
+  SYSTEM_LABELS,
   TEXTURE_SHARE,
   TRIMS,
   isBaseChip,
@@ -355,11 +356,12 @@ export function calculateColor(input: ColorInputs): ColorResult {
   const ctx = { pattern: input.pattern, house: input.house, trim: input.trim, use: input.use, sun: input.sun, climate: input.climate };
   const evaluation = evaluatePair({ baseHex: base.ref.hex, releaseHex: release.ref.hex, baseSr: base.sr.typical, releaseSr: srOfHex(release.ref.hex) }, ctx);
 
-  const systems: ColorSystem[] = ["brickform", "butterfield", "solomon"];
+  const systems: ColorSystem[] = ["brickform", "butterfield", "increte", "solomon"];
   const baseMatches = Object.fromEntries(systems.map((s) => [s, familyMatches("base", base.id, s)])) as ColorResult["baseMatches"];
   const releaseMatches = {
     brickform: familyMatches("release", release.id, "brickform"),
     butterfield: familyMatches("release", release.id, "butterfield"),
+    increte: familyMatches("release", release.id, "increte"),
   };
 
   const white = baseFamily("white").sr.typical;
@@ -429,9 +431,9 @@ export function colorParamsFromInputs(input: ColorInputs, defaults?: ColorInputs
   return p;
 }
 
-/** "Brickform Adobe Buff (1080)", "Butterfield U10 Sonoran Tan", "Solomon 750 Desert Tan". */
+/** "Brickform Adobe Buff (1080)", "Butterfield U10 Sonoran Tan", "Increte Walnut (940)", "Solomon 750 Desert Tan". */
 export function chipLabel(c: Chip) {
-  if (c.system === "brickform") return `Brickform ${c.name} (${c.code})`;
+  if (c.system === "brickform" || c.system === "increte") return `${SYSTEM_LABELS[c.system]} ${c.name} (${c.code})`;
   if (c.system === "butterfield") return `Butterfield ${c.code} ${c.name}`;
   return `Solomon ${c.code} ${c.name}`;
 }

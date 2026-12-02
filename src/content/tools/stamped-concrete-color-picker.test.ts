@@ -15,6 +15,11 @@ describe("stamped-concrete-color-picker config", () => {
     expect(cfg.title).toContain(`${UNIQUE_CHART_COLORS} Chart Colors`);
     expect(UNIQUE_CHART_COLORS).toBe(new Set(CHIPS.map((c) => `${c.system}:${c.name}`)).size);
     expect(UNIQUE_CHART_COLORS).toBeLessThan(CHIPS.length);
+    const increte = CHIPS.filter((c) => c.system === "increte");
+    expect(new Set(increte.map((c) => c.name)).size).toBe(increte.length);
+    expect(UNIQUE_CHART_COLORS).toBe(new Set(CHIPS.filter((c) => c.system !== "increte").map((c) => `${c.system}:${c.name}`)).size + increte.length);
+    expect(body).toContain("Increte");
+    expect(cfg.summary).toContain("Increte");
     expect(cfg.metaDescription).toContain(pct(d.evaluation.sr));
     expect(cfg.metaDescription).toContain(String(BASE_FAMILIES.length * RELEASE_FAMILIES.length));
     expect(cfg.intro).toContain(pct(d.evaluation.sr));

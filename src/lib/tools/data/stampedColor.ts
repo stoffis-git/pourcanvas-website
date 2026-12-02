@@ -1,6 +1,6 @@
 // Stamped concrete color picker data. Same Source / SourcedRange pattern as data/paving.ts; /methodology renders this file.
 // Every color name and code below was read from the manufacturer's current public chart (URLs in S, checked 2026-12-01).
-// HEX VALUES ARE SCREEN APPROXIMATIONS: sampled from the online chart chips (PDF chips for Brickform and Solomon, swatch
+// HEX VALUES ARE SCREEN APPROXIMATIONS: sampled from the online chart chips (PDF chips for Brickform, Increte and Solomon, swatch
 // photos for Butterfield). Printed cards, mix design, finishing and sealer all change the real color; confirm with a physical sample.
 import type { Source, SourcedRange, SourcedValue } from "./paving";
 import { FINISH_SOURCES } from "./finish";
@@ -21,6 +21,9 @@ const S = {
   butterfieldHardener: { label: "Butterfield Color: Perma-Shake color hardener chart", url: "https://www.butterfieldcolor.com/product/perma-cast-shake-color-hardener/", date: "2026-12-01" },
   butterfieldRelease: { label: "Butterfield Color: Perma-Cast antiquing release chart", url: "https://www.butterfieldcolor.com/product/perma-cast-antiquing-release/", date: "2026-12-01" },
   butterfieldIntegral: { label: "Butterfield Color: Uni-Mix integral color chart", url: "https://www.butterfieldcolor.com/product/uni-mix-integral-concrete-colorant/", date: "2026-12-01" },
+  increteCard: { label: "Increte Systems Colors chart CC-38 (color hardener, color release + antique release, 35 colors)", url: "https://www.euclidchemical.com/fileshare/Literature/Color_Charts/Increte_Standard_Color_Chart.pdf", date: "2024-04-24" },
+  increteHardener: { label: "Euclid Chemical: Increte Color Hardener", url: "https://www.euclidchemical.com/products/decorative-products/concrete-colors/topical/increte-color-hardener/", date: "2026-12-02" },
+  increteRelease: { label: "Euclid Chemical: Increte Antique Release", url: "https://www.euclidchemical.com/products/decorative-products/release-agents/increte-antique-release/", date: "2026-12-02" },
   sikaGuide: { label: "SikaStamp Pattern Selection Guide (Butterfield color codes)", url: "https://usa.sika.com/dam/dms/us01/l/sikastamp-pattern-selection-guide.pdf", date: "2021-10" },
   cnColorChart: { label: "Concrete Network: stamped concrete colors", url: "https://www.concretenetwork.com/stamped-concrete/color-chart.html", date: "2020-04-02" },
   epa: { label: "EPA Reducing Urban Heat Islands: Cool Pavements (ch. 5)", url: "https://www.epa.gov/sites/default/files/2014-08/documents/coolpavescompendium_ch5.pdf", date: "2014-08" },
@@ -31,9 +34,9 @@ export const COLOR_SOURCES = S;
 
 /* ---------- Manufacturer chart chips ---------- */
 
-export type ColorSystem = "brickform" | "butterfield" | "solomon";
-/** brickform-card = one 42-color card shared by Brickform Color Hardener and Antique Release. */
-export type ColorProduct = "brickform-card" | "integral" | "hardener" | "release";
+export type ColorSystem = "brickform" | "butterfield" | "increte" | "solomon";
+/** brickform-card / increte-card = one card shared by the brand's color hardener and (antique) release. */
+export type ColorProduct = "brickform-card" | "increte-card" | "integral" | "hardener" | "release";
 
 export interface Chip {
   system: ColorSystem;
@@ -52,10 +55,11 @@ export interface Chip {
   carbonBlack?: boolean;
 }
 
-export const SYSTEM_LABELS: Record<ColorSystem, string> = { brickform: "Brickform", butterfield: "Butterfield", solomon: "Solomon Colors" };
+export const SYSTEM_LABELS: Record<ColorSystem, string> = { brickform: "Brickform", butterfield: "Butterfield", increte: "Increte", solomon: "Solomon Colors" };
 
 export const PRODUCT_LABELS: Record<ColorProduct, string> = {
   "brickform-card": "Color Hardener / Antique Release",
+  "increte-card": "Color Hardener / Color & Antique Release",
   integral: "integral color",
   hardener: "color hardener",
   release: "antiquing release",
@@ -64,6 +68,7 @@ export const PRODUCT_LABELS: Record<ColorProduct, string> = {
 export const SYSTEM_SOURCES: Record<ColorSystem, Source[]> = {
   brickform: [S.brickformCard, S.brickformRelease, S.brickformColors],
   butterfield: [S.butterfieldIntegral, S.butterfieldHardener, S.butterfieldRelease],
+  increte: [S.increteCard, S.increteHardener, S.increteRelease],
   solomon: [S.solomonCard, SOLOMON_SRI],
 };
 
@@ -147,6 +152,23 @@ const BUTTERFIELD: Chip[] = [
   { system: "butterfield", product: "integral", code: "U28", name: "Charcoal", hex: "#5f6062" },
   { system: "butterfield", product: "integral", code: "U49", name: "Deep Charcoal", hex: "#4c4d4f" },
 ];
+
+/**
+ * Increte (Euclid Chemical) chart CC-38: one 35-color card for Increte Color Hardener, Color Release and Antique Release.
+ * Code = Increte color number. Release names printed in brackets on the card: Rust Brown (Dark Brown), Saltillo
+ * (Light Brown), Silver Gray (Light Gray), Gray (Dark Gray).
+ */
+const INCRETE: Chip[] = (
+  [
+    ["400", "Kool White", "#dcceb4"], ["010", "Adobe Buff", "#ddceb4"], ["730", "Sandstone", "#b9ac7b"], ["370", "Harvest Sand", "#eed5b0"], ["540", "Peach", "#e4caa8"],
+    ["320", "Fiesta", "#b39a77"], ["107", "Buckskin", "#9e8a61"], ["840", "Sun Buff", "#b6a791"], ["047", "Austin Buff", "#998d78"], ["725", "Sand Buff", "#8b7a62"],
+    ["275", "Desert Tan", "#88735a"], ["050", "Autumn Brown", "#715b4d"], ["675", "Rust Brown", "#6b564e"], ["940", "Walnut", "#564d43"], ["190", "Coral", "#ccab9d"],
+    ["100", "Brick Red", "#8a5247"], ["875", "Terra Cotta", "#855a48"], ["895", "Tile Red", "#84584c"], ["630", "Redwood", "#704d42"], ["460", "Maplewood", "#95704b"],
+    ["705", "Saltillo", "#9d725a"], ["685", "Sabal", "#c3bfbd"], ["560", "Pewter", "#9b9a96"], ["770", "Silver Gray", "#827e7a"], ["845", "Sun Gray", "#7c7f81"],
+    ["355", "Gray", "#5f5f5f"], ["150", "Charcoal", "#4a4643"], ["570", "Philly Blue", "#79807f"], ["785", "Slate", "#727365"], ["740", "Seafoam Green", "#869e8c"],
+    ["970", "White", "#f5f3e8"], ["030", "Antique White", "#eee2cf"], ["780", "Sky Blue", "#cad5e3"], ["865", "Teal", "#86a3b2"], ["695", "Safety Yellow", "#dcb867"],
+  ] as const
+).map(([code, name, hex]) => ({ system: "increte", product: "increte-card", code, name, hex }));
 
 /** Solomon Colors ColorFlo integral colors. Code = pigment number (each pigment shows four shades at 1–4% loading). */
 const SOLOMON: Chip[] = [
@@ -241,7 +263,7 @@ const SOLOMON: Chip[] = [
   { system: "solomon", product: "integral", code: "908", name: "Ultra Black", hex: "#45494e", carbonBlack: true },
 ];
 
-export const CHIPS: Chip[] = [...BRICKFORM, ...BUTTERFIELD, ...SOLOMON];
+export const CHIPS: Chip[] = [...BRICKFORM, ...BUTTERFIELD, ...INCRETE, ...SOLOMON];
 
 export const chipId = (c: Pick<Chip, "system" | "code" | "name">) => `${c.system}:${c.code}:${c.name}`;
 
@@ -257,7 +279,7 @@ export function chip(system: ColorSystem, code: string, name?: string): Chip {
 /** Chips that can be a base color: integral or color hardener. */
 export const isBaseChip = (c: Chip) => c.product !== "release";
 /** Chips that can be a release (antiquing) color. Solomon makes integral color only. */
-export const isReleaseChip = (c: Chip) => c.product === "release" || c.product === "brickform-card";
+export const isReleaseChip = (c: Chip) => c.product === "release" || c.product === "brickform-card" || c.product === "increte-card";
 
 /* ---------- Solar reflectance by color family ---------- */
 
@@ -319,7 +341,7 @@ export const RELEASE_FAMILIES: Family<ReleaseFamily>[] = [
   { id: "brick-red", label: "Brick red / rust", ref: chip("butterfield", "R15") },
 ];
 
-/** Distinct color names across the three charts (Butterfield repeats names across its U, P and R lines). */
+/** Distinct color names across the four brands' charts (Butterfield repeats names across its U, P and R lines). */
 export const UNIQUE_CHART_COLORS = new Set(CHIPS.map((c) => `${c.system}:${c.name}`)).size;
 export const BRICKFORM_MADE_TO_ORDER = BRICKFORM.filter((c) => c.madeToOrder).length;
 
@@ -333,31 +355,31 @@ const refs = (list: Ref[]) => list.map(([s, code, name]) => chip(s, code, name))
  * PourCanvas picks: names read off each chart; within a family, same-name chips come first, then related shades.
  */
 export const BASE_EQUIVALENTS: Record<BaseFamily, Chip[]> = {
-  white: refs([["brickform", "1000"], ["brickform", "1030"], ["butterfield", "P34"], ["solomon", "600", "Ceramic"], ["solomon", "600", "Fog"]]),
-  cream: refs([["brickform", "1030"], ["brickform", "250"], ["butterfield", "P32"], ["butterfield", "P24"], ["solomon", "115", "Shell"], ["solomon", "288", "Straw"]]),
-  "light-gray": refs([["brickform", "615"], ["brickform", "600"], ["butterfield", "P31"], ["butterfield", "P26"], ["solomon", "600", "Fog"], ["solomon", "920", "Slate"]]),
-  buff: refs([["brickform", "1080"], ["brickform", "1090"], ["butterfield", "P22"], ["butterfield", "U21"], ["butterfield", "U25"], ["solomon", "242", "Sahara"], ["solomon", "775", "Sand"]]),
-  tan: refs([["brickform", "735"], ["brickform", "375"], ["butterfield", "U10"], ["butterfield", "P25"], ["solomon", "750", "Desert Tan"], ["solomon", "306", "Canvas"]]),
-  "medium-gray": refs([["brickform", "600"], ["brickform", "200"], ["butterfield", "U18"], ["butterfield", "P26"], ["solomon", "920", "Slate"], ["solomon", "920", "Smoke"]]),
-  bluestone: refs([["brickform", "650"], ["brickform", "625"], ["butterfield", "P46"], ["butterfield", "P28"], ["solomon", "920", "Slate"]]),
-  brown: refs([["brickform", "425"], ["brickform", "1085"], ["butterfield", "U27"], ["butterfield", "P14"], ["solomon", "385", "Taupe"], ["solomon", "338", "Buckskin"]]),
-  "terra-cotta": refs([["brickform", "700"], ["brickform", "515"], ["butterfield", "U24"], ["butterfield", "P17"], ["solomon", "413", "Terra Cotta"], ["solomon", "413", "Clay"]]),
-  "brick-red": refs([["brickform", "550"], ["brickform", "500"], ["butterfield", "U34"], ["butterfield", "P15"], ["solomon", "417", "Brick Red"], ["solomon", "489", "Redwood"]]),
-  charcoal: refs([["brickform", "100"], ["brickform", "200"], ["butterfield", "U28"], ["butterfield", "U49"], ["solomon", "920", "Charcoal"], ["solomon", "920", "Onyx"]]),
+  white: refs([["brickform", "1000"], ["brickform", "1030"], ["butterfield", "P34"], ["increte", "970"], ["increte", "030"], ["solomon", "600", "Ceramic"], ["solomon", "600", "Fog"]]),
+  cream: refs([["brickform", "1030"], ["brickform", "250"], ["butterfield", "P32"], ["butterfield", "P24"], ["increte", "030"], ["increte", "400"], ["solomon", "115", "Shell"], ["solomon", "288", "Straw"]]),
+  "light-gray": refs([["brickform", "615"], ["brickform", "600"], ["butterfield", "P31"], ["butterfield", "P26"], ["increte", "685"], ["increte", "560"], ["solomon", "600", "Fog"], ["solomon", "920", "Slate"]]),
+  buff: refs([["brickform", "1080"], ["brickform", "1090"], ["butterfield", "P22"], ["butterfield", "U21"], ["butterfield", "U25"], ["increte", "010"], ["increte", "840"], ["solomon", "242", "Sahara"], ["solomon", "775", "Sand"]]),
+  tan: refs([["brickform", "735"], ["brickform", "375"], ["butterfield", "U10"], ["butterfield", "P25"], ["increte", "320"], ["increte", "275"], ["solomon", "750", "Desert Tan"], ["solomon", "306", "Canvas"]]),
+  "medium-gray": refs([["brickform", "600"], ["brickform", "200"], ["butterfield", "U18"], ["butterfield", "P26"], ["increte", "560"], ["increte", "770"], ["solomon", "920", "Slate"], ["solomon", "920", "Smoke"]]),
+  bluestone: refs([["brickform", "650"], ["brickform", "625"], ["butterfield", "P46"], ["butterfield", "P28"], ["increte", "570"], ["increte", "845"], ["solomon", "920", "Slate"]]),
+  brown: refs([["brickform", "425"], ["brickform", "1085"], ["butterfield", "U27"], ["butterfield", "P14"], ["increte", "050"], ["increte", "675"], ["solomon", "385", "Taupe"], ["solomon", "338", "Buckskin"]]),
+  "terra-cotta": refs([["brickform", "700"], ["brickform", "515"], ["butterfield", "U24"], ["butterfield", "P17"], ["increte", "875"], ["increte", "705"], ["solomon", "413", "Terra Cotta"], ["solomon", "413", "Clay"]]),
+  "brick-red": refs([["brickform", "550"], ["brickform", "500"], ["butterfield", "U34"], ["butterfield", "P15"], ["increte", "100"], ["increte", "895"], ["solomon", "417", "Brick Red"], ["solomon", "489", "Redwood"]]),
+  charcoal: refs([["brickform", "100"], ["brickform", "200"], ["butterfield", "U28"], ["butterfield", "U49"], ["increte", "150"], ["increte", "355"], ["solomon", "920", "Charcoal"], ["solomon", "920", "Onyx"]]),
 };
 
 export const RELEASE_EQUIVALENTS: Record<ReleaseFamily, Chip[]> = {
-  smoke: refs([["brickform", "250"], ["brickform", "1010"], ["butterfield", "R23"]]),
-  "light-gray": refs([["brickform", "615"], ["brickform", "600"], ["butterfield", "R26"]]),
-  "medium-gray": refs([["brickform", "200"], ["brickform", "600"], ["butterfield", "R12"]]),
-  charcoal: refs([["brickform", "100"], ["brickform", "200"], ["butterfield", "R13"]]),
-  black: refs([["brickform", "900"], ["brickform", "100"], ["butterfield", "R13"]]),
-  buff: refs([["brickform", "1080"], ["brickform", "1090"], ["butterfield", "R22"], ["butterfield", "R24"]]),
-  tan: refs([["brickform", "350"], ["brickform", "375"], ["butterfield", "R25"], ["butterfield", "R29"]]),
-  chestnut: refs([["brickform", "400"], ["brickform", "1060"], ["butterfield", "R18"]]),
-  walnut: refs([["brickform", "810"], ["brickform", "300"], ["butterfield", "R14"], ["butterfield", "R19"]]),
-  nutmeg: refs([["brickform", "300"], ["brickform", "810"], ["butterfield", "R19"], ["butterfield", "R14"]]),
-  "brick-red": refs([["brickform", "550"], ["brickform", "700"], ["butterfield", "R15"], ["butterfield", "R19"]]),
+  smoke: refs([["brickform", "250"], ["brickform", "1010"], ["butterfield", "R23"], ["increte", "840"], ["increte", "047"]]),
+  "light-gray": refs([["brickform", "615"], ["brickform", "600"], ["butterfield", "R26"], ["increte", "770"], ["increte", "560"]]),
+  "medium-gray": refs([["brickform", "200"], ["brickform", "600"], ["butterfield", "R12"], ["increte", "355"], ["increte", "845"]]),
+  charcoal: refs([["brickform", "100"], ["brickform", "200"], ["butterfield", "R13"], ["increte", "150"], ["increte", "355"]]),
+  black: refs([["brickform", "900"], ["brickform", "100"], ["butterfield", "R13"], ["increte", "150"], ["increte", "355"]]),
+  buff: refs([["brickform", "1080"], ["brickform", "1090"], ["butterfield", "R22"], ["butterfield", "R24"], ["increte", "010"], ["increte", "840"]]),
+  tan: refs([["brickform", "350"], ["brickform", "375"], ["butterfield", "R25"], ["butterfield", "R29"], ["increte", "275"], ["increte", "460"]]),
+  chestnut: refs([["brickform", "400"], ["brickform", "1060"], ["butterfield", "R18"], ["increte", "705"], ["increte", "050"]]),
+  walnut: refs([["brickform", "810"], ["brickform", "300"], ["butterfield", "R14"], ["butterfield", "R19"], ["increte", "940"], ["increte", "675"]]),
+  nutmeg: refs([["brickform", "300"], ["brickform", "810"], ["butterfield", "R19"], ["butterfield", "R14"], ["increte", "675"], ["increte", "940"]]),
+  "brick-red": refs([["brickform", "550"], ["brickform", "700"], ["butterfield", "R15"], ["butterfield", "R19"], ["increte", "100"], ["increte", "630"]]),
 };
 
 /** Families a hex-distance fallback may land in, so a buff never maps to a white or a gray. */

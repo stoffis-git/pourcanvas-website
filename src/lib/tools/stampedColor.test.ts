@@ -25,6 +25,7 @@ describe("chart data", () => {
     expect(CHIPS.filter((c) => c.system === "butterfield" && c.product === "release")).toHaveLength(14);
     expect(CHIPS.filter((c) => c.system === "butterfield" && c.product === "hardener")).toHaveLength(24);
     expect(CHIPS.filter((c) => c.system === "butterfield" && c.product === "integral")).toHaveLength(24);
+    expect(CHIPS.filter((c) => c.system === "increte" && c.product === "increte-card")).toHaveLength(35);
     expect(new Set(CHIPS.map(chipId)).size).toBe(CHIPS.length);
     for (const c of CHIPS) expect(c.hex).toMatch(/^#[0-9a-f]{6}$/);
   });
@@ -115,10 +116,37 @@ describe("calculateColor", () => {
     expect(first("base", "buff", "solomon")).toBe("Sahara");
   });
 
+  it("matches Increte by same name first, as base and as release", () => {
+    const first = (role: "base" | "release", id: string) => familyMatches(role, id as never, "increte", 1)[0];
+    expect(first("base", "buff").chip.name).toBe("Adobe Buff");
+    expect(first("base", "terra-cotta").chip.name).toBe("Terra Cotta");
+    expect(first("base", "brick-red").chip.name).toBe("Brick Red");
+    expect(first("base", "charcoal").chip.name).toBe("Charcoal");
+    expect(first("release", "walnut").chip.name).toBe("Walnut");
+    expect(first("release", "walnut").closeness).toBe("chart equivalent");
+    const r = run();
+    expect(r.baseMatches.increte[0].chip.code).toBe("010");
+    expect(r.releaseMatches.increte[0].chip.code).toBe("940");
+    expect([...r.baseMatches.increte, ...r.releaseMatches.increte].every((m) => m.chip.system === "increte")).toBe(true);
+  });
+
+  it("never crosses families for Increte (no gray for a warm base, no warm color for a gray)", () => {
+    const warm = new Set(["buff", "tan", "brown", "terra-cotta", "brick-red", "cream"]);
+    const gray = new Set(["light-gray", "medium-gray", "bluestone", "charcoal"]);
+    const fallbacks = (role: "base" | "release", id: string) => familyMatches(role, id as never, "increte", 4).filter((m) => m.closeness !== "chart equivalent");
+    for (const id of ["buff", "tan", "brown", "terra-cotta", "brick-red"]) for (const m of fallbacks("base", id)) expect(gray.has(nearestBaseFamily(m.chip.hex).id)).toBe(false);
+    for (const id of gray) for (const m of fallbacks("base", id)) expect(warm.has(nearestBaseFamily(m.chip.hex).id)).toBe(false);
+    for (const id of ["chestnut", "brick-red", "buff", "tan"]) for (const m of fallbacks("release", id)) expect(gray.has(nearestBaseFamily(m.chip.hex).id)).toBe(false);
+    const named = (role: "base" | "release", id: string) => familyMatches(role, id as never, "increte").map((m) => m.chip.name);
+    for (const id of ["buff", "tan", "brown", "terra-cotta", "brick-red"]) for (const n of named("base", id)) expect(n).not.toMatch(/Gray|Charcoal|White|Blue|Slate/);
+    for (const id of ["light-gray", "medium-gray", "bluestone", "charcoal"]) for (const n of named("base", id)) expect(n).not.toMatch(/Buff|Tan|Brown|Red|Cotta|White/);
+    expect(named("release", "black")).toEqual(["Charcoal", "Gray"]);
+  });
+
   it("never maps a buff or tan to a white or gray, and never suggests carbon black", () => {
     const off = ["white", "light-gray", "medium-gray", "bluestone", "charcoal"];
     for (const id of ["buff", "tan"] as const)
-      for (const s of ["brickform", "butterfield", "solomon"] as const)
+      for (const s of ["brickform", "butterfield", "increte", "solomon"] as const)
         for (const m of familyMatches("base", id, s)) {
           expect(["Ceramic", "Fog", "White", "Smoke", "Gray Linen", "Stone Gray"]).not.toContain(m.chip.name);
           if (m.closeness !== "chart equivalent") expect(off).not.toContain(nearestBaseFamily(m.chip.hex).id);
@@ -128,7 +156,7 @@ describe("calculateColor", () => {
 
   it("lists every chart name once and fills two slots per brand", () => {
     for (const b of BASE_FAMILIES)
-      for (const s of ["brickform", "butterfield", "solomon"] as const) {
+      for (const s of ["brickform", "butterfield", "increte", "solomon"] as const) {
         const m = familyMatches("base", b.id, s);
         expect(m).toHaveLength(2);
         expect(new Set(m.map((x) => x.chip.name)).size).toBe(2);

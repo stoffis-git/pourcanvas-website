@@ -206,7 +206,7 @@ const groups: { title: string; rows: Row[] }[] = [
   {
     title: "Stamped concrete color picker: chart colors and heat",
     rows: [
-      ...(["brickform", "butterfield", "solomon"] as ColorSystem[]).map((s) => ({
+      ...(["brickform", "butterfield", "increte", "solomon"] as ColorSystem[]).map((s) => ({
         label: `${SYSTEM_LABELS[s]} chart colors`,
         value: `${CHIPS.filter((c) => c.system === s).length} names and codes as printed; swatches are screen approximations sampled from the online chart, not color matches`,
         sources: SYSTEM_SOURCES[s],

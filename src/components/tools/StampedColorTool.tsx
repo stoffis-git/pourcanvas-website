@@ -90,7 +90,7 @@ function SwatchPicker<T extends string>({ name, families, value, onChange }: { n
 
 const Chip = ({ hex }: { hex: string }) => <span className="inline-block h-3.5 w-3.5 shrink-0 rounded-sm border border-black/10 align-[-2px]" style={{ background: hex }} />;
 
-const chipName = (c: ChipMatch["chip"]) => (c.system === "brickform" ? `${c.name} ${c.code}${c.madeToOrder ? "*" : ""}` : `${c.code} ${c.name}`);
+const chipName = (c: ChipMatch["chip"]) => (c.system === "brickform" || c.system === "increte" ?`${c.name} ${c.code}${c.madeToOrder ? "*" : ""}` : `${c.code} ${c.name}`);
 
 function MatchLine({ m }: { m: ChipMatch }) {
   return (
@@ -107,8 +107,8 @@ export function colorCopyText(r: ColorResult, inputs: ColorInputs, url: string) 
   const ev = r.evaluation;
   return [
     `STAMPED CONCRETE COLOR PICK - PourCanvas.com (${new Date().toISOString().split("T")[0]})`,
-    `Base: ${r.base.label} - ${matchLine([r.baseMatches.brickform[0], r.baseMatches.butterfield[0], r.baseMatches.solomon[0]])}`,
-    `Release: ${r.release.label} - ${matchLine([r.releaseMatches.brickform[0], r.releaseMatches.butterfield[0]])}`,
+    `Base: ${r.base.label} - ${matchLine([r.baseMatches.brickform[0], r.baseMatches.butterfield[0], r.baseMatches.increte[0], r.baseMatches.solomon[0]])}`,
+    `Release: ${r.release.label} - ${matchLine([r.releaseMatches.brickform[0], r.releaseMatches.butterfield[0], r.releaseMatches.increte[0]])}`,
     `Pattern: ${patternData(inputs.pattern).label} | House: ${houseData(inputs.house).label}, ${trimData(inputs.trim).label.toLowerCase()} trim | ${USE_LABELS[inputs.use]}, ${SUN_LABELS[inputs.sun].toLowerCase()}, ${CLIMATE_LABELS[inputs.climate].toLowerCase()}`,
     `Verdict: ${VERDICT_LABELS[ev.verdict]} (${ev.score}/100)`,
     ...ev.notes.map((n) => `  - ${n.text}`),
@@ -263,7 +263,7 @@ export function StampedColorTool({ config }: { config: ToolConfig }) {
               </tr>
             </thead>
             <tbody>
-              {(["brickform", "butterfield", "solomon"] as const).map((s) => (
+              {(["brickform", "butterfield", "increte", "solomon"] as const).map((s) => (
                 <tr key={s} className="border-t border-border align-top">
                   <td className="px-5 py-2.5 font-medium">{SYSTEM_LABELS[s]}</td>
                   <td className="px-3 py-2.5">
@@ -325,7 +325,7 @@ export function StampedColorTool({ config }: { config: ToolConfig }) {
             {copied ? "Copied" : "Copy result"}
           </button>
           <p className="text-xs text-muted-foreground">
-            Based on Brickform, Butterfield and Solomon Colors charts checked in {CURRENT_YEAR} and tested solar reflectance (Solomon, LBNL, EPA). <Link to="/methodology" className="underline">See methodology</Link>.
+            Based on Brickform, Butterfield, Increte and Solomon Colors charts checked in {CURRENT_YEAR} and tested solar reflectance (Solomon, LBNL, EPA). <Link to="/methodology" className="underline">See methodology</Link>.
           </p>
         </div>
       </div>
