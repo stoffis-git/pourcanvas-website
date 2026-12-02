@@ -54,6 +54,19 @@ for (const width of [375, 1280]) {
   const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => "");
   ok(`${width}px copy`, clip.includes("Calculated with PourCanvas.com") && clip.includes("STAMPED CONCRETE COLOR PICK") && clip.includes("b=charcoal"), clip.split("\n")[1]);
 
+  // Keyboard: roving tabindex on the base swatches, arrow keys move and select.
+  await page.focus('[role="radiogroup"][aria-label="Base color"] [aria-checked="true"]');
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(200);
+  const focused = await page.evaluate(() => document.activeElement?.getAttribute("data-value"));
+  ok(`${width}px arrow-key navigation`, focused !== "charcoal" && (await page.getAttribute(`[data-value="${focused}"]`, "aria-checked")) === "true" && new URL(page.url()).searchParams.get("b") === focused, focused);
+  const tabbable = await page.locator('[role="radiogroup"][aria-label="Base color"] [tabindex="0"]').count();
+  ok(`${width}px one tab stop per swatch group`, tabbable === 1, `${tabbable}`);
+  const img = await page.locator("main figure img").first();
+  const src = await img.getAttribute("src");
+  const srcset = await img.getAttribute("srcset");
+  ok(`${width}px section image raw src + cfImage srcset`, /^https:\/\/images\.pourcanvas\.com\/[^/]+\.jpg$/.test(src ?? "") && /cdn-cgi\/image\/width=640/.test(srcset ?? ""), src);
+
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   ok(`${width}px no horizontal overflow`, overflow <= 0, `overflow ${overflow}px`);
   const wideTables = await page.evaluate(() =>

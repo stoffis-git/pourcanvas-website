@@ -9,6 +9,7 @@ import { PoolDeckTool } from "@/components/tools/PoolDeckTool";
 import { StampedVsPaversTool } from "@/components/tools/StampedVsPaversTool";
 import { StampedColorTool } from "@/components/tools/StampedColorTool";
 import { toolsBySlug } from "@/content/tools";
+import { cfImage } from "@/lib/imageUrl";
 
 const SITE_URL = "https://pourcanvas.com";
 
@@ -89,8 +90,11 @@ const ToolPage = () => {
                 <div className="font-body text-foreground/80 leading-relaxed prose-table space-y-3" dangerouslySetInnerHTML={{ __html: section.body }} />
                 {section.image && (
                   <figure className="mt-4">
+                    {/* src stays the raw R2 URL (indexed, image sitemap); browsers load the resized WebP from srcset. */}
                     <img
                       src={section.image}
+                      srcSet={[640, 960, 1280].map((w) => `${cfImage(section.image!, w)} ${w}w`).join(", ")}
+                      sizes="(min-width: 768px) 768px, 100vw"
                       alt={section.imageAlt ?? section.heading}
                       loading="lazy"
                       decoding="async"

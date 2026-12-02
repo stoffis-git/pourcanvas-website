@@ -46,6 +46,10 @@ export interface Chip {
   sri?: number;
   /** Tested solar reflectance (Solomon SR/SRI sheet). */
   sr?: number;
+  /** Brickform "Made to Order" section of the card (17 of 42 colors). */
+  madeToOrder?: boolean;
+  /** Solomon 908 is carbon black (card caution); never suggested, since the picker advises iron oxide black. */
+  carbonBlack?: boolean;
 }
 
 export const SYSTEM_LABELS: Record<ColorSystem, string> = { brickform: "Brickform", butterfield: "Butterfield", solomon: "Solomon Colors" };
@@ -63,7 +67,7 @@ export const SYSTEM_SOURCES: Record<ColorSystem, Source[]> = {
   solomon: [S.solomonCard, SOLOMON_SRI],
 };
 
-/** Brickform's card lists the same 42 colors for Color Hardener and Antique Release. Code = Brickform color number. */
+/** Brickform's card lists the same 42 colors for Color Hardener and Antique Release: 25 top sellers, then 17 made to order. Code = Brickform color number. */
 const BRICKFORM: Chip[] = (
   [
     ["625", "Dover Blue", "#bfbfb9"], ["615", "Stone Gray", "#a7abaa"], ["600", "Light Gray", "#747a7d"], ["200", "Medium Gray", "#505155"], ["100", "Dark Gray", "#49484c"],
@@ -76,7 +80,7 @@ const BRICKFORM: Chip[] = (
     ["1065", "Quarry Red", "#944c4b"], ["500", "Tile Red", "#7f413f"], ["825", "Slate Green", "#566257"], ["650", "Smokey Blue", "#4f6160"], ["815", "French Gray", "#54584c"],
     ["3100", "Federal Yellow", "#c99945"], ["660", "Pool Blue", "#3174ad"],
   ] as const
-).map(([code, name, hex]) => ({ system: "brickform", product: "brickform-card", code, name, hex }));
+).map(([code, name, hex], i) => ({ system: "brickform", product: "brickform-card", code, name, hex, ...(i >= 25 ? { madeToOrder: true } : {}) }));
 
 /** Butterfield Color: U = Uni-Mix integral, P = Perma-Shake color hardener, R = Perma-Cast antiquing release. */
 const BUTTERFIELD: Chip[] = [
@@ -204,7 +208,8 @@ const SOLOMON: Chip[] = [
   { system: "solomon", product: "integral", code: "920", name: "Onyx", hex: "#5b5f62" },
   { system: "solomon", product: "integral", code: "242", name: "Sandalwood", hex: "#b17867", sri: 24, sr: 0.24 },
   { system: "solomon", product: "integral", code: "242", name: "Nutmeg", hex: "#b67967" },
-  { system: "solomon", product: "integral", code: "115", name: "Yellow", hex: "#b2955a", sri: 44 },
+  // SR/SRI from the SR/SRI sheet (4% 115 Yellow: SR 0.43, SRI 49); the 2024 card prints SRI 44 for this chip.
+  { system: "solomon", product: "integral", code: "115", name: "Yellow", hex: "#b2955a", sri: 49, sr: 0.43 },
   { system: "solomon", product: "integral", code: "492", name: "Mauve", hex: "#9a7b77" },
   { system: "solomon", product: "integral", code: "492", name: "Merlot", hex: "#977371" },
   { system: "solomon", product: "integral", code: "467", name: "Ash", hex: "#937c77" },
@@ -231,9 +236,9 @@ const SOLOMON: Chip[] = [
   { system: "solomon", product: "integral", code: "440", name: "Russet", hex: "#7e4d41" },
   { system: "solomon", product: "integral", code: "600", name: "Fog", hex: "#9e9787", sri: 61, sr: 0.52 },
   { system: "solomon", product: "integral", code: "600", name: "Ceramic", hex: "#a8a394", sri: 71, sr: 0.59 },
-  { system: "solomon", product: "integral", code: "908", name: "Lunar Eclipse", hex: "#5b6062" },
-  { system: "solomon", product: "integral", code: "908", name: "Asphalt", hex: "#585f65" },
-  { system: "solomon", product: "integral", code: "908", name: "Ultra Black", hex: "#45494e" },
+  { system: "solomon", product: "integral", code: "908", name: "Lunar Eclipse", hex: "#5b6062", carbonBlack: true },
+  { system: "solomon", product: "integral", code: "908", name: "Asphalt", hex: "#585f65", carbonBlack: true },
+  { system: "solomon", product: "integral", code: "908", name: "Ultra Black", hex: "#45494e", carbonBlack: true },
 ];
 
 export const CHIPS: Chip[] = [...BRICKFORM, ...BUTTERFIELD, ...SOLOMON];
@@ -313,6 +318,77 @@ export const RELEASE_FAMILIES: Family<ReleaseFamily>[] = [
   { id: "nutmeg", label: "Nutmeg (brown-gray)", ref: chip("brickform", "300") },
   { id: "brick-red", label: "Brick red / rust", ref: chip("butterfield", "R15") },
 ];
+
+/** Distinct color names across the three charts (Butterfield repeats names across its U, P and R lines). */
+export const UNIQUE_CHART_COLORS = new Set(CHIPS.map((c) => `${c.system}:${c.name}`)).size;
+export const BRICKFORM_MADE_TO_ORDER = BRICKFORM.filter((c) => c.madeToOrder).length;
+
+/* ---------- Chart equivalents per family ---------- */
+
+type Ref = [ColorSystem, string, string?];
+const refs = (list: Ref[]) => list.map(([s, code, name]) => chip(s, code, name));
+
+/**
+ * Same-name or same-family chart colors per family, listed first in the picker before any hex-distance match.
+ * PourCanvas picks: names read off each chart; within a family, the closer shade comes first.
+ */
+export const BASE_EQUIVALENTS: Record<BaseFamily, Chip[]> = {
+  white: refs([["brickform", "1000"], ["brickform", "1030"], ["butterfield", "P34"], ["solomon", "600", "Ceramic"], ["solomon", "600", "Fog"]]),
+  cream: refs([["brickform", "1030"], ["brickform", "250"], ["butterfield", "P32"], ["butterfield", "P24"], ["solomon", "115", "Shell"], ["solomon", "288", "Straw"]]),
+  "light-gray": refs([["brickform", "615"], ["brickform", "600"], ["butterfield", "P31"], ["butterfield", "P26"], ["solomon", "600", "Fog"], ["solomon", "920", "Slate"]]),
+  buff: refs([["brickform", "1080"], ["brickform", "1090"], ["butterfield", "P22"], ["butterfield", "U21"], ["butterfield", "U25"], ["solomon", "242", "Sahara"], ["solomon", "775", "Sand"]]),
+  tan: refs([["brickform", "735"], ["brickform", "375"], ["butterfield", "U10"], ["butterfield", "P25"], ["solomon", "750", "Desert Tan"], ["solomon", "306", "Canvas"]]),
+  "medium-gray": refs([["brickform", "600"], ["brickform", "200"], ["butterfield", "U18"], ["butterfield", "P26"], ["solomon", "920", "Slate"], ["solomon", "920", "Smoke"]]),
+  bluestone: refs([["brickform", "650"], ["brickform", "625"], ["butterfield", "P46"], ["butterfield", "P28"], ["solomon", "920", "Slate"]]),
+  brown: refs([["brickform", "425"], ["brickform", "1085"], ["butterfield", "U27"], ["butterfield", "P14"], ["solomon", "385", "Taupe"], ["solomon", "338", "Buckskin"]]),
+  "terra-cotta": refs([["brickform", "700"], ["brickform", "515"], ["butterfield", "U24"], ["butterfield", "P17"], ["solomon", "413", "Terra Cotta"], ["solomon", "413", "Clay"]]),
+  "brick-red": refs([["brickform", "550"], ["brickform", "500"], ["butterfield", "U34"], ["butterfield", "P15"], ["solomon", "417", "Brick Red"], ["solomon", "489", "Redwood"]]),
+  charcoal: refs([["brickform", "100"], ["brickform", "200"], ["butterfield", "U28"], ["butterfield", "U49"], ["solomon", "920", "Charcoal"], ["solomon", "920", "Onyx"]]),
+};
+
+export const RELEASE_EQUIVALENTS: Record<ReleaseFamily, Chip[]> = {
+  smoke: refs([["brickform", "250"], ["brickform", "1010"], ["butterfield", "R23"]]),
+  "light-gray": refs([["brickform", "615"], ["brickform", "600"], ["butterfield", "R26"]]),
+  "medium-gray": refs([["brickform", "200"], ["brickform", "600"], ["butterfield", "R12"]]),
+  charcoal: refs([["brickform", "100"], ["brickform", "200"], ["butterfield", "R13"]]),
+  black: refs([["brickform", "900"], ["brickform", "100"], ["butterfield", "R13"]]),
+  buff: refs([["brickform", "1080"], ["brickform", "1090"], ["butterfield", "R22"], ["butterfield", "R24"]]),
+  tan: refs([["brickform", "350"], ["brickform", "375"], ["butterfield", "R25"], ["butterfield", "R29"]]),
+  chestnut: refs([["brickform", "400"], ["brickform", "1060"], ["butterfield", "R18"]]),
+  walnut: refs([["brickform", "810"], ["brickform", "300"], ["butterfield", "R14"], ["butterfield", "R19"]]),
+  nutmeg: refs([["brickform", "300"], ["brickform", "810"], ["butterfield", "R19"], ["butterfield", "R14"]]),
+  "brick-red": refs([["brickform", "550"], ["brickform", "700"], ["butterfield", "R15"], ["butterfield", "R19"]]),
+};
+
+/** Families a hex-distance fallback may land in, so a buff never maps to a white or a gray. */
+export const COMPATIBLE: Record<BaseFamily, BaseFamily[]> = {
+  white: ["white", "cream"],
+  cream: ["cream", "white", "buff"],
+  "light-gray": ["light-gray", "medium-gray", "white"],
+  buff: ["buff", "cream", "tan"],
+  tan: ["tan", "buff", "brown"],
+  "medium-gray": ["medium-gray", "light-gray", "bluestone", "charcoal"],
+  bluestone: ["bluestone", "medium-gray", "charcoal"],
+  brown: ["brown", "tan"],
+  "terra-cotta": ["terra-cotta", "brick-red", "tan"],
+  "brick-red": ["brick-red", "terra-cotta"],
+  charcoal: ["charcoal", "medium-gray", "bluestone"],
+};
+
+/** Base-family group each release family belongs to (for the same guard). */
+export const RELEASE_GROUP: Record<ReleaseFamily, BaseFamily> = {
+  smoke: "buff",
+  "light-gray": "medium-gray",
+  "medium-gray": "charcoal",
+  charcoal: "charcoal",
+  black: "charcoal",
+  buff: "buff",
+  tan: "tan",
+  chestnut: "brown",
+  walnut: "brown",
+  nutmeg: "brown",
+  "brick-red": "brick-red",
+};
 
 /* ---------- Heat ---------- */
 

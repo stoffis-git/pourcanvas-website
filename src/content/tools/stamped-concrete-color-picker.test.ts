@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { stampedConcreteColorPicker as cfg } from "./stamped-concrete-color-picker";
 import { calculateColor, COLOR_DEFAULT_INPUTS, VERDICT_LABELS } from "@/lib/tools/stampedColor";
-import { BASE_FAMILIES, CHIPS, RELEASE_FAMILIES } from "@/lib/tools/data/stampedColor";
+import { BASE_FAMILIES, CHIPS, RELEASE_FAMILIES, UNIQUE_CHART_COLORS } from "@/lib/tools/data/stampedColor";
 import { toolPages } from "./index";
 import { SLABCALC } from "./_shared";
 
@@ -12,7 +12,9 @@ const pct = (n: number) => `${Math.round(n * 100)}%`;
 
 describe("stamped-concrete-color-picker config", () => {
   it("uses engine numbers for the defaults in title, meta and intro", () => {
-    expect(cfg.title).toContain(String(CHIPS.length));
+    expect(cfg.title).toContain(`${UNIQUE_CHART_COLORS} Chart Colors`);
+    expect(UNIQUE_CHART_COLORS).toBe(new Set(CHIPS.map((c) => `${c.system}:${c.name}`)).size);
+    expect(UNIQUE_CHART_COLORS).toBeLessThan(CHIPS.length);
     expect(cfg.metaDescription).toContain(pct(d.evaluation.sr));
     expect(cfg.metaDescription).toContain(String(BASE_FAMILIES.length * RELEASE_FAMILIES.length));
     expect(cfg.intro).toContain(pct(d.evaluation.sr));

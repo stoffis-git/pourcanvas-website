@@ -2,8 +2,12 @@
 // Pure functions; all inputs come from data/stampedColor.ts. Scoring weights are editorial (design judgement),
 // the facts they act on are sourced there.
 import {
+  BASE_EQUIVALENTS,
   BASE_FAMILIES,
   CHIPS,
+  COMPATIBLE,
+  RELEASE_EQUIVALENTS,
+  RELEASE_GROUP,
   DEG_F_PER_SR_POINT,
   DOCUMENTED_COMBOS,
   HOUSES,
@@ -55,7 +59,7 @@ export const SUN_LABELS: Record<Sun, string> = { full: "Full sun", part: "Part s
 export const CLIMATE_LABELS: Record<Climate, string> = { hot: "Hot and sunny", mixed: "Four seasons, mild", cold: "Cold winters (freeze-thaw)", coastal: "Coastal or rainy" };
 
 /** Design temperature of each house option (editorial). */
-const HOUSE_TEMP: Record<House, Temp> = {
+export const HOUSE_TEMP: Record<House, Temp> = {
   white: "neutral",
   "light-gray": "neutral",
   greige: "warm",
@@ -142,26 +146,37 @@ export function nearestBaseFamily(hex: string): BaseFamilyData {
 export interface ChipMatch {
   chip: Chip;
   deltaE: number;
-  closeness: "close" | "near" | "nearest available";
+  closeness: "chart equivalent" | "close" | "near" | "nearest available";
 }
 
 const closeness = (d: number): ChipMatch["closeness"] => (d < 8 ? "close" : d < 16 ? "near" : "nearest available");
 
-/** The n closest chart colors in one system for a role (base or release). */
-export function matchChips(hex: string, system: ColorSystem, role: "base" | "release", n = 2): ChipMatch[] {
+type Role = "base" | "release";
+
+/**
+ * The n chart colors in one brand for a base or release family: same-name / same-family equivalents first,
+ * then the closest shades by color distance, restricted to compatible families (a buff never maps to a white
+ * or gray) and never a carbon-black pigment.
+ */
+export function familyMatches(role: Role, id: BaseFamily | ReleaseFamily, system: ColorSystem, n = 2): ChipMatch[] {
+  const fits = (c: Chip) => c.system === system && !c.carbonBlack && (role === "base" ? isBaseChip(c) : isReleaseChip(c));
+  const ref = role === "base" ? baseFamily(id as BaseFamily).ref : releaseFamily(id as ReleaseFamily).ref;
+  const group = role === "base" ? (id as BaseFamily) : RELEASE_GROUP[id as ReleaseFamily];
+  const named = (role === "base" ? BASE_EQUIVALENTS[id as BaseFamily] : RELEASE_EQUIVALENTS[id as ReleaseFamily]).filter(fits);
+  const fallback = CHIPS.filter((c) => fits(c) && COMPATIBLE[group].includes(nearestBaseFamily(c.hex).id)).sort(
+    (p, q) => matchDistance(ref.hex, p.hex) - matchDistance(ref.hex, q.hex),
+  );
   const seen = new Set<string>();
-  return CHIPS.filter((c) => c.system === system && (role === "base" ? isBaseChip(c) : isReleaseChip(c)))
-    .map((c) => ({ chip: c, deltaE: matchDistance(hex, c.hex) }))
-    .sort((p, q) => p.deltaE - q.deltaE)
-    .filter((m) => {
+  const out: ChipMatch[] = [];
+  for (const [list, isNamed] of [[named, true], [fallback, false]] as const)
+    for (const c of list) {
       // Butterfield sells some shades as both hardener and integral under one name: list each name once.
-      const k = `${m.chip.name}`;
-      if (seen.has(k)) return false;
-      seen.add(k);
-      return true;
-    })
-    .slice(0, n)
-    .map((m) => ({ ...m, deltaE: Math.round(m.deltaE), closeness: closeness(m.deltaE) }));
+      if (seen.has(c.name) || out.length >= n) continue;
+      seen.add(c.name);
+      const d = matchDistance(ref.hex, c.hex);
+      out.push({ chip: c, deltaE: Math.round(d), closeness: isNamed ? "chart equivalent" : closeness(d) });
+    }
+  return out;
 }
 
 /* ---------- Evaluation ---------- */
@@ -238,7 +253,7 @@ export function evaluatePair(pair: Pair, input: Omit<ColorInputs, "base" | "rele
     score -= pat.texture === "smooth" ? 15 : 10;
     notes.push({ kind: "warn", text: `High contrast: on ${pat.label.toLowerCase()} the dark release ${pat.texture === "smooth" ? "outlines every joint and can look busy over a large area" : "dominates the texture"}. A release one or two shades lighter softens it.` });
   } else {
-    notes.push({ kind: "good", text: `Darker release over a lighter base with clear but not harsh contrast: the ${pat.label.toLowerCase()} pattern reads from the street.` });
+    notes.push({ kind: "good", text: `Darker release over a lighter base, clear but not harsh: the ${pat.label.toLowerCase()} pattern reads well.` });
   }
 
   // 2. House and trim
@@ -247,13 +262,13 @@ export function evaluatePair(pair: Pair, input: Omit<ColorInputs, "base" | "rele
   const baseTemp = temperature(pair.baseHex);
   if ((baseTemp === "warm" && houseTemp === "cool") || (baseTemp === "cool" && houseTemp === "warm")) {
     score -= 25;
-    notes.push({ kind: "warn", text: `Undertone clash: a ${baseTemp} base next to ${house.label.toLowerCase()} (${houseTemp}) fights the house. Pick a ${houseTemp === "cool" ? "gray or cool" : "warm or neutral"} base, or a neutral one.` });
+    notes.push({ kind: "warn", text: `Undertone clash (PourCanvas guidance): a ${baseTemp} base next to ${house.label.toLowerCase()} (${houseTemp}) fights the house. Pick a ${houseTemp === "cool" ? "gray or cool" : "warm"} base, or a neutral one.` });
   } else {
-    notes.push({ kind: "good", text: `Undertones agree: a ${baseTemp} base sits comfortably with ${house.label.toLowerCase()}.` });
+    notes.push({ kind: "good", text: `Undertones agree with ${house.label.toLowerCase()} (PourCanvas guidance).` });
   }
   if (deltaE(blendHex, house.hex) < BLEND_INTO_HOUSE) {
     score -= 10;
-    notes.push({ kind: "warn", text: "Very close to the house color, so the hardscape can blend into the walls. Manufacturers advise complementing the house rather than matching it: go a shade lighter or darker." });
+    notes.push({ kind: "warn", text: "Very close to the house color, so the hardscape can blend into the walls. Brickform and Sika advise complementing existing surfaces rather than matching them: go a shade lighter or darker." });
   }
   const trim = trimData(input.trim);
   if (deltaE(pair.releaseHex, trim.hex) < ECHO_TRIM) {
@@ -327,6 +342,13 @@ export function degreesFor(srDiff: number) {
   return Math.round(srDiff * 100 * DEG_F_PER_SR_POINT.value);
 }
 
+/** "13°F hotter than a white base, 13°F cooler than charcoal in peak sun"; no "0°F" lines at either end. */
+export function heatComparison(r: Pick<ColorResult, "hotterThanWhiteF" | "coolerThanCharcoalF">) {
+  const vsWhite = r.hotterThanWhiteF > 0 ? `${r.hotterThanWhiteF}°F hotter than a white base` : "about as cool as a white base";
+  const vsCharcoal = r.coolerThanCharcoalF > 0 ? `${r.coolerThanCharcoalF}°F cooler than charcoal` : "about as hot as a charcoal base";
+  return `${vsWhite}, ${vsCharcoal} in peak sun`;
+}
+
 export function calculateColor(input: ColorInputs): ColorResult {
   const base = baseFamily(input.base);
   const release = releaseFamily(input.release);
@@ -334,10 +356,10 @@ export function calculateColor(input: ColorInputs): ColorResult {
   const evaluation = evaluatePair({ baseHex: base.ref.hex, releaseHex: release.ref.hex, baseSr: base.sr.typical, releaseSr: srOfHex(release.ref.hex) }, ctx);
 
   const systems: ColorSystem[] = ["brickform", "butterfield", "solomon"];
-  const baseMatches = Object.fromEntries(systems.map((s) => [s, matchChips(base.ref.hex, s, "base")])) as ColorResult["baseMatches"];
+  const baseMatches = Object.fromEntries(systems.map((s) => [s, familyMatches("base", base.id, s)])) as ColorResult["baseMatches"];
   const releaseMatches = {
-    brickform: matchChips(release.ref.hex, "brickform", "release"),
-    butterfield: matchChips(release.ref.hex, "butterfield", "release"),
+    brickform: familyMatches("release", release.id, "brickform"),
+    butterfield: familyMatches("release", release.id, "butterfield"),
   };
 
   const white = baseFamily("white").sr.typical;

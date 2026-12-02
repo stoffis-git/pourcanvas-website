@@ -8,7 +8,8 @@ import {
   degreesFor,
   evaluatePair,
   hexToLab,
-  matchChips,
+  familyMatches,
+  heatComparison,
   mixHex,
   nearestBaseFamily,
   temperature,
@@ -86,6 +87,7 @@ describe("calculateColor", () => {
     const r = run();
     expect(r.baseMatches.brickform[0].chip.name).toBe("Adobe Buff");
     expect(r.baseMatches.brickform[0].deltaE).toBe(0);
+    expect(r.releaseMatches.brickform[0].chip.name).toBe("Walnut");
     expect(r.releaseMatches.butterfield[0].chip.code).toBe("R14");
     expect(r.baseMatches.solomon.length).toBe(2);
     for (const m of [...r.baseMatches.butterfield, ...r.releaseMatches.butterfield]) expect(m.chip.system).toBe("butterfield");
@@ -93,10 +95,51 @@ describe("calculateColor", () => {
   });
 
   it("matches only base products for the base and release products for the release", () => {
-    const base = matchChips("#5f6062", "butterfield", "base", 5);
+    const base = familyMatches("base", "charcoal", "butterfield", 5);
     expect(base.every((m) => m.chip.product !== "release")).toBe(true);
-    const rel = matchChips("#5f6062", "butterfield", "release", 5);
+    const rel = familyMatches("release", "charcoal", "butterfield", 5);
     expect(rel.every((m) => m.chip.product === "release")).toBe(true);
+  });
+
+  it("prefers same-name chart colors (QA cases)", () => {
+    const first = (role: "base" | "release", id: string, s: "brickform" | "butterfield" | "solomon") =>
+      familyMatches(role, id as never, s, 1)[0].chip.name;
+    expect(first("release", "walnut", "brickform")).toBe("Walnut");
+    expect(first("release", "walnut", "butterfield")).toBe("Walnut");
+    expect(first("base", "terra-cotta", "brickform")).toBe("Terra Cotta");
+    expect(first("base", "brick-red", "brickform")).toBe("Brick Red");
+    expect(first("base", "brick-red", "butterfield")).toBe("Brick Red");
+    expect(first("base", "light-gray", "brickform")).not.toBe("Dover Blue");
+    expect(first("base", "buff", "butterfield")).toBe("Arena Buff");
+    expect(familyMatches("base", "buff", "butterfield").map((m) => m.chip.name)).not.toContain("Smoke");
+    expect(first("base", "buff", "solomon")).toBe("Sahara");
+  });
+
+  it("never maps a buff or tan to a white or gray, and never suggests carbon black", () => {
+    const off = ["white", "light-gray", "medium-gray", "bluestone", "charcoal"];
+    for (const id of ["buff", "tan"] as const)
+      for (const s of ["brickform", "butterfield", "solomon"] as const)
+        for (const m of familyMatches("base", id, s)) {
+          expect(["Ceramic", "Fog", "White", "Smoke", "Gray Linen", "Stone Gray"]).not.toContain(m.chip.name);
+          if (m.closeness !== "chart equivalent") expect(off).not.toContain(nearestBaseFamily(m.chip.hex).id);
+        }
+    for (const b of BASE_FAMILIES) for (const m of familyMatches("base", b.id, "solomon", 4)) expect(m.chip.carbonBlack).toBeFalsy();
+  });
+
+  it("lists every chart name once and fills two slots per brand", () => {
+    for (const b of BASE_FAMILIES)
+      for (const s of ["brickform", "butterfield", "solomon"] as const) {
+        const m = familyMatches("base", b.id, s);
+        expect(m).toHaveLength(2);
+        expect(new Set(m.map((x) => x.chip.name)).size).toBe(2);
+      }
+  });
+
+  it("never prints 0°F comparisons", () => {
+    expect(heatComparison({ hotterThanWhiteF: 13, coolerThanCharcoalF: 13 })).toBe("13°F hotter than a white base, 13°F cooler than charcoal in peak sun");
+    expect(heatComparison({ hotterThanWhiteF: 26, coolerThanCharcoalF: 0 })).toMatch(/about as hot as a charcoal base/);
+    expect(heatComparison({ hotterThanWhiteF: 0, coolerThanCharcoalF: -1 + 27 })).toMatch(/about as cool as a white base/);
+    expect(heatComparison(run({ base: "charcoal", release: "black" }))).not.toMatch(/\b-?0°F/);
   });
 
   it("computes the default heat estimate by hand", () => {
