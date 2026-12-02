@@ -112,7 +112,7 @@ const PillarLandingPage = ({ pillar }: { pillar: Pillar }) => {
                     {article.headline}
                   </h3>
                   <p className="text-sm font-body text-muted-foreground line-clamp-3">
-                    {article.intro}
+                    {article.intro.replace(/<[^>]+>/g, "")}
                   </p>
                 </Link>
               ))}
