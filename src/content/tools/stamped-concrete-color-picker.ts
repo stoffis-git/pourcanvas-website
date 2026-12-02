@@ -110,12 +110,13 @@ const heatRows = (["white", "buff", "terra-cotta", "light-gray", "medium-gray", 
 });
 
 const nameRows = BASE_FAMILIES.map((f) => {
-  const m = (s: "brickform" | "butterfield") => {
+  const m = (s: "brickform" | "butterfield" | "increte") => {
     const x = familyMatches("base", f.id, s, 1)[0].chip;
-    return s === "brickform" ? `${x.name} ${x.code}${x.madeToOrder ? "*" : ""}` : `${x.code} ${x.name}`;
+    return s === "butterfield" ? `${x.code} ${x.name}` : `${x.name} ${x.code}${x.madeToOrder ? "*" : ""}`;
   };
-  return [f.label, m("brickform"), m("butterfield")];
+  return [f.label, m("brickform"), m("butterfield"), m("increte")];
 });
+const increteCount = CHIPS.filter((c) => c.system === "increte").length;
 
 export const stampedConcreteColorPicker: ToolConfig = {
   slug: "stamped-concrete-color-picker",
@@ -123,11 +124,11 @@ export const stampedConcreteColorPicker: ToolConfig = {
   category: "finish",
   title: `Stamped Concrete Colors: ${UNIQUE_CHART_COLORS} Chart Colors + Combo Picker`,
   h1: "Stamped Concrete Color Picker",
-  summary: "Preview a base and release color on 8 stamped patterns, get matching Brickform, Butterfield and Solomon names, heat and a verdict for your house.",
+  summary: "Preview a base and release color on 8 stamped patterns, get matching Brickform, Butterfield, Increte and Solomon names, heat and a verdict for your house.",
   metaDescription: `Which stamped concrete colors go together? Preview buff with walnut release on ashlar slate (${pct(d.evaluation.sr)} sunlight reflected) or any of ${BASE_FAMILIES.length * RELEASE_FAMILIES.length} pairs, with chart names.`,
   intro: `As of ${CURRENT_YEAR}, the go-to stamped concrete colors are earth tones and grays: a lighter base with a darker release. A buff base with walnut release on ashlar slate reflects about ${pct(d.evaluation.sr)} of sunlight, about ${d.coolerThanCharcoalF}°F cooler in peak sun than charcoal. Pick your base, release, pattern and house color to preview the match.`,
   datePublished: "2026-12-01",
-  lastUpdated: "2026-12-01",
+  lastUpdated: "2026-12-02",
   colorDefaults: {},
   expectedDefaultResult: VERDICT_LABELS[d.evaluation.verdict],
   keywords: [
@@ -149,7 +150,7 @@ export const stampedConcreteColorPicker: ToolConfig = {
   sections: [
     {
       heading: "Popular Stamped Concrete Colors by Family",
-      body: `<p>Stamped concrete gets two colors: a base that covers the slab and a release that settles into the joints and texture. Brickform groups its top stamped colors into grays for modern designs, earth tones for natural landscapes, terracotta and reds for Mediterranean or Southwestern homes, and charcoal or black for accents and borders; it recommends light colors, which stay cooler, for pool decks.</p>${table(
+      body: `<p>Stamped concrete gets two colors: a base that covers the slab and a release in the joints and texture. Brickform groups its top colors into grays for modern designs, earth tones for natural landscapes, terracotta and reds for Mediterranean homes, and charcoal for accents; it recommends light, cooler colors for pool decks.</p>${table(
         ["Base family", "Releases printed with it"],
         BASE_FAMILIES.map((f) => [f.label, pairingsFor(f.id)]),
       )}<p>For integral color basics, see our ${a("/materials/colored-concrete", "colored concrete guide")}; for whole-patio palettes, our ${a("/blog/patio/patio-color-ideas", "patio color ideas")}.</p>`,
@@ -174,18 +175,18 @@ export const stampedConcreteColorPicker: ToolConfig = {
           ["Antique release", "Joints, texture", `${RELEASE_SQFT_PER_BUCKET.low}–${RELEASE_SQFT_PER_BUCKET.high} sq ft per 30 lb`, "Fade-resistant"],
           ["Stain, tinted sealer", "Surface only", "After curing", "Renewable"],
         ],
-      )}<p>Searching for "concrete stain colors" brings up paint-store charts for recoloring an existing slab, a different product; our ${a("/blog/patio/stained-concrete-patio-ideas", "stained concrete patio ideas")} cover that route.</p>`,
+      )}<p>"Concrete stain colors" are for recoloring an existing slab; see our${a("/blog/patio/stained-concrete-patio-ideas", "stained concrete patio ideas")}.</p>`,
     },
     {
       heading: "Matching Stamped Concrete Colors to Your House",
       image: "https://images.pourcanvas.com/terracotta-stamped-concrete-walkway-cobblestone-tan-stucco-home.jpg",
       imageAlt: "Terra cotta stamped concrete front walkway in a cobblestone pattern with walnut release leading to a tan stucco home",
       imageCaption: "A warm terra cotta base shares the undertone of tan stucco.",
-      body: `<p>Solomon Colors tells homeowners to weigh the house's exterior colors and materials and the landscaping. Brickform says to complement existing surfaces, and the SikaStamp guide to complement them rather than try to match them. The undertone check is PourCanvas guidance: warm bases with warm houses, grays with cool ones, neutrals anywhere. Picker results with a walnut release on ashlar slate:</p>${table(["House exterior", "Pairs well", "Clashes or blends in"], houseRows)}<p>A release or border that echoes the trim ties the two together: on Brickform's Akron driveway the border was Walnut color hardener mixed with Oyster White to match the brown trim. For driveway palettes, see the ${a("/blog/driveway/concrete-driveway-color-guide", "concrete driveway color guide")}.</p>`,
+      body: `<p>Solomon Colors says to weigh the house's exterior and the landscaping. Brickform says to complement existing surfaces, and the SikaStamp guide to complement them rather than try to match them. The undertone check is PourCanvas guidance: warm bases with warm houses, grays with cool ones, neutrals anywhere. Picker results with a walnut release on ashlar slate:</p>${table(["House exterior", "Pairs well", "Clashes or blends in"], houseRows)}<p>A release or border that echoes the trim ties the two together: on Brickform's Akron driveway the border was Walnut color hardener mixed with Oyster White to match the brown trim. For driveway palettes, see the ${a("/blog/driveway/concrete-driveway-color-guide", "concrete driveway color guide")}.</p>`,
     },
     {
       heading: "How the Pattern Changes the Release Color",
-      body: `<p>The same two colors read differently by pattern. Concrete Network puts secondary color at ${pct(SECONDARY_SHARE.low)}–${pct(SECONDARY_SHARE.high)} of the surface: deep grout lines and rough slate take more, smooth textures less. For the preview and the heat estimate, PourCanvas assumes ${pct(TEXTURE_SHARE.coarse)} on coarse stone, ${pct(TEXTURE_SHARE.medium)} on cobble, fan and wood, and ${pct(TEXTURE_SHARE.smooth)} on brick, inside that range.</p>${table(
+      body: `<p>Concrete Network puts secondary color at ${pct(SECONDARY_SHARE.low)}–${pct(SECONDARY_SHARE.high)} of the surface: deep grout lines and rough slate take more, smooth textures less. For the preview and the heat estimate, PourCanvas assumes ${pct(TEXTURE_SHARE.coarse)} on coarse stone, ${pct(TEXTURE_SHARE.medium)} on cobble, fan and wood, and ${pct(TEXTURE_SHARE.smooth)} on brick, inside that range.</p>${table(
         ["Pattern", "Where the release ends up"],
         PATTERNS.map((p) => [p.label, p.releaseReads]),
       )}<p>Browse ${a("/blog/patio/stamped-concrete-patterns", "stamped concrete patterns")} for the layouts.</p>`,
@@ -199,7 +200,7 @@ export const stampedConcreteColorPicker: ToolConfig = {
       image: "https://images.pourcanvas.com/gray-stamped-concrete-charcoal-release-ashlar-slate-closeup.jpg",
       imageAlt: "Close-up of gray stamped concrete in ashlar slate with charcoal release darkening the grout lines and slate texture",
       imageCaption: "Gray base, charcoal release: the stones read as slate.",
-      body: `<p>Brickform calls grays the pick for modern, sleek designs. Gray with a charcoal release reads as slate; black on black flattens the pattern. Depth is a dose: Solomon's 920 black pigment runs from Slate at 1% through Smoke and Charcoal to Onyx at 4% of cement weight.</p>${table(
+      body: `<p>Gray with a charcoal release reads as slate; black on black flattens the pattern. Depth is a dose: Solomon's 920 black pigment runs from Slate at 1% through Smoke and Charcoal to Onyx at 4% of cement weight.</p>${table(
         ["Pattern (as printed)", "Base", "Release"],
         grayCombos.slice(0, 3).map((c) => [`${c.patternName} (${sourceShort(c)})`, short(c.base), short(c.release)]),
       )}<p>Going darker? Our ${a("/blog/driveway/black-stamped-concrete", "black stamped concrete guide")} covers charcoal-on-gray pairings, and the ${a("/palette/charcoal-driveway", "charcoal driveway palette")} shows trim and siding pairings.</p>`,
@@ -217,12 +218,12 @@ export const stampedConcreteColorPicker: ToolConfig = {
       )}<p>Light colors show dirt and dark ones hide it (Brickform), so a mid-tone suits driveways (see ${a("/blog/driveway/stamped-concrete-driveway", "stamped concrete driveway ideas")}); black is the hardest color to keep even, as our ${a("/blog/driveway/black-concrete-driveway", "black concrete driveway guide")} shows.</p>`,
     },
     {
-      heading: "Brickform, Butterfield and Solomon Color Names Compared",
-      body: `<p>Names don't transfer between brands. Brickform's Light Gray is darker than its Stone Gray, and Brickform Desert Tan is a mid brown while Solomon 750 Desert Tan is a light tan. The picker lists same-family chart names first, then the nearest shade:</p>${table(["Base color", "Brickform", "Butterfield"], nameRows)}<p>* Made to order: ${BRICKFORM_MADE_TO_ORDER} of Brickform's ${CHIPS.filter((c) => c.system === "brickform").length} hardener and release colors. Solomon makes integral color only; the picker adds its closest Solomon color, and skips Solomon's 908 carbon-black shades.</p>`,
+      heading: "Brickform, Butterfield, Increte and Solomon Color Names Compared",
+      body: `<p>Names don't transfer between brands. Brickform's Light Gray is darker than its Stone Gray, and Brickform Desert Tan is a mid brown while Solomon 750 Desert Tan is a light tan. The picker lists same-family names first, then the nearest shade:</p><div class="overflow-x-auto">${table(["Base color", "Brickform", "Butterfield", "Increte"], nameRows)}</div><p>* Made to order: ${BRICKFORM_MADE_TO_ORDER} of Brickform's ${CHIPS.filter((c) => c.system === "brickform").length} colors. Increte's ${increteCount}-color card covers its hardener and releases. Solomon makes integral color only; the picker skips its 908 carbon-black shades.</p>`,
     },
     {
       heading: "How to Approve Stamped Concrete Colors Before the Pour",
-      body: `<p>Approve real concrete, not a screen or chip. Solomon's chips show unsealed concrete and its sealer may darken them; the SikaStamp guide adds that final colors only appear once the slab is cured and sealed.</p>${table(
+      body: `<p>Approve real concrete, not a screen. Solomon's chips show unsealed concrete and its sealer may darken them; the SikaStamp guide adds that final colors only appear once the slab is cured and sealed.</p>${table(
         ["Step", "Why"],
         [
           ["Name brand and colors in the quote", "Base and release by chart name"],
