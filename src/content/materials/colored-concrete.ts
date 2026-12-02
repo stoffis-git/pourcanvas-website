@@ -46,7 +46,7 @@ export const coloredConcretePage: MaterialPage = {
     },
     {
       heading: "Combining Color with Pattern",
-      body: "Color and stamped pattern are separate decisions that stack. A stamped surface can be integrally colored before stamping, then have a release agent (secondary color) applied during stamping to add depth. The release agent is what gives stamped concrete its authentic stone-like variation — without it, a stamped slab reads as flat. The most realistic stamped finishes use two or three color layers.",
+      body: "Color and stamped pattern are separate decisions that stack. A stamped surface can be integrally colored before stamping, then have a release agent (secondary color) applied during stamping to add depth. The release agent is what gives stamped concrete its authentic stone-like variation — without it, a stamped slab reads as flat. The most realistic stamped finishes use two or three color layers. To preview a base and release pair on your pattern and house color, try the <a href='/tools/stamped-concrete-color-picker'>stamped concrete color picker</a>.",
     },
     {
       heading: "Colored Concrete Cost by Method",
