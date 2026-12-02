@@ -6,7 +6,7 @@ A T3 Code scheduled task runs every Tuesday at 09:00. It builds the first row wh
 |---|---|---|---|---|---|
 | 1 | 2026-11-19 | done 2026-11-19 | stamped-concrete-vs-pavers-cost-calculator | stamped concrete vs pavers cost | 880 + 480 + 390 + 210 |
 | 2 | 2026-11-19 | done 2026-11-19 | pool-deck-resurfacing-cost-calculator | pool deck resurfacing cost | 6,600 + 720 (+ cool deck 2,900) |
-| 3 | 2026-12-01 | scheduled | stamped-concrete-color-picker | stamped concrete colors | 1,900; concrete stain colors 5,400; color combinations 90 |
+| 3 | 2026-12-01 | done 2026-12-02 | stamped-concrete-color-picker | stamped concrete colors | 1,900; concrete stain colors 5,400; color combinations 90 |
 | 4 | 2026-12-15 | scheduled | stamped-concrete-pattern-selector | stamped concrete patterns | 50K (head; ranks image pos ~27); ashlar slate 2,400; wood stamped 1,300; cobblestone 390 |
 | 5 | 2026-12-29 | scheduled | driveway-material-cost-comparison | cheapest driveway material | cheap driveway ideas 1,000; cheapest driveway material 320; asphalt vs concrete driveway 4,400; gravel vs concrete 140; pavers vs concrete driveway 210 |
 | 6 | 2027-01-12 | scheduled | ribbon-driveway-calculator | ribbon driveway | 880 (ad competition 3); circular driveway dimensions 140 |
@@ -24,3 +24,4 @@ A T3 Code scheduled task runs every Tuesday at 09:00. It builds the first row wh
 ## Log
 - 2026-11-19: schedule created; tools 1–2 started.
 - 2026-11-19: tools 1–2 live (commit 0840bb8): builder (Opus, worktree) → independent QA (Sonnet, ship after fixes) → fixes → merge, build, check-pages 0 failures, 103 tests → push; 5–6 inbound contextual links each; both URLs at the top of the indexing priority list.
+- 2026-12-02: tool 3 live at /tools/stamped-concrete-color-picker (merge + commits 5db7c7e, 69f4e0a): Opus builder (worktree) → independent QA (Sonnet: chart-name matcher, unique color count, source attribution, image srcset, thin prose, data fixes) → builder fixes → Opus QA re-check (ship after nits) → nits fixed in main session → build, check-pages 0 failures, 128 tests → push. 4 inbound links (colored-concrete, stamped-concrete, stamped-concrete-patterns, concrete-driveway-color-guide; FROZEN ones additive) + /tools hub; top of indexing priority list. Pending: 4th photo (sample panels; ChatGPT returned text), Increte chart not included.
