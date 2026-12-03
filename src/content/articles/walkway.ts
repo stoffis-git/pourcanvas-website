@@ -1,6 +1,6 @@
 import type { Article } from "../types";
 import { CURRENT_YEAR } from "@/lib/year";
-import { perSqftRange } from "@/lib/format";
+import { moneyRange, perSqftRange } from "@/lib/format";
 import { INSTALLED, REMOVAL_PER_SQFT } from "@/lib/tools/data/paving";
 import { materialComparison } from "@/lib/tools/tables";
 
@@ -97,7 +97,7 @@ export const walkwayArticles: Article[] = [
     targetKeywords: ["flagstone vs concrete", "is flagstone cheaper than concrete", "flagstone driveway cost", "flagstone walkway cost", "flagstone vs stamped concrete"],
     ogImage: "https://images.pourcanvas.com/walkway-flagstone-vs-concrete.jpg",
     publishedAt: "2026-03-31",
-    updatedAt: "2026-10-10",
+    updatedAt: "2026-12-03",
     intro:
       `Natural flagstone walkways cost ${perSqftRange(INSTALLED["flagstone-dry"])} per sq ft installed dry-laid and ${perSqftRange(INSTALLED["flagstone-mortared"])} mortared. Stamped concrete mimicking the same look runs ${perSqftRange(INSTALLED["stamped-concrete"])} per sq ft, most often $12–18. On a 150 sq ft front walkway, typical prices put flagstone about $1,000–2,300 above stamped concrete. Both materials are legitimate choices — the right one depends on your budget, climate, and how much you care about long-term repairability. This comparison cuts through the landscaping marketing to give you a straight answer. The same cost and performance logic applies when comparing flagstone to concrete on a patio or driveway.`,
     sections: [
@@ -164,6 +164,43 @@ export const walkwayArticles: Article[] = [
         heading: `Dry-Laid vs Mortared Flagstone Cost (${CURRENT_YEAR} Update)`,
         body: `<p>Laying method drives flagstone cost. Mortared flagstone is set in a mortar bed on a concrete slab; dry-laid flagstone on compacted gravel and sand costs less: about ${perSqftRange(INSTALLED["flagstone-dry"])} per sq ft installed, versus ${perSqftRange(INSTALLED["flagstone-mortared"])} for mortared work. Stamped concrete runs ${perSqftRange(INSTALLED["stamped-concrete"])} and plain concrete ${perSqftRange(INSTALLED["plain-concrete"])}.</p>${materialComparison(["flagstone-dry", "flagstone-mortared", "stamped-concrete", "plain-concrete"], [30, 4])}<p>Dry-laid flagstone can be cheaper than mortared work and close to stamped concrete at the low end, but it needs periodic re-leveling and joint refills. Price your own size with the <a href="/tools/patio-cost-calculator">patio cost calculator</a>, or get tons of stone with the <a href="/tools/flagstone-calculator">flagstone calculator</a>.</p>`,
       },
+      {
+        heading: "Flagstone Cost Per Square Foot and Per Ton",
+        body: `<p>Installed, flagstone costs ${perSqftRange(INSTALLED["flagstone-dry"])} per sq ft dry-laid and ${perSqftRange(INSTALLED["flagstone-mortared"])} mortared. The stone alone is $2–15 per sq ft depending on type and region; the rest is base prep, labor and joints. Quarries and yards sell flagstone by the ton, and a ton covers about 130 sq ft of 1-inch stone, 90 sq ft of 1.5-inch stone, or 80 sq ft of 2-inch stone. At 90 sq ft per ton, $2–15 per sq ft works out to roughly $180–1,350 per ton, with about $450 typical.</p>
+<table>
+<tr><th>Stone thickness</th><th>Coverage per ton</th><th>Stone only, typical ($5/sq ft)</th></tr>
+<tr><td>1 inch</td><td>about 130 sq ft</td><td>about $650 per ton</td></tr>
+<tr><td>1.5 inch</td><td>about 90 sq ft</td><td>about $450 per ton</td></tr>
+<tr><td>2 inch</td><td>about 80 sq ft</td><td>about $400 per ton</td></tr>
+</table>
+<p>A 30 x 4 ft walkway (120 sq ft) needs about 1.3 tons of 1.5-inch stone plus a 15% allowance for fitting and cutting irregular pieces, so order about 1.5 tons. Enter your own size in the <a href="/tools/flagstone-calculator">flagstone calculator</a> for tons and cost.</p>`,
+      },
+      {
+        heading: "Flagstone Driveway Cost",
+        image: "https://images.pourcanvas.com/flagstone-driveway-mortared-over-concrete-slab.jpg",
+        imageAlt: "Mortared flagstone driveway over a concrete slab at a stone-trimmed house",
+        imageCaption: "Flagstone driveways need a reinforced concrete slab under mortared stone.",
+        body: `<p>A flagstone driveway costs the same per square foot as a flagstone walkway (${perSqftRange(INSTALLED["flagstone-dry"])} dry-laid, ${perSqftRange(INSTALLED["flagstone-mortared"])} mortared) but on far more area. A 12 x 20 ft single-car driveway is 240 sq ft, or roughly ${moneyRange({ low: 240 * INSTALLED["flagstone-dry"].low, typical: 0, high: 240 * INSTALLED["flagstone-mortared"].high })} before grading and drainage. Vehicle loads are the problem: thin dry-laid stone on sand rocks and cracks under tires, so a driveway needs a mortared installation over a reinforced concrete slab. At that point you are paying for the slab and the stone.</p>
+<p>If you want the flagstone look on a driveway, a stamped concrete flagstone pattern costs ${perSqftRange(INSTALLED["stamped-concrete"])} per sq ft and carries vehicles without the stone layer. Keep real flagstone for the walkway and patio, and use the <a href="/tools/patio-cost-calculator">patio cost calculator</a> to compare a flagstone path against a concrete driveway.</p>`,
+      },
+      {
+        heading: "Flagstone vs Pavers Cost",
+        body: `<p>Flagstone is more expensive than concrete pavers at almost every price point. Concrete pavers run ${perSqftRange(INSTALLED["concrete-paver"])} per sq ft installed, clay brick pavers ${perSqftRange(INSTALLED["clay-brick"])}, and flagstone ${perSqftRange(INSTALLED["flagstone-dry"])} dry-laid. The table prices a 30 x 4 ft walkway.</p>${materialComparison(["concrete-paver", "clay-brick", "flagstone-dry", "flagstone-mortared"], [30, 4])}<p>Pavers are uniform, so they install faster and a single damaged unit is easy to swap. Flagstone fitting is slower, which is why labor makes up most of its price. For paver-specific numbers on a path, use the <a href="/tools/paver-walkway-cost-calculator">paver walkway cost calculator</a>.</p>`,
+      },
+      {
+        heading: "Stamped Concrete Flagstone Pattern vs Real Flagstone",
+        image: "https://images.pourcanvas.com/stamped-concrete-flagstone-pattern-walkway-close-up.jpg",
+        imageAlt: "Close-up of stamped concrete in a random flagstone pattern",
+        imageCaption: "Saw cuts follow the grout lines so cracks stay hidden.",
+        body: `<p>A random flagstone stamp turns one continuous slab into an irregular stone layout with tooled grout lines. It costs ${perSqftRange(INSTALLED["stamped-concrete"])} per sq ft against ${perSqftRange({ low: INSTALLED["flagstone-dry"].low, typical: 0, high: INSTALLED["flagstone-mortared"].high })} for real stone, has no joints to weed, and the saw cuts follow the grout lines so cracks stay hidden. Real flagstone keeps the edge on texture, thickness variation and repairability, since single stones can be reset. Pattern choices are covered in our <a href="/blog/patio/stamped-concrete-patterns">stamped concrete patterns</a> guide.</p>`,
+      },
+      {
+        heading: "Flagstone Walkway With Concrete: Borders, Inlays and Mixed Layouts",
+        image: "https://images.pourcanvas.com/flagstone-walkway-with-concrete-border-front-yard.jpg",
+        imageAlt: "Flagstone walkway with a concrete border leading to a craftsman front porch",
+        imageCaption: "A concrete border frames real flagstone and keeps the edges stable.",
+        body: `<p>The two materials work together. Common layouts are a flagstone path set in a mortar bed on a concrete slab, a flagstone inlay panel inside a broom-finish concrete walk, or a concrete border framing flagstone in the center. Each layout needs the same control-joint spacing as a plain walkway (cross joints every 4 to 5 ft on a 4 ft walk) and a flexible joint wherever stone meets a separate concrete pour, as described under transition joints above. Mixing the two is a way to get real stone on the part of the walkway people look at most, such as the last 8 to 10 ft before the front door, while the rest stays concrete. Price the stone area at ${perSqftRange(INSTALLED["flagstone-mortared"])} per sq ft mortared and the concrete area at ${perSqftRange(INSTALLED["plain-concrete"])}.</p>`,
+      },
     ],
     relatedSlugs: ["front-walkway-ideas", "concrete-walkway-cost", "curved-walkway-ideas"],
     relatedMaterials: ["flagstone", "stamped-concrete"],
@@ -187,6 +224,18 @@ export const walkwayArticles: Article[] = [
       {
         question: "How much does flagstone cost per square foot?",
         answer: "Natural flagstone costs $25–45 per sq ft installed for a walkway. Material alone runs $5–15 per sq ft depending on stone type and regional availability — Pennsylvania bluestone and Arizona flagstone are at the lower end, while premium irregular-cut sandstone or quartzite pushes toward the high end. Installation labor ($15–30/sq ft) accounts for most of the total because each stone is uniquely shaped and requires individual fitting.",
+      },
+      {
+        question: "How much does flagstone cost per ton?",
+        answer: "Stone-only flagstone is about $2–15 per sq ft, and a ton covers roughly 130 sq ft of 1-inch stone, 90 sq ft of 1.5-inch stone or 80 sq ft of 2-inch stone. At 90 sq ft per ton that is about $180–1,350 per ton, with around $450 typical. Installed cost is higher because base prep and labor add most of the price.",
+      },
+      {
+        question: "Is flagstone expensive?",
+        answer: `Compared with concrete, yes. Installed flagstone runs ${perSqftRange(INSTALLED["flagstone-dry"])} per sq ft dry-laid and ${perSqftRange(INSTALLED["flagstone-mortared"])} mortared, against ${perSqftRange(INSTALLED["plain-concrete"])} for plain concrete and ${perSqftRange(INSTALLED["stamped-concrete"])} for stamped. The stone is a minority of the cost; hand-fitting each irregular piece is the main labor expense.`,
+      },
+      {
+        question: "Can you use flagstone for a driveway?",
+        answer: "Only over a reinforced concrete slab with mortared joints. Thin dry-laid flagstone on sand shifts and cracks under vehicle weight. Because the slab is required anyway, most homeowners use real flagstone for walkways and patios and stamped concrete with a flagstone pattern for the driveway.",
       },
     ],
   },
@@ -269,15 +318,16 @@ export const walkwayArticles: Article[] = [
     slug: "concrete-walkway-cost",
     relatedTools: ["paver-walkway-cost-calculator", "paver-base-calculator", "polymeric-sand-calculator"],
     pillar: "walkway",
-    title: `Concrete Walkway Cost: What Homeowners Pay in ${CURRENT_YEAR}`,
+    title: `Concrete Walkway Cost (${CURRENT_YEAR}): $6–18/Sq Ft Plain to Stamped`,
     headline: "How Much Does a Concrete Walkway Cost?",
     metaDescription:
-      `Concrete walkway cost in ${CURRENT_YEAR}: plain $6–10/sq ft, stamped $12–18/sq ft, exposed aggregate $8–14/sq ft. Breakdown by finish, width, and regional labor.`,
+      `Concrete walkway cost in ${CURRENT_YEAR}: plain $6–10/sq ft, exposed aggregate $8–14, stamped $12–18. A 4x30 ft walk runs $720–2,160. Pavers and flagstone compared.`,
     targetKeywords: ["concrete walkway cost", "walkway installation price"],
     ogImage: "https://images.pourcanvas.com/walkway-concrete-cost.jpg",
     publishedAt: "2026-03-31",
+    updatedAt: "2026-12-03",
     intro:
-      "A plain concrete walkway costs $6–10 per sq ft installed. Stamped runs $12–18; exposed aggregate falls in between at $8–14. For a standard 4-foot-wide, 30-foot front walkway (120 sq ft), that's $720–2,160 depending on finish. The finish choice is the single biggest cost driver — site prep, width, and regional labor are secondary variables. These per-sq-ft numbers also apply to patio and driveway concrete work, so you can use this breakdown to budget multiple surface projects at once.",
+      "A plain concrete walkway costs $6–10 per sq ft installed. Stamped runs $12–18; exposed aggregate falls in between at $8–14. For a standard 4-foot-wide, 30-foot front walkway (120 sq ft), that's $720–2,160 depending on finish. The finish choice is the single biggest cost driver — site prep, width, and regional labor are secondary variables. These per-sq-ft numbers also apply to patio and driveway concrete work, so you can use this breakdown to budget multiple surface projects at once. Below the finish breakdown you will find what stamped, colored and exposed aggregate cost per sq ft, how pavers and flagstone compare, and a link to a plain-concrete calculator.",
     sections: [
       {
         heading: "Plain Broom-Finish Walkway",
@@ -322,6 +372,42 @@ export const walkwayArticles: Article[] = [
         heading: "What the Per-Sq-Ft Price Includes (and What It Doesn't)",
         body: `Per-sq-ft contractor prices for concrete walkways typically include: sub-base prep on existing graded ground, forming, pour, finishing (broom, stamp, or aggregate as specified), curing, and one coat of sealer. They typically don't include: removal of an existing surface (${removal}/sq ft extra), significant regrading or fill work, step construction ($150–400 each), drainage work, or permit fees. Get a written scope of work that lists what's included before comparing quotes. Two $12/sq ft stamped walkway quotes can be very different projects if one includes demo and sealing and the other doesn't.`,
       },
+      {
+        heading: "Stamped, Colored and Exposed Aggregate Walkway Cost Compared",
+        image: "https://images.pourcanvas.com/stamped-concrete-walkway-random-flagstone-buff-front-yard.jpg",
+        imageAlt: "Stamped concrete walkway in a buff random flagstone pattern",
+        imageCaption: "Stamped walkways most often cost $12-18 per sq ft installed.",
+        body: `<p>Decorative finishes are where walkway prices separate. Stamped concrete walkways most often quote at $12–18 per sq ft, and the full national range is ${perSqftRange(INSTALLED["stamped-concrete"])} depending on pattern, color layers and region. Integral color adds $0.50–1.50 per sq ft to a broom-finish pour, and exposed aggregate runs $8–14 per sq ft. The table prices a 30 x 4 ft walkway (120 sq ft) with the national ranges used across PourCanvas tools.</p>${materialComparison(["plain-concrete", "exposed-aggregate", "stamped-concrete"], [30, 4])}<p>Cost for a stamped concrete walkway rises with pattern complexity (a two-color release plus a border costs more than a single-color random stone stamp). For a line-by-line check of a stamped quote, use slabcalc's <a href="https://www.slabcalc.co/calculators/stamped-concrete-cost-calculator">stamped concrete cost calculator</a> or its <a href="https://www.slabcalc.co/calculators/finish-type-cost-estimator">finish type cost estimator</a>. Pick the finish itself with our <a href="/tools/concrete-finish-selector">concrete finish selector</a> or browse photos in <a href="/blog/walkway/concrete-walkway-ideas">concrete walkway ideas</a>.</p>`,
+      },
+      {
+        heading: "Plain Concrete Walkway Cost Per Square Foot: Calculator Hand-Off",
+        body: `<p>For plain broom-finish concrete, the price is mostly volume and labor: a 4-inch slab over 4 inches of gravel at $6–10 per sq ft installed. A 4 x 30 ft walkway is 120 sq ft, about 1.5 cubic yards of concrete, and $720–1,200 installed. To size the pour, get bag or truck quantities, and estimate the cost to pour a concrete walkway for your exact length, width and thickness, use slabcalc's <a href="https://www.slabcalc.co/calculators/concrete-walkway-calculator">concrete walkway calculator</a>. For a public-style path along a street, its <a href="https://www.slabcalc.co/calculators/concrete-sidewalk-calculator">concrete sidewalk calculator</a> works the same way. This page focuses on what decorative finishes and other materials cost on top of that baseline.</p>`,
+      },
+      {
+        heading: "Concrete vs Pavers vs Flagstone Walkway Cost",
+        image: "https://images.pourcanvas.com/herringbone-paver-walkway-front-yard.jpg",
+        imageAlt: "Concrete paver walkway in a herringbone pattern with a soldier-course border",
+        imageCaption: "Concrete pavers cost about $10-25 per sq ft installed.",
+        body: `<p>Is a concrete walkway cheaper than pavers? Yes, in most cases. Plain concrete is the cheapest option; stamped concrete lands close to concrete pavers; natural stone costs the most. The table prices the same 30 x 4 ft walkway in each material, installed.</p>${materialComparison(["plain-concrete", "stamped-concrete", "concrete-paver", "clay-brick", "flagstone-dry", "flagstone-mortared"], [30, 4])}<p>Brick and stone walkway costs are driven by labor: every unit is set by hand on a compacted base with sand joints, where a concrete crew pours and finishes the whole path in a day. Pavers repair easily (replace one unit) and stamped concrete does not. Price pavers for your path with the <a href="/tools/paver-walkway-cost-calculator">paver walkway cost calculator</a>, compare patios with the <a href="/tools/stamped-concrete-vs-pavers-cost-calculator">stamped concrete vs pavers cost calculator</a>, and read the full <a href="/blog/walkway/flagstone-vs-concrete-walkway">flagstone vs concrete walkway</a> comparison.</p>`,
+      },
+      {
+        heading: "Concrete Walkway Cost by Length: 30, 40 and 50 Feet",
+        image: "https://images.pourcanvas.com/concrete-walkway-30-ft-straight-to-front-door.jpg",
+        imageAlt: "A 4 by 30 ft concrete walkway, 120 sq ft, to a front door",
+        imageCaption: "A 4 x 30 ft plain concrete walkway is 120 sq ft and costs about $720-1,200.",
+        body: `<p>The most common question is what a walkway of a given length costs. At the standard 4-foot width, using the per-sq-ft ranges above:</p>
+<table>
+<tr><th>Length x width</th><th>Area</th><th>Plain ($6–10)</th><th>Exposed aggregate ($8–14)</th><th>Stamped ($12–18)</th></tr>
+<tr><td>30 x 4 ft</td><td>120 sq ft</td><td>$720–1,200</td><td>$960–1,680</td><td>$1,440–2,160</td></tr>
+<tr><td>40 x 4 ft</td><td>160 sq ft</td><td>$960–1,600</td><td>$1,280–2,240</td><td>$1,920–2,880</td></tr>
+<tr><td>50 x 4 ft</td><td>200 sq ft</td><td>$1,200–2,000</td><td>$1,600–2,800</td><td>$2,400–3,600</td></tr>
+</table>
+<p>A 40-foot concrete sidewalk to the street therefore costs about $960–1,600 in plain concrete. Add 10–20% for curves, $150–400 per step, and removal of an old walkway if one is in the way.</p>`,
+      },
+      {
+        heading: "Concrete Sidewalk and Driveway Apron Cost",
+        body: `<p>A concrete sidewalk on private property is priced like a walkway: $6–10 per sq ft installed for plain concrete. A driveway apron, the flared section where the driveway meets the street, usually costs more per square foot than a walkway because it is poured thicker (5–6 inches rather than 4) and carries vehicle loads. If the sidewalk or apron sits in the public right of way, your city may require a permit, a specific thickness and an approved contractor, so call the local public works office before getting quotes. For the apron and the driveway itself, use slabcalc's <a href="https://www.slabcalc.co/calculators/concrete-driveway-cost-calculator">concrete driveway cost calculator</a>.</p>`,
+      },
     ],
     relatedSlugs: ["front-walkway-ideas", "flagstone-vs-concrete-walkway"],
     faqs: [
@@ -336,6 +422,22 @@ export const walkwayArticles: Article[] = [
       {
         question: "What factors drive up the cost of a concrete walkway?",
         answer: `Finish type is the biggest variable — stamped costs twice plain. Beyond that: curved layouts add 10–20% in forming labor; steps cost $150–400 each; removing an existing walkway adds ${removal}/sq ft; and regional labor rates vary significantly (California and the Northeast run 30–50% above national averages). Site access — a back gate too narrow for equipment — can also add a meaningful labor premium.`,
+      },
+      {
+        question: "How much does a stamped concrete walkway cost?",
+        answer: "Stamped concrete walkways most often cost $12–18 per sq ft installed. A 4 x 30 ft walkway (120 sq ft) runs $1,440–2,160, and a 4 x 50 ft walkway (200 sq ft) $2,400–3,600. Complex patterns with two color layers and a border, and high-cost regions such as California and the Northeast, push toward or above the top of that range.",
+      },
+      {
+        question: "Is a concrete walkway cheaper than pavers?",
+        answer: `Yes, usually. Plain concrete costs $6–10 per sq ft installed and stamped concrete about $12–18, while concrete pavers run ${perSqftRange(INSTALLED["concrete-paver"])} and flagstone ${perSqftRange(INSTALLED["flagstone-dry"])} dry-laid. Pavers cost more up front but are easier to repair, since you replace single units instead of cutting out a slab.`,
+      },
+      {
+        question: "How much does a 40-foot concrete walkway cost?",
+        answer: "A 40 x 4 ft walkway (160 sq ft) costs $960–1,600 in plain broom-finish concrete, $1,280–2,240 in exposed aggregate and $1,920–2,880 in stamped concrete. Curves add 10–20% and each step adds $150–400.",
+      },
+      {
+        question: "How much does a concrete sidewalk cost?",
+        answer: `A concrete sidewalk costs about the same as a walkway, $6–10 per sq ft installed for plain concrete. A 4 x 40 ft sidewalk is roughly $960–1,600. Sidewalks in the public right of way may need a permit and a specific thickness, so check with your city first.`,
       },
     ],
   },
@@ -677,10 +779,10 @@ export const walkwayArticles: Article[] = [
     slug: "concrete-walkway-ideas",
     relatedTools: ["paver-walkway-cost-calculator", "paver-sand-calculator", "concrete-finish-selector"],
     pillar: "walkway",
-    title: "Concrete Pathways: 20+ Walkway Ideas With Real Costs",
+    title: "Concrete Walkways & Pathways: 20+ Ideas With Photos & Costs",
     headline: "Concrete Pathways and Walkway Ideas",
     metaDescription:
-      "20+ concrete pathway and walkway ideas from $6/sq ft broom finish to $18/sq ft stamped stone — front paths, garden walks, and entry steps with real costs.",
+      "20+ concrete walkway and pathway ideas with photos: broom finish from $6/sq ft, stamped stone to $18. Modern, front-door, garden paths and steps with costs.",
     targetKeywords: [
       "concrete pathways",
       "concrete walkway ideas",
@@ -692,9 +794,9 @@ export const walkwayArticles: Article[] = [
     ogImage: "https://images.pourcanvas.com/concrete-front-walkway-curved-to-front-porch.jpg",
     ogImageAlt: "Curved concrete front walkway with a smooth border leading to a craftsman front porch",
     publishedAt: "2026-05-25",
-    updatedAt: "2026-05-25",
+    updatedAt: "2026-12-03",
     intro:
-      "Concrete walkways cost $6–18 per sq ft installed depending on the finish — plain broom at the low end, stamped flagstone or cobblestone at the high end. A standard 4-foot-wide, 40-foot front walkway (160 sq ft) runs $960–2,880. This guide covers 20+ real installations across stamped, modern, flagstone-look, exposed aggregate, stained, entry steps, and stepping stone paths. Each section includes cost ranges and the finish details that separate a well-executed walkway from a generic pour.",
+      "Concrete pathways and walkways cost $6–18 per sq ft installed depending on the finish — plain broom at the low end, stamped flagstone or cobblestone at the high end. A standard 4-foot-wide, 40-foot front walkway (160 sq ft) runs $960–2,880. This guide covers 20+ real installations across stamped, modern, flagstone-look, exposed aggregate, stained, entry steps, and stepping stone paths. Each section includes cost ranges and the finish details that separate a well-executed walkway from a generic pour.",
     sections: [
       {
         heading: "Stamped Concrete Walkway Ideas",
@@ -734,6 +836,42 @@ export const walkwayArticles: Article[] = [
         body: "Individual concrete stepping pads cost $50–150 each installed, or $10–20 per pad in materials for a DIY pour. A 15-pad garden path runs $750–2,250 for contractor work or $150–300 in materials if you cast them yourself — making this the most budget-friendly and DIY-accessible concrete walkway option. Set pads 18–24 inches apart center-to-center for a comfortable stride. Decomposed granite between pads ($30–60/cu yd) is the lowest-maintenance surround; creeping thyme or Irish moss fills in over a season and handles light foot traffic. Square pads (18\"×18\" or 24\"×24\") suit modern landscapes; irregular shapes suit cottage and woodland gardens. For a cohesive property look, match the pad finish and pigment to your primary front walkway — even a simple broom-finish pad in the same charcoal tone as the driveway creates visual continuity at minimal cost. For layouts and spacing, see <a href='/blog/walkway/stepping-stone-walkway-ideas'>stepping stone walkway ideas</a>.",
         inspirationSlugs: ["stepping-stone-walkway-ideas", "light-grey-concrete-paths", "poured-concrete-paths"],
       },
+      {
+        heading: "Types of Concrete Walkways",
+        image: "https://images.pourcanvas.com/concrete-walkway-finish-types-sample-panels.jpg",
+        imageAlt: "Six concrete walkway finishes side by side as sample panels",
+        imageCaption: "Walkway finishes range from $6 to $18 per sq ft installed.",
+        body: `<p>Most concrete walkways fall into seven types, and each has a standard name contractors quote by. Costs are installed, per sq ft.</p>
+<table>
+<tr><th>Type</th><th>Cost per sq ft</th><th>Look</th><th>Best for</th></tr>
+<tr><td>Broom finish</td><td>$6–10</td><td>Fine parallel texture, plain grey or pigmented</td><td>Front walks, best value and grip</td></tr>
+<tr><td>Exposed aggregate</td><td>$8–14</td><td>Pebbles showing in the surface</td><td>Garden paths, wet climates</td></tr>
+<tr><td>Stamped</td><td>$12–18</td><td>Flagstone, cobblestone, brick or slate pattern</td><td>Curb appeal on a front entry</td></tr>
+<tr><td>Stained or colored</td><td>$1–4 stain, $0.50–1.50 pigment</td><td>Mottled or even color</td><td>Refreshing or upgrading plain concrete</td></tr>
+<tr><td>Scored or saw-cut</td><td>+$0.50–1 for cuts</td><td>Grid or diagonal lines</td><td>Modern homes</td></tr>
+<tr><td>Floating slabs and strips</td><td>$10–16</td><td>Separate pads with gravel or turf between</td><td>Contemporary landscapes</td></tr>
+<tr><td>Stepping stone pads</td><td>$50–150 per pad</td><td>Spaced individual pads</td><td>Garden and side-yard paths</td></tr>
+</table>
+<p>Pattern options in more detail are in our <a href="/blog/walkway/concrete-walkway-patterns">concrete walkway patterns</a> guide.</p>`,
+      },
+      {
+        heading: "Simple Concrete Walkway Ideas on a Budget",
+        image: "https://images.pourcanvas.com/simple-broom-finish-cement-walkway-saw-cut-grid.jpg",
+        imageAlt: "Simple cement walkway with a broom finish and saw-cut grid lines",
+        imageCaption: "A saw-cut grid adds $0.50-1 per sq ft to a plain broom-finish pour.",
+        body: `<p>The simplest concrete walkway is a 4-foot-wide broom-finish path at $6–10 per sq ft, about $960–1,600 for a 40-foot front walk. Four upgrades keep it simple while making it look designed. Add integral pigment for $0.50–1.50 per sq ft. Saw-cut a grid or diagonal scoring for $0.50–1 per sq ft. Set a smooth border band around a broom-finish center. Or skip the full slab and use stepping pads at $10–20 each in DIY materials. To refresh an existing walkway instead of replacing it, staining runs $1–4 per sq ft. To price a plain pour for your own length, use slabcalc's <a href="https://www.slabcalc.co/calculators/concrete-walkway-calculator">concrete walkway calculator</a>.</p>`,
+      },
+      {
+        heading: "Concrete Walkway Ideas for the Front Yard and Front Door",
+        image: "https://images.pourcanvas.com/concrete-front-walkway-driveway-to-front-door.jpg",
+        imageAlt: "Concrete walkway from the driveway to the front door of a craftsman home",
+        imageCaption: "A front walkway is 4 ft wide at minimum, 5 ft feels generous.",
+        body: `<p>A front walkway usually runs from the driveway or the street to the front door, and its job is to make the entry obvious. Make it 4 feet wide at minimum (5 feet reads as generous), end it at a landing in front of the door, and match the finish to the porch or driveway. Three layouts cover most yards. A straight path from the driveway to the door is the cheapest. A gentle curve adds 10–20% in forming labor and softens a flat lawn. A path that splits near the driveway lets visitors reach the door from either side. Colors that suit most homes: buff or sandstone for brick and traditional siding, charcoal for modern exteriors. See our <a href="/blog/walkway/front-walkway-ideas">front walkway ideas</a> and <a href="/blog/walkway/curved-walkway-ideas">curved walkway ideas</a> for layouts, and <a href="/blog/walkway/backyard-walkway-ideas">backyard walkway ideas</a> for side and garden paths.</p>`,
+      },
+      {
+        heading: "How Long Do Concrete Walkways and Paths Last?",
+        body: `<p>A properly built plain concrete walkway lasts 30–50 years, and a stamped one 25–40 years with periodic resealing. Lifespan depends on a 4-inch slab over a compacted 4-inch gravel base, air-entrained concrete in freeze-thaw climates, control joints every 4 to 5 feet on a 4-foot walk, and good drainage away from the slab. Stamped and colored surfaces need resealing every 2 to 3 years. Cracks are normal over decades; a control joint placed at the right spacing steers them into the joint. If a path has already cracked or heaved, see the <a href="/blog/walkway/flagstone-vs-concrete-walkway">flagstone vs concrete walkway</a> comparison for what replacement options cost.</p>`,
+      },
     ],
     relatedSlugs: [
       "front-walkway-ideas",
@@ -768,6 +906,21 @@ export const walkwayArticles: Article[] = [
         question: "How thick should a concrete walkway be?",
         answer:
           "A residential concrete walkway should be 4 inches thick poured over 4 inches of compacted gravel sub-base. This is the industry standard for pedestrian traffic and handles freeze-thaw cycling in most climates. Pour thicker (5–6 inches) at expansion joints, where the walkway meets the driveway, and at any point where vehicles might cross the path. Reinforcement with wire mesh or fiber mesh is recommended for walkways longer than 20 feet to control cracking.",
+      },
+      {
+        question: "How long do concrete paths last?",
+        answer:
+          "A plain concrete path lasts 30–50 years and a stamped one 25–40 years when built with a 4-inch slab on a compacted gravel base, air-entrained concrete in cold climates, and control joints every 4 to 5 feet. Stamped and colored paths need resealing every 2 to 3 years.",
+      },
+      {
+        question: "How hard is it to pour a concrete walkway yourself?",
+        answer:
+          "It is a manageable DIY project for a short straight path: you build forms, lay and compact 4 inches of gravel, pour 4 inches of concrete, and finish and cut joints within a few hours before it sets. A broom finish is the easiest. Stamping is the hardest, because the pattern has to go in during a 2–4 hour window. Plan volume and cost with slabcalc's concrete walkway calculator.",
+      },
+      {
+        question: "What are the types of concrete walkways?",
+        answer:
+          "The main types are broom finish ($6–10/sq ft), exposed aggregate ($8–14), stamped ($12–18), stained or colored, scored or saw-cut, floating slab strips ($10–16) and individual stepping pads ($50–150 each). Broom finish is the best value; stamped gives the most curb appeal.",
       },
     ],
   },

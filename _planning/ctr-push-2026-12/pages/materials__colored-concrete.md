@@ -1,0 +1,27 @@
+# /materials/colored-concrete (FROZEN)
+
+## 1. Diagnosis
+- L28: 606 web impressions / 4 clicks; 1.1k image impressions / 6 clicks. Head query "colored concrete" 79 imp @46.9; "best integral colors concrete driveway" 23 @19.7; "driveway colored concrete" 23 @37; "integral colored concrete floors" 22 @48.8; "concrete driveway dye" 11 @9.9; "what are the most fade-resistant colored concrete options for outdoor use?" 10 @5.2; "colored concrete cost" 6 @23.5.
+- SERP "colored concrete" (US mobile): AI Overview, image pack, PAA (Is colored concrete a good idea / how do you get it / is it expensive / can I buy it), then Brickform, Solomon, Davis, Ozinga, Direct Colors: brand and color-chart pages. The head query is dominated by pigment makers, so a position-47 page will not win it; the realistic wins are the long-tail queries at positions 5-25.
+- CTR is low because of ranking (positions 20-50) and because three high-impression queries (best integral colors for a driveway, fade-resistant options, natural concrete color) were only partly answered; the page already covers dye vs stain, cost, existing slabs.
+- Image demand is generic ("concrete" 96 @5.4, "colored concrete" 43 @29, "dyed concrete" 31 @30, "colored concrete driveway" 28 @24, "concrete driveway colors" 9 @6). The 2026-11-19 hero and sample-board images already match; new images target driveway color variants.
+- Decision: title, meta, H1, intro unchanged. Title already matches "dye vs stain"; no data justifies a change at these positions.
+
+## 2. Changes made
+- Title/meta/H1/intro: unchanged.
+- New sections (appended after "Dye vs Stain vs Integral Color for Outdoor Concrete"): "Best Integral Colors for a Concrete Driveway" (table); "Most Fade-Resistant Colored Concrete Options"; "Types of Concrete Coloring and Natural Concrete Color" (list).
+- New FAQs: most fade-resistant colored concrete options; Is colored concrete expensive?; What color is concrete naturally?
+- Links added: /blog/driveway/concrete-driveway-color-guide, stamped-concrete-color-picker, concrete-finish-selector, /materials/concrete-overlay, slabcalc driveway cost calculator (cost lane).
+- updatedAt -> 2026-12-03. Numbers reused from the page; fade claims cite the Concrete Network comparison already on the page. Iron-oxide pigment and color hardener statements are general industry facts, no figures.
+
+## 3. Image briefs
+| image_filename | page_type | orientation | section | ai_prompt | alt_text | caption | target_query | action |
+|---|---|---|---|---|---|---|---|---|
+| charcoal-integral-color-concrete-driveway-broom-finish.jpg | material | landscape 3:2 | Best Integral Colors for a Concrete Driveway | Wide establishing shot of a two-car driveway about 20 ft wide in charcoal integrally colored broom-finish concrete (dark grey, not black, even gentle clouding), center joint plus cross joints about every 10 ft, isolation joint at the garage. Modern farmhouse in the Pacific Northwest with conifers, a Subaru Outback pulled straight into the left bay, Washington plate, 3/4 view from a camera standing to the side. Bright diffuse overcast, 28mm eye level, driveway fills the lower half, faint tire wear path. | Charcoal integrally colored concrete driveway in front of a modern farmhouse | Charcoal hides tire marks and oil drips; very dark mixes run hotter. | concrete driveway colors / colored concrete driveway | ADD |
+| walnut-brown-integral-color-concrete-driveway.jpg | material | landscape 3:2 | Best Integral Colors for a Concrete Driveway | Mid-shot of a one-car driveway about 11 ft wide in walnut-brown integrally colored concrete with fine broom lines, muted warm brown with gentle clouding, a soldier-course brick border. Brick ranch with live oak and St. Augustine lawn (Texas), garden hose coil at the edge for scale. Soft pre-peak afternoon light, 35mm, slightly raised camera, surface fills 55% of the frame, joints straight and continuous. | Walnut-brown integrally colored concrete driveway with brick border | Walnut brown looks rich but shifts with sun angle; check a sample slab. | colored concrete driveways / driveway colored concrete | ADD |
+| buff-sandstone-vs-charcoal-integral-color-concrete-samples-outdoors.jpg | material | landscape 3:2 | Most Fade-Resistant Colored Concrete Options | Overhead close-up, camera straight down, of four 12 in square integrally colored concrete sample slabs (buff, sandstone, slate gray, charcoal) laid in a 2x2 grid on a plain grey concrete patio in full sun, each with even color and gentle clouding, no labels. One work glove at the edge for scale. Bright overcast light, no glare, large units resolve at thumbnail size. | Four integral color concrete sample slabs in buff, sandstone, slate and charcoal | Light integral colors reflect 0.37-0.59 of sunlight; dark ones only 0.15-0.22 (Solomon Colors data). | what are the most fade-resistant colored concrete options for outdoor use / concrete color samples | ADD |
+
+(Do not repeat the 2026-11-19 hero or sample-board images; this third brief is an overhead of outdoor samples, distinct from the existing 8-sample board.)
+
+## 4. Expected effect and re-check
+- Long-tail: "best integral colors concrete driveway" (19.7 -> top 10), "fade-resistant colored concrete options" (5.2 -> hold/gain clicks), "colored concrete cost", "what color is concrete naturally". Image CTR for "concrete driveway colors" and "colored concrete driveway" should rise after the driveway images ship. Re-check GSC 2026-12-31 and 2027-01-14.

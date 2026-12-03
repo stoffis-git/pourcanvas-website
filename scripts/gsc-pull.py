@@ -114,6 +114,9 @@ if __name__ == "__main__":
     save("image_query_page", ["query", "page"], query(["query", "page"], search_type="image"))
     save("image_date", ["date"], query(["date"], search_type="image"))
     save("web_date", ["date"], query(["date"]))
+    # Discover: page-level rows are anonymized at low volume (2026-12-03), so date is the reliable series.
+    save("discover_date", ["date"], query(["date"], search_type="discover"))
+    save("discover_page", ["page"], query(["page"], search_type="discover"))
     clean_daily()
     if "--inspect" in sys.argv:
         inspect_urls()

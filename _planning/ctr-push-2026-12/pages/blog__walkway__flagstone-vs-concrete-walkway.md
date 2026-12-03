@@ -1,0 +1,27 @@
+# /blog/walkway/flagstone-vs-concrete-walkway (FROZEN)
+
+## 1. Diagnosis
+- L28: 681 human web impressions / 7 clicks (about 1.0%); 467 image impressions / 1 click. Previous 28 days not worse in the CSV (no clear drop).
+- Query spread is thin: "flagstone cost" 16 imp pos 21, "flagstone vs concrete" 16 pos 13.5, "flagstone walkway cost" 14 pos 10.5, "how much does flagstone cost" 13 pos 27, "flagstone cost per ton" 4, "flagstone driveway cost" 3 pos 5, "is flagstone cheaper than concrete" 2 pos 3.5, "flagstone vs pavers cost" 1-2. About 80% of impressions are on cost queries at pos 10-27, so CTR is position-limited.
+- SERP "flagstone vs concrete" (US mobile): AI Overview, Reddit #1, PAA ("what's cheaper, concrete or flagstone?", "what is flagstone?"), image pack, short videos, mostly patio/paver pages. The page's current title ("Flagstone vs Concrete: Which Is Cheaper? Cost Compared") already matches "flagstone vs concrete" and "is flagstone cheaper than concrete" (pos 3.5).
+- Content gaps vs queries: per-ton price, driveway cost, flagstone vs pavers cost (impressions on all three), and the combined "flagstone walkway with concrete" / stamped-flagstone image queries (flagstone driveway 14 imp pos 70, flagstone walkway with concrete 8 pos 38, flagstone stamped concrete 5 pos 77).
+- Per frozen-changes.md the title was deliberately left unchanged in October after /materials/flagstone lost a query.
+
+## 2. Changes made
+- Title, meta, H1 and intro: NOT changed. Evidence is insufficient (impressions are position-limited, not a snippet mismatch; the head query is already front-loaded). No before/after to log.
+- Sections appended after "Dry-Laid vs Mortared Flagstone Cost" (nothing reordered or deleted): "Flagstone Cost Per Square Foot and Per Ton" (table; derived from MATERIAL_ONLY $2-15/sq ft x FLAGSTONE_SQFT_PER_TON), "Flagstone Driveway Cost", "Flagstone vs Pavers Cost" (engine table; paver walkway calculator link), "Stamped Concrete Flagstone Pattern vs Real Flagstone" (link to stamped-concrete-patterns), "Flagstone Walkway With Concrete: Borders, Inlays and Mixed Layouts".
+- New FAQs: "How much does flagstone cost per ton?", "Is flagstone expensive?", "Can you use flagstone for a driveway?".
+- updatedAt 2026-10-10 -> 2026-12-03 (body changed). Per-ton numbers are derived (marked "about"), not a quoted supplier price.
+- Reason for frozen-changes.md entry: additive body/FAQ only, no title/meta/H1/intro change.
+
+## 3. Image briefs
+| image_filename | page_type | orientation | section | ai_prompt | alt_text | caption | target_query | action |
+|---|---|---|---|---|---|---|---|---|
+| flagstone-walkway-with-concrete-border-front-yard.jpg | article-section | landscape 3:2 | Flagstone Walkway With Concrete: Borders, Inlays and Mixed Layouts | Eye-level 28mm shot of a 4 ft wide front walkway with irregular 1-3 ft grey-blue flagstones mortared in the center and a 6 in smooth natural-grey concrete border on both sides, joints of varying width, dark foam isolation joint at the porch step. Walkway fills the lower half of the frame, subtle tonal variation and light efflorescence, one fallen maple leaf and a pot of mums at the edge for scale, craftsman home in the Northeast, bright overcast. No vehicle. | Flagstone walkway with a concrete border leading to a craftsman front porch | A concrete border frames real flagstone and keeps the edges stable. | flagstone walkway with concrete | ADD |
+| stamped-concrete-flagstone-pattern-walkway-close-up.jpg | article-section | landscape 3:2 | Stamped Concrete Flagstone Pattern vs Real Flagstone | Close-up from near ground level, stamped concrete walkway fills 85% of the frame in a random flagstone stamp: irregular 3-7-sided stones 1-3 ft across, tooled grout lines with darker charcoal release in the recesses, buff-tan base with uneven color uptake, sawn control joint following a grout line. No two nearby stones alike, raking side light, one pebble and one leaf at the edge for scale, lawn barely visible at the top edge. | Close-up of stamped concrete in a random flagstone pattern | Saw cuts follow the grout lines so cracks stay hidden. | flagstone stamped concrete | ADD |
+| flagstone-driveway-mortared-over-concrete-slab.jpg | article-section | landscape 3:2 | Flagstone Driveway Cost | Wide establishing shot of a single-car driveway about 12 ft wide surfaced in mortared natural flagstone (irregular tan and grey stones, tight mortar joints, one hairline mortar crack) leading to a one-bay garage at a stone-trimmed house in Pennsylvania. A silver Subaru Outback wagon parked straight in the bay, rear 3/4 view, Pennsylvania plate "LMT-4821" legible, covering under 15% of the frame, all four wheels on the flagstone with clear surface visible on all sides. Driveway fills about 45% of the frame, bright overcast, early autumn. | Mortared flagstone driveway over a concrete slab at a stone-trimmed house | Flagstone driveways need a reinforced concrete slab under mortared stone. | flagstone driveway | ADD |
+
+## 4. Expected effect and re-check
+- Per-ton, driveway and flagstone-vs-pavers cost queries (each pos 3-27) should rise from the new sections; target pos <= 10 for "flagstone walkway cost" and "flagstone cost per ton" by 2026-12-31.
+- Image impressions for "flagstone driveway" and "flagstone walkway with concrete" (pos 38-70) should improve once literal images are live; check around 2027-01-14.
+- Confirm "is flagstone cheaper than concrete" stays at pos <= 5 (title untouched); re-check GSC 2-4 weeks after deploy.

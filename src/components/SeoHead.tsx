@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import type { FAQ } from "@/content/types";
+import { discoverImages } from "@/content/discover-images";
 
 const SITE_URL = "https://pourcanvas.com";
 
@@ -68,9 +69,12 @@ export const SeoHead = ({
   imageGallery,
   jsonLd,
 }: SeoHeadProps) => {
-  const absoluteImage = ogImage
-    ? (ogImage.startsWith("http") ? ogImage : `${SITE_URL}${ogImage}`)
-    : undefined;
+  const discover = discoverImages(canonical);
+  const absoluteImage = discover
+    ? discover.wide.url
+    : ogImage
+      ? (ogImage.startsWith("http") ? ogImage : `${SITE_URL}${ogImage}`)
+      : undefined;
   const absoluteCanonical = canonical ? `${SITE_URL}${canonical}` : undefined;
 
   const faqSchema =
@@ -89,9 +93,12 @@ export const SeoHead = ({
         })
       : null;
 
-  const articleImage = galleryImages && galleryImages.length > 0
+  const baseArticleImage = galleryImages && galleryImages.length > 0
     ? galleryImages.map((img) => imageObject(img.url, img.caption))
     : absoluteImage;
+  const articleImage = discover
+    ? [...discover.crops, ...(Array.isArray(baseArticleImage) ? baseArticleImage : [])]
+    : baseArticleImage;
 
   const articleSchema =
     ogType === "article"
@@ -144,6 +151,8 @@ export const SeoHead = ({
       <meta property="og:description" content={description} />
       <meta property="og:type" content={ogType} />
       {absoluteImage && <meta property="og:image" content={absoluteImage} />}
+      {discover && <meta property="og:image:width" content={String(discover.wide.width)} />}
+      {discover && <meta property="og:image:height" content={String(discover.wide.height)} />}
       {absoluteCanonical && <meta property="og:url" content={absoluteCanonical} />}
       <meta name="twitter:card" content="summary_large_image" />
       {absoluteImage && <meta name="twitter:image" content={absoluteImage} />}

@@ -18,9 +18,12 @@ export const coloredConcretePage: MaterialPage = {
     { url: "https://images.pourcanvas.com/inspiration-stained-concrete-driveway-walnut.jpg", alt: "Walnut-brown stained concrete driveway with rich warm color" },
     { url: "https://images.pourcanvas.com/inspiration-stained-concrete-walkway-blue-grey.jpg", alt: "Blue-grey stained concrete walkway" },
     { url: "https://images.pourcanvas.com/inspiration-acid-stained-concrete-walkway.jpg", alt: "Acid-stained concrete walkway with variegated, one-of-a-kind color" },
+    { url: "https://images.pourcanvas.com/charcoal-integral-color-concrete-driveway-broom-finish.jpg", alt: "Charcoal integrally colored concrete driveway in front of a modern farmhouse" },
+    { url: "https://images.pourcanvas.com/walnut-brown-integral-color-concrete-driveway.jpg", alt: "Walnut-brown integrally colored concrete driveway with brick border" },
+    { url: "https://images.pourcanvas.com/buff-sandstone-vs-charcoal-integral-color-concrete-samples-outdoors.jpg", alt: "Four integral color concrete sample slabs in buff, sandstone, slate and charcoal" },
   ],
   publishedAt: "2025-06-01",
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-12-03",
   intro:
     "Colored concrete adds $1–4 per sq ft to a plain pour, using one of three methods: integral color mixed into the slab, surface stain applied after curing, or dye for vivid interior-grade color. Each method produces a different result at a different price point, with a different durability profile — the right choice depends on your use case and budget.",
   sections: [
@@ -78,6 +81,18 @@ For a 400 sq ft patio, integral color adds roughly $800–1,600 to the pour, whi
       heading: "Dye vs Stain vs Integral Color for Outdoor Concrete",
       body: `<p>Outdoors, the question is which color survives sun, water and traffic. The <a href="https://www.concretenetwork.com/products-stains/compare.html" rel="nofollow noopener">Concrete Network coloring comparison chart</a> separates the three methods clearly:</p><table><thead><tr><th>Method</th><th>How it colors</th><th>Depth</th><th>UV and fade outdoors</th><th>New or existing slab</th></tr></thead><tbody><tr><td>Integral color</td><td>Pigment mixed into the concrete at the plant</td><td>Through the entire slab; will not wear away</td><td>Rated excellent; color can't wear off</td><td>New concrete only</td></tr><tr><td>Acid stain</td><td>Reacts with the cured concrete; earth tones and soft blue-greens</td><td>Penetrates the surface</td><td>Excellent UV stability and wear resistance</td><td>New or existing</td></tr><tr><td>Water-based stain</td><td>Deposits pigment in the surface; nearly unlimited colors</td><td>Penetrates the surface</td><td>Excellent UV stability and wear resistance</td><td>New or existing</td></tr><tr><td>Dye</td><td>Fine colorant carried in water or solvent</td><td>Very fine particles absorbed into the surface</td><td>Some dyes fade in direct sun and are not recommended outdoors; check the label</td><td>New or existing</td></tr></tbody></table><p><strong>New slab:</strong> integral color is the outdoor default. The color runs through the whole slab, so chips, wear and scaling don't expose gray. Add a stain on top if you want variation.</p><p><strong>Existing slab:</strong> integral color is no longer an option. Use an acid stain for mottled earth tones or a water-based stain for a wider palette. Use a dye outside only if the manufacturer rates it UV-resistant for exterior use.</p><p><strong>Heat:</strong> darker color absorbs more sun. In <a href="https://www.solomoncolors.com/tech-docs/pdf/solomon/Integral-Color-SRI-Values.pdf" rel="nofollow noopener">Solomon Colors test data</a>, light integral colors reflected 0.37–0.59 of sunlight (buff and sand to white), while dark tones such as slate, redwood and bark reflected only 0.15–0.22. That is roughly half. For pool decks and barefoot patios in hot sun, choose a light tone. The <a href="/tools/concrete-finish-selector">concrete finish selector</a> and <a href="/tools/driveway-finish-selector">driveway finish selector</a> factor color and climate into their rankings.</p>`,
     },
+    {
+      heading: "Best Integral Colors for a Concrete Driveway",
+      body: `<p>For a driveway, integral color is the method to specify: it runs through the full depth of the slab, so tire wear, snow shovels and chips never expose plain gray. Most integral pigments are iron-oxide based, which is why the palette leans to earth tones, and the main pigment makers publish charts with hundreds of shades. Rather than starting from the chart, start from four families:</p><table><thead><tr><th>Color family</th><th>Looks like</th><th>Why it works on a driveway</th><th>Watch for</th></tr></thead><tbody><tr><td>Charcoal / slate gray</td><td>Dark to medium gray</td><td>Hides tire marks and oil drips; pairs with any siding</td><td>Very dark mixes run hot and show efflorescence</td></tr><tr><td>Buff / sandstone / tan</td><td>Pale yellow to warm beige</td><td>Stays cooler; suits brick, stucco and traditional homes</td><td>Shows oil and tire marks sooner</td></tr><tr><td>Walnut / brown</td><td>Warm medium to dark brown</td><td>Rich look; hides dirt</td><td>Sample first: brown shifts with sun angle</td></tr><tr><td>Terra cotta / red</td><td>Muted brick orange-red</td><td>Good with Spanish and Southwest homes</td><td>Strong color, so it is harder to match on repairs</td></tr></tbody></table><p>Integral color adds $2–4 per sq ft, so a 600 sq ft driveway pays roughly $1,200–2,400 extra over a plain pour; the pour itself is priced by the <a href="https://slabcalc.co/calculators/concrete-driveway-cost-calculator" rel="noopener">slabcalc driveway cost calculator</a>. Always order a sample slab: concrete dries lighter than the wet mix. See the <a href="/blog/driveway/concrete-driveway-color-guide">concrete driveway color guide</a> for photo examples, or preview a base color on your own house in the <a href="/tools/stamped-concrete-color-picker">stamped concrete color picker</a>.</p>`,
+    },
+    {
+      heading: "Most Fade-Resistant Colored Concrete Options",
+      body: `<p>In rough order of outdoor fade resistance: (1) integral color made with iron-oxide pigment and finished with a UV-stable sealer, (2) acid stain, which reacts with the concrete itself, (3) water-based stain under a UV-stable sealer, (4) dye, which is the least reliable in direct sun unless the label rates it for exterior use. Concrete Network's comparison rates integral color, acid stain and water-based stain all excellent for UV stability and warns that some dyes fade in direct sun. Two habits protect any of them: keep the sealer current (every 2–3 years, annually in the Southwest and Florida) and avoid the very saturated mixes, because strong colors show fading and uneven wear sooner than earth tones. Light integral colors also fade less visibly than dark ones, since a dark slab loses more contrast as the surface weathers.</p>`,
+    },
+    {
+      heading: "Types of Concrete Coloring and Natural Concrete Color",
+      body: `<p><strong>What color is concrete naturally?</strong> Plain concrete cures to a medium gray, but the shade depends on the cement, the sand and aggregate and how it was finished; it can read from light gray to a warm or greenish gray, and even adjacent panels can differ. Gray is the base every coloring method works from, so a stain or dye on gray concrete never matches a color chip exactly.</p><p><strong>The types of concrete coloring:</strong></p><ul><li><strong>Integral color:</strong> pigment mixed into the batch (new pours only).</li><li><strong>Color hardener:</strong> powder broadcast onto the fresh surface and floated in, usually under stamped work; color sits in the top layer.</li><li><strong>Acid stain:</strong> a reactive stain that creates mottled earth tones on new or existing slabs.</li><li><strong>Water-based stain:</strong> pigment that bonds to the surface, with a wider color range.</li><li><strong>Dye:</strong> fine colorant for vivid, even color, best indoors or with a UV-rated formula.</li><li><strong>Tinted overlay:</strong> a thin colored topping ($4–8 per sq ft) that resurfaces a worn slab.</li></ul><p>For a side-by-side decision, the <a href="/tools/concrete-finish-selector">concrete finish selector</a> ranks options for your climate and use, and the <a href="/materials/concrete-overlay">concrete overlay</a> page covers resurfacing.</p>`,
+    },
   ],
   prosAndCons: {
     pros: [
@@ -134,6 +149,18 @@ For a 400 sq ft patio, integral color adds roughly $800–1,600 to the pour, whi
       question: "Does dark colored concrete get hotter?",
       answer:
         "Yes. In Solomon Colors test data, dark integral colors such as slate, redwood and bark reflected about 0.15–0.22 of sunlight, against 0.37–0.59 for buff, sand and white mixes. That is roughly half, so dark slabs absorb much more heat. Choose light tones for pool decks and barefoot patios in sunny climates.",
+    },
+    {
+      question: "What are the most fade-resistant colored concrete options for outdoor use?",
+      answer: "Integral color made with iron-oxide pigment is the most fade-resistant because the color runs through the slab. Acid stain and water-based stain are also rated excellent for UV stability, while some dyes fade in direct sun. Add a UV-stable sealer and reseal every 2–3 years (annually in high-sun climates).",
+    },
+    {
+      question: "Is colored concrete expensive?",
+      answer: "No. Color adds roughly $1–4 per sq ft to plain concrete: $2–4 for integral color, $1–3 for stain or dye. A 400 sq ft patio costs about $800–1,600 more with integral color. Price the pour itself with the slabcalc concrete cost calculators.",
+    },
+    {
+      question: "What color is concrete naturally?",
+      answer: "A medium gray, ranging from light gray to a warmer or greenish gray depending on the cement, sand and aggregate. Any stain, dye or pigment starts from that gray, so ask for a sample before committing to a color.",
     },
   ],
   toolWidget: {

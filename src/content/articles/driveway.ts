@@ -46,15 +46,16 @@ export const drivewayArticles: Article[] = [
     slug: "stamped-concrete-driveway",
     relatedTools: ["driveway-finish-selector", "paver-driveway-cost-calculator"],
     pillar: "driveway",
-    title: "Stamped Concrete Driveway Ideas: 12 Styles",
+    title: `Stamped Concrete Driveway Ideas (${CURRENT_YEAR}): 7 Patterns, Colors & Cost`,
     headline: "Stamped Concrete Driveways That Boost Curb Appeal",
     metaDescription:
-      "Stamped concrete driveways cost $12–20/sq ft and last 25+ years. Here are 12 styles that look great and handle daily vehicle traffic.",
+      "Stamped concrete driveways cost $12–20/sq ft ($4,800–10,000 for two cars). See 7 patterns with photos, border and color ideas, and what holds up to traffic.",
     targetKeywords: ["stamped concrete driveway", "driveway design ideas", "decorative concrete"],
     ogImage: "https://images.pourcanvas.com/driveway-stamped-concrete.jpg",
     publishedAt: "2026-03-27",
+    updatedAt: "2026-12-03",
     intro:
-      "Stamped concrete driveways cost $12–20 per sq ft installed — roughly double plain concrete, but far less than natural stone pavers at $20–35. For a standard two-car driveway (400–500 sq ft), budget $4,800–10,000. The pattern and color choice do most of the design work. These 12 styles are the most contractor-proven options for vehicle traffic. If you're also planning a patio or front walkway, most patterns translate well to both surfaces.",
+      "Stamped concrete driveways cost $12–20 per sq ft installed — roughly double plain concrete, but far less than natural stone pavers at $20–35. For a standard two-car driveway (400–500 sq ft), budget $4,800–10,000. The pattern and color choice do most of the design work. Below: 7 contractor-proven patterns, border and color ideas, and costs by driveway size. If you're also planning a patio or front walkway, most patterns translate well to both surfaces.",
     sections: [
       {
         heading: "Cobblestone: The Most Popular Driveway Pattern",
@@ -102,6 +103,82 @@ export const drivewayArticles: Article[] = [
         heading: "Stamped Driveway Resale Value",
         body: "A well-maintained stamped concrete driveway adds meaningful curb appeal and is among the hardscape upgrades most frequently mentioned by real estate agents as boosting buyer first impressions. Most agents in suburban markets report a cobblestone or ashlar slate stamped driveway adds $5,000–15,000 in perceived value on a mid-to-high price point home. The key word is \"maintained\" — a faded, unsealed stamped driveway with peeling color wash reads as deferred maintenance and can actually reduce buyer confidence. Keep the sealer current, fill hairline cracks promptly each fall, and the surface will perform well for 25+ years and reward both aesthetic enjoyment and resale value. Front walkway and entry steps in the same finish amplify the curb appeal effect.",
       },
+      {
+        heading: "Stamped Concrete Driveway Patterns Compared",
+        image: "https://images.pourcanvas.com/european-fan-stamped-concrete-driveway-buff-overhead.jpg",
+        imageAlt: "European fan stamped concrete driveway pattern in buff with darker brown joints, seen from above",
+        imageCaption: "European fan: cobbles laid in overlapping arcs about 3–4 ft wide.",
+        body: `<p>Seven stamp patterns cover almost every stamped driveway: cobblestone, ashlar slate, running bond brick, herringbone brick, European fan, wood plank and random flagstone. All of them fall inside the $12–20/sq ft band; the simpler the stamp, the lower the quote.</p>
+<table>
+<tr><th>Pattern</th><th>What it looks like</th><th>Best on</th><th>Typical cost</th></tr>
+<tr><td>Cobblestone</td><td>Small rounded stones in wavering courses, deep joints</td><td>Colonial, craftsman, Tudor</td><td>$14–20/sq ft</td></tr>
+<tr><td>Ashlar slate</td><td>Rectangles in 4–5 sizes with a cleft-slate texture</td><td>Modern, colonial</td><td>$13–17/sq ft</td></tr>
+<tr><td>Running bond brick</td><td>4x8 in bricks in straight courses, each offset by half a brick</td><td>Traditional, craftsman</td><td>$12–15/sq ft</td></tr>
+<tr><td>Herringbone brick</td><td>4x8 in bricks in zigzag columns, usually with a soldier-course border</td><td>Colonial, Georgian</td><td>Within $12–20/sq ft</td></tr>
+<tr><td>European fan</td><td>Cobbles in nested arcs about 3–4 ft wide, like fish scales</td><td>Mediterranean, Tuscan</td><td>Within $12–20/sq ft</td></tr>
+<tr><td>Wood plank</td><td>Boards 6–8 in wide with grain and staggered ends</td><td>Farmhouse, cottage</td><td>Within $12–20/sq ft</td></tr>
+<tr><td>Random flagstone</td><td>Irregular 1–3 ft stones with varying joints</td><td>Ranch, rustic</td><td>$13–18/sq ft</td></tr>
+</table>
+<p>Pick the pattern by the house first and the price second: the cost gap between the simplest and busiest stamp on a 500 sq ft driveway is only about $1,000–4,000. See <a href="/blog/driveway/stamped-concrete-driveway-cost">stamped concrete driveway cost</a> for the full breakdown and <a href="/blog/patio/stamped-concrete-patterns">stamped concrete patterns</a> for close-ups of each stamp.</p>`,
+      },
+      {
+        heading: "Modern Stamped Concrete Driveway Ideas",
+        body: `<p>A modern stamped concrete driveway uses large, quiet patterns instead of busy ones. The three combinations that read as modern are ashlar slate in charcoal or medium grey with a smooth troweled border, a large-format slate or smooth-texture stamp in natural grey, and a dark field with a lighter band along the edges. Against a flat-roof or modern-farmhouse exterior, keep the palette to two tones and the joints thin.</p>
+<p>Avoid fine cobblestone or wood plank on a modern house: the small units compete with clean architectural lines. For more flat-panel and large-slab looks that are not stamped, see <a href="/blog/driveway/modern-driveway-ideas">modern driveway ideas</a>; for the darkest finishes, see <a href="/blog/driveway/black-stamped-concrete">black stamped concrete</a> and the <a href="/blog/driveway/charcoal-concrete-driveway">charcoal concrete driveway</a> guide.</p>`,
+      },
+      {
+        heading: "Stamped Concrete Driveway Border Ideas",
+        image: "https://images.pourcanvas.com/concrete-driveway-with-stamped-cobblestone-border-smooth-grey-field.jpg",
+        imageAlt: "Smooth grey concrete driveway with a stamped cobblestone border band along both edges and the garage apron",
+        imageCaption: "A 16 in cobblestone band frames a smooth grey field and keeps the cost near $8–14/sq ft.",
+        body: `<p>A stamped border is the lowest-cost way to get a decorative driveway. The border is a 12–24 in band stamped along the edges (and often across the garage apron), while the field stays plain, broom finish or lightly textured. It frames the driveway, hides the plain concrete from the street, and costs $8–14/sq ft for the whole surface instead of $12–20.</p>
+<table>
+<tr><th>Border</th><th>Width</th><th>Looks best with</th></tr>
+<tr><td>Cobblestone band</td><td>12–24 in</td><td>Broom or smooth grey field, traditional homes</td></tr>
+<tr><td>Soldier-course brick band</td><td>8–12 in</td><td>Running bond or plain field, brick homes</td></tr>
+<tr><td>Smooth troweled band</td><td>12–18 in</td><td>Stamped ashlar slate field, modern homes</td></tr>
+<tr><td>Exposed aggregate band</td><td>12–24 in</td><td>Plain or lightly stamped field</td></tr>
+</table>
+<p>Use a contrasting color, not just a contrasting texture: a field one or two shades lighter than the border makes the frame read from the street. Our <a href="/blog/driveway/driveway-border-ideas">driveway border ideas</a> guide compares materials and costs, and the <a href="/inspiration/cobblestone-driveway-border">cobblestone driveway border</a> page shows the look.</p>`,
+      },
+      {
+        heading: "Stamped Concrete Driveway Colors",
+        image: "https://images.pourcanvas.com/grey-stamped-concrete-driveway-ashlar-slate-two-tone-grey.jpg",
+        imageAlt: "Grey stamped concrete driveway in ashlar slate with a darker grey release in the joints in front of a white house",
+        imageCaption: "Grey stamped concrete: a medium grey base with a darker charcoal release settling in the joints.",
+        body: `<p>Stamped concrete gets its color two ways: integral pigment mixed into the whole slab, and a color hardener or release broadcast on the surface during stamping. The release is the darker powder that settles in the joints and gives stamped concrete its depth. Four color families cover most driveways:</p>
+<ul>
+<li><strong>Grey and charcoal:</strong> the safest choice for modern and transitional homes; a grey field with a charcoal release looks like natural slate.</li>
+<li><strong>Buff, tan and sandstone:</strong> warm tones for traditional, craftsman and desert-climate homes; they hide dust and tire marks better than grey.</li>
+<li><strong>Brick red and terracotta:</strong> for brick patterns and Mediterranean exteriors; use a muted tone, never a bright orange-red.</li>
+<li><strong>Two-tone:</strong> a lighter base with a darker release reads as real stone from the street.</li>
+</ul>
+<p>Color samples never match the finished pour exactly, because every batch and every day's weather changes the result. Ask for a test pour or a sample slab on your mix. To preview pattern and color combinations before you talk to a contractor, use the <a href="/tools/stamped-concrete-color-picker">stamped concrete color picker</a>.</p>`,
+      },
+      {
+        heading: "Stamped Concrete Driveway Cost by Size",
+        body: `<p>At $12–20 per sq ft installed, a stamped concrete driveway costs about $2,900–4,800 for a one-car driveway and $4,800–8,000 for a 20x20 two-car driveway. The table multiplies the range on this page by common driveway sizes; your quote moves with pattern, color work, site prep and local labor.</p>
+<table>
+<tr><th>Driveway</th><th>Size</th><th>Area</th><th>Stamped ($12–20/sq ft)</th></tr>
+<tr><td>One-car</td><td>12 x 20 ft</td><td>240 sq ft</td><td>$2,880–4,800</td></tr>
+<tr><td>Two-car</td><td>20 x 20 ft</td><td>400 sq ft</td><td>$4,800–8,000</td></tr>
+<tr><td>Wide two-car</td><td>24 x 24 ft</td><td>576 sq ft</td><td>$6,900–11,500</td></tr>
+<tr><td>Three-car or long drive</td><td>30 x 20 ft</td><td>600 sq ft</td><td>$7,200–12,000</td></tr>
+</table>
+<p>For a line-by-line quote check, use slabcalc's <a href="https://www.slabcalc.co/calculators/stamped-concrete-cost-calculator">stamped concrete cost calculator</a>; to compare against pavers, use the <a href="/tools/stamped-concrete-vs-pavers-cost-calculator">stamped concrete vs pavers cost calculator</a> or the <a href="/tools/paver-driveway-cost-calculator">paver driveway cost calculator</a>.</p>`,
+      },
+      {
+        heading: "Pros and Cons of a Stamped Concrete Driveway",
+        body: `<p>A stamped concrete driveway is a good choice for passenger vehicles when the slab is built like a driveway, not like a patio: at least a 4 in thick slab (the PCA minimum for residential driveways), a base that drains, reinforcement, and control joints sawn along the grout lines. The surface is the same concrete as a plain driveway; the stamping and color are surface treatments.</p>
+<table>
+<tr><th>Downside</th><th>Why it happens</th><th>What to do</th></tr>
+<tr><td>Cracking</td><td>Concrete shrinks as it cures; stamped joints do not stop cracks</td><td>Saw control joints along the grout lines; keep panels roughly square</td></tr>
+<tr><td>Slippery when wet</td><td>A glossy sealer fills the texture</td><td>Use a matte or low-gloss sealer with an anti-slip additive</td></tr>
+<tr><td>Color fade</td><td>UV and traffic wear the surface color</td><td>Reseal every 2–3 years</td></tr>
+<tr><td>Repairs show</td><td>Patches never match the original color and texture</td><td>Fill hairline cracks early; plan on a section overlay for big repairs</td></tr>
+</table>
+<p>The upside is cost and look: roughly 40% less than natural stone pavers at $20–35/sq ft, and 25–40 years of life with sealing. For driveways in freeze-thaw climates, ask the contractor about air-entrained concrete.</p>`,
+      },
     ],
     relatedSlugs: ["exposed-aggregate-driveway", "concrete-driveway-cost", "black-stamped-concrete"],
     relatedMaterials: ["stamped-concrete"],
@@ -117,6 +194,22 @@ export const drivewayArticles: Article[] = [
       {
         question: "How long does a stamped concrete driveway last?",
         answer: "A properly installed and maintained stamped concrete driveway lasts 25–40 years. The surface requires resealing every 2–3 years to maintain color and protect against staining and UV fade. Skipping sealer maintenance is the most common reason stamped concrete deteriorates prematurely.",
+      },
+      {
+        question: "Is stamped concrete good for a driveway?",
+        answer: "Yes, for passenger vehicles. A stamped concrete driveway is the same slab as a plain concrete driveway with a pattern and color on the surface. Build it at least 4 inches thick on a well-drained base, with control joints sawn along the grout lines, and reseal every 2–3 years. Cracking, wet slipperiness and color fade are the common downsides, and all three are manageable with joint layout, a matte sealer and resealing.",
+      },
+      {
+        question: "How much does a 20x20 stamped concrete driveway cost?",
+        answer: "A 20x20 ft driveway is 400 sq ft. At $12–20 per sq ft installed, that is $4,800–8,000. Cobblestone and multi-stamp patterns sit at the top of the range, running bond brick and ashlar slate near the bottom. A stamped border with a plain field brings it down to roughly $3,200–5,600 at $8–14 per sq ft.",
+      },
+      {
+        question: "Can you stamp an existing concrete driveway?",
+        answer: "Not directly. Stamps need fresh concrete. To get a stamped look on an existing slab, a contractor applies a stampable overlay roughly 1/2 to 1 inch thick, stamps it, then colors and seals it. The slab underneath must be sound, since an overlay does not fix major cracks or heaving. See our driveway resurfacing guide for overlay options and cost.",
+      },
+      {
+        question: "What is the best color for a stamped concrete driveway?",
+        answer: "Grey and charcoal suit modern and transitional homes, while buff, tan and sandstone suit traditional, craftsman and desert-climate homes. A lighter base with a darker release in the joints reads most like real stone. Ask for a test slab on your mix, because the finished color always varies slightly from the sample.",
       },
     ],
   },
@@ -209,16 +302,25 @@ export const drivewayArticles: Article[] = [
     sections: [
       {
         heading: "Plain Broom-Finish Driveway",
+        image: "https://images.pourcanvas.com/brushed-concrete-driveway-light-grey-broom-finish-close-up.jpg",
+        imageAlt: "Close-up of a light grey broom-finish concrete driveway with a control joint",
+        imageCaption: "A broom finish is the cheapest driveway surface and gives traction when wet.",
         body: `A standard broom-finish concrete driveway costs ${sqft("plain-concrete")} per sq ft installed. For a typical two-car driveway (400–600 sq ft), budget ${span(plainC, 400, 600)}. This includes site prep, forming, reinforcement (rebar or wire mesh), pouring, and finishing. It does not include demo of an existing driveway. To price a plain slab by size and thickness, use SlabCalc's <a href="${SLABCALC.driveCost}">concrete driveway cost calculator</a>.`,
         inspirationSlugs: ["light-grey-brushed-concrete-driveway", "poured-concrete-driveway"],
       },
       {
         heading: "Stamped Concrete Driveway",
+        image: "https://images.pourcanvas.com/stamped-concrete-driveway-ashlar-slate-two-car-front-view.jpg",
+        imageAlt: "Two-car stamped ashlar slate concrete driveway in front of a craftsman home",
+        imageCaption: "Stamped driveways cost $12-20 per sq ft, roughly $4,800-12,000 for a two-car drive.",
         body: "Stamped concrete driveways cost $12–20 per sq ft. The premium comes from skilled labor (stamping requires precise timing during the pour), release agents, and the stamps themselves. Expect $4,800–12,000 for a typical two-car driveway.",
         inspirationSlugs: ["stamped-concrete-driveway-cobblestone", "stamped-concrete-driveway-cream"],
       },
       {
         heading: "Exposed Aggregate Driveway",
+        image: "https://images.pourcanvas.com/exposed-aggregate-driveway-charcoal-concrete-cost-per-square-foot.jpg",
+        imageAlt: "Exposed aggregate concrete driveway with river pebbles and a smooth border",
+        imageCaption: "Exposed aggregate costs $8-14 per sq ft, between plain and stamped.",
         body: "Exposed aggregate driveways cost $8–14 per sq ft — less than stamped concrete but more than plain. The aggregate type (pea gravel, river stone, recycled glass) affects the upper end of the price range.",
         inspirationSlugs: ["exposed-aggregate-driveway-grey"],
       },
@@ -350,16 +452,16 @@ export const drivewayArticles: Article[] = [
   {
     slug: "circular-driveway-ideas",
     pillar: "driveway",
-    title: `Circular Driveway Ideas: Designs, Sizing & Cost (${CURRENT_YEAR})`,
+    title: `Circular Driveway Ideas: Layouts, Dimensions & Cost (${CURRENT_YEAR})`,
     headline: "Circular Driveway Designs That Actually Work",
     metaDescription:
-      `Circular driveway ideas in concrete: $15,000–40,000 installed depending on size and finish. Design options, sizing rules, and landscaping tips for ${CURRENT_YEAR}.`,
+      `A circular driveway needs an 18–20 ft inside radius and 10–12 ft lanes, and costs $15,000–40,000 in concrete. Full circle, half circle and teardrop layouts with sizes and costs, ${CURRENT_YEAR}.`,
     targetKeywords: ["circular driveway ideas", "round driveway", "curved driveway design"],
     ogImage: "https://images.pourcanvas.com/driveway-circular-ideas.jpg",
     publishedAt: "2026-03-27",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-03",
     intro:
-      "A circular concrete driveway typically costs $15,000–40,000 installed, depending on size, finish, and site conditions. That's a significant investment — justified when the property has the frontage to support it and curb appeal is a real priority. Done well in stamped or exposed aggregate concrete, a circular driveway is one of the most visually distinctive exterior upgrades possible. These ideas cover pattern choices, layout decisions, and the one sizing rule you can't ignore. For context on costs, the same per-sq-ft pricing logic from standard driveway work applies — with a complexity premium for curved forming.",
+      "A circular driveway is a loop that lets you pull in and drive out forward. It needs an inside radius of 18–20 ft and lanes 10–12 ft wide, and in concrete it typically costs $15,000–40,000 installed, depending on size, finish, and site conditions. That's a significant investment — justified when the property has the frontage to support it and curb appeal is a real priority. Done well in stamped or exposed aggregate concrete, a circular driveway is one of the most visually distinctive exterior upgrades possible. These ideas cover pattern choices, layout decisions, and the one sizing rule you can't ignore. For context on costs, the same per-sq-ft pricing logic from standard driveway work applies — with a complexity premium for curved forming.",
     sections: [
       {
         heading: "Cobblestone-Stamped Circle",
@@ -378,6 +480,9 @@ export const drivewayArticles: Article[] = [
       },
       {
         heading: "Landscaped Center Island",
+        image: "https://images.pourcanvas.com/small-circular-driveway-landscaping-island-shrubs-front-yard.jpg",
+        imageAlt: "Small circular driveway with a landscaped island of maple, grasses and boxwood in a front yard",
+        imageCaption: "A raised island 36-40 ft wide gives room for a specimen tree plus a low border.",
         body: "The center island of a circular driveway is its visual anchor — and the most commonly underinvested element. A raised island with structured planting (a single specimen tree, ornamental grasses, or a formal low-hedge border) ties the driveway design to the landscape and prevents the center from feeling like an empty concrete donut. Budget $2,000–8,000 for island landscaping on top of the concrete work. An irrigation system for the island, if needed, adds another $500–2,000 but is worth including while the concrete contractor is already mobilized.",
       },
       {
@@ -432,6 +537,35 @@ export const drivewayArticles: Article[] = [
         image: "https://images.pourcanvas.com/straight-concrete-driveway-ending-round-teardrop-turnaround-loop.jpg",
         imageAlt: "Straight concrete driveway ending in a round teardrop turnaround loop around a planted island",
       },
+      {
+        heading: "Circular Driveway Dimensions: Radius, Width and Frontage",
+        image: "https://images.pourcanvas.com/circular-driveway-aerial-full-loop-concrete-center-island.jpg",
+        imageAlt: "Aerial view of a full circular concrete driveway with a planted center island in front of a colonial house",
+        imageCaption: "A full loop with an 18-20 ft inside radius and 12 ft lanes is about 56-64 ft wide.",
+        body: `<p>Most circular driveway layouts come down to three numbers: the inside radius, the lane width and the frontage. The working minimums used on this page are an 18–20 ft inside radius and 10–12 ft lanes, which gives an outer radius of 28–32 ft. A full loop therefore spans 56–64 ft from outer edge to outer edge, and the island inside it is 36–40 ft across.</p>
+<table>
+<tr><th>Measurement</th><th>Minimum for a standard car or SUV</th><th>More comfortable</th></tr>
+<tr><td>Inside radius (island edge to lane edge)</td><td>18 ft</td><td>20 ft or more</td></tr>
+<tr><td>Lane width</td><td>10 ft</td><td>12 ft</td></tr>
+<tr><td>Outer radius</td><td>28 ft</td><td>32 ft</td></tr>
+<tr><td>Outer diameter (frontage a full loop needs)</td><td>56 ft</td><td>64 ft</td></tr>
+<tr><td>Island diameter</td><td>36 ft</td><td>40 ft</td></tr>
+<tr><td>Paved area of the loop</td><td>about ${num(sqftNum(LOOP.low))} sq ft</td><td>about ${num(sqftNum(LOOP.high))} sq ft</td></tr>
+</table>
+<p>A 12 ft lane is wide enough for a one-way loop. If the drive also has to be a two-way approach lane from the street, widen that straight section to 16–20 ft. Tighter radii work on paper for small cars, but delivery trucks and larger SUVs then cut across the island edge, so size the loop for the biggest vehicle that will use it. To price the loop, multiply the paved area by the per-sq-ft rates in the table above, or compare the options in the <a href="/tools/driveway-finish-selector">driveway finish selector</a>.</p>`,
+      },
+      {
+        heading: "What Is a Circular Driveway Called? Circle Drive, Horseshoe and Wraparound",
+        body: `<p>A full loop is called a circular driveway, circle drive, round driveway or loop driveway. A half circle with two entrances from the street is called a horseshoe, semicircular or U-shaped driveway. A loop at the end of a long straight drive is a teardrop turnaround. A wraparound driveway is different again: it curves around the side of the house toward a rear garage or parking area instead of circling a front island.</p>
+<table>
+<tr><th>Name people search</th><th>What it means</th><th>Curb cuts</th></tr>
+<tr><td>Circular, circle or round driveway</td><td>Full loop around a center island</td><td>1–2</td></tr>
+<tr><td>Horseshoe, semicircle or half circle driveway</td><td>Half loop past the front door</td><td>2</td></tr>
+<tr><td>Teardrop or loop turnaround</td><td>Loop at the house end of a straight drive</td><td>1</td></tr>
+<tr><td>Wraparound driveway</td><td>Drive that curves around the side of the house</td><td>1</td></tr>
+</table>
+<p>Each layout is sized with the same radius and lane rules above; the sections before this one compare them in more detail and price each in concrete.</p>`,
+      },
     ],
     relatedSlugs: ["stamped-concrete-driveway", "concrete-driveway-cost", "driveway-border-ideas", "driveway-edging-ideas", "exposed-aggregate-driveway"],
     relatedTools: ["paver-installation-cost-calculator", "paver-calculator", "paver-driveway-cost-calculator"],
@@ -452,21 +586,29 @@ export const drivewayArticles: Article[] = [
         question: "What is the smallest circular driveway?",
         answer: `A half-circle (horseshoe) driveway is the smallest true circular layout. With the usual sizing rule of an 18–20 ft inside radius and 10–12 ft lanes, the curve paves about ${num(sqftNum(HALF.low))}–${num(sqftNum(HALF.high))} sq ft, roughly ${span(plainC, HALF.low, HALF.high)} in plain concrete at ${sqft("plain-concrete")}/sq ft, plus the two legs to the street. It still needs 56–64 ft of frontage and two curb cuts, so check your town's rules on driveway openings first.`,
       },
+      {
+        question: "What is a semicircle driveway called?",
+        answer: "A semicircle driveway is called a horseshoe driveway, also a half-circle or U-shaped driveway. It has two curb cuts, one on each end of the curve, and passes in front of the entrance with a planted island inside the curve.",
+      },
+      {
+        question: "Is a 12 ft driveway wide enough for a circular driveway?",
+        answer: "Yes. A 12 ft lane is comfortable for a one-way circular loop, and 10 ft is the practical minimum. The straight approach from the street should be wider, 16–20 ft, if cars need to pass each other there. The radius matters more than the lane width: keep at least 18–20 ft from the island edge to the inside of the lane.",
+      },
     ],
   },
   {
     slug: "modern-driveway-ideas",
     pillar: "driveway",
-    title: `Modern Concrete Driveway Ideas: 10 Designs With Costs (${CURRENT_YEAR})`,
+    title: `Modern Concrete Driveway Ideas: 10 Designs, Photos & Costs (${CURRENT_YEAR})`,
     headline: `Modern Concrete Driveway Ideas for ${CURRENT_YEAR}`,
     metaDescription:
-      `Modern concrete driveway ideas for ${CURRENT_YEAR}: charcoal integral color, scored borders, dark exposed aggregate. 10 designs from ${perSqftRange({ low: INSTALLED["plain-concrete"].low, typical: 0, high: INSTALLED["stamped-concrete"].high })}/sq ft, with costs.`,
+      `Modern concrete driveway ideas with photos: 10 designs from a charcoal broom finish ($6–12/sq ft) to stamped plank ($14–20). Colors, finishes, budget picks.`,
     targetKeywords: ["driveway design ideas", "driveway design ideas 2026", "modern driveway ideas", "driveway ideas 2026", "contemporary driveway design", "modern concrete driveway"],
     ogImage: "https://images.pourcanvas.com/driveway-modern-ideas.jpg",
     publishedAt: "2026-03-27",
-    updatedAt: "2026-10-10",
+    updatedAt: "2026-12-03",
     intro:
-      `Modern concrete driveways in ${CURRENT_YEAR} rely on three elements: clean geometry, intentional color, and edge definition. The cost range is wide — a charcoal-colored broom-finish driveway with scored border details runs about ${perSqftRange(BLACK_PER_SQFT)} per sq ft, while a fully stamped modern design runs $15–28. The look that's resonating most right now is restraint: wide, dark surfaces with minimal decoration and crisp edge lines. These 10 ideas cover the full range from budget to premium. For reference, the same modern sensibility that's working on driveways in 2026 is equally effective on front walkways and patios.`,
+      `A modern concrete driveway is a wide, dark or neutral slab with clean score lines, one finish and a crisp edge, not a decorative pattern. In ${CURRENT_YEAR} that rests on three elements: clean geometry, intentional color, and edge definition. The cost range is wide — a charcoal-colored broom-finish driveway with scored border details runs about ${perSqftRange(BLACK_PER_SQFT)} per sq ft, while a fully stamped modern design runs $15–28. The look that's resonating most right now is restraint: wide, dark surfaces with minimal decoration and crisp edge lines. These 10 ideas cover the full range from budget to premium. For reference, the same modern sensibility that's working on driveways in 2026 is equally effective on front walkways and patios.`,
     sections: [
       {
         heading: "Charcoal Broom Finish with Scored Border: The High-Value Entry Point",
@@ -507,6 +649,9 @@ export const drivewayArticles: Article[] = [
       },
       {
         heading: "Modern vs. Traditional: How Your Driveway Sets the Tone",
+        image: "https://images.pourcanvas.com/modern-driveway-ideas-pictures-flat-roof-house-dark-slab.jpg",
+        imageAlt: "Modern flat-roof house with a charcoal concrete driveway and light grey border band",
+        imageCaption: "A dark field with a light border band is the most common modern two-tone driveway.",
         body: "The driveway is the first hardscape element visible from the street — it establishes the exterior's design vocabulary before a visitor reaches the front door. A modern charcoal driveway signals clean, contemporary design; a cobblestone-stamped driveway in warm earth tones signals traditional or craftsman sensibility. Both are legitimate — but a mismatched combination (modern home with a fussy cobblestone driveway, or a traditional colonial with a stark dark-grey minimal slab) creates visual dissonance. Survey your home's exterior style before selecting a driveway finish. If you're also choosing a front walkway finish, the driveway leads and the walkway follows — same material direction, slightly more refined execution. For the path itself, see our <a href='/blog/walkway/front-walkway-ideas'>front walkway ideas</a>.",
       },
       {
@@ -552,6 +697,58 @@ export const drivewayArticles: Article[] = [
 <p>The charcoal row carries the most trade-offs: for heat, fade and pigment choice, see our <a href="/blog/driveway/charcoal-concrete-driveway">charcoal concrete driveway guide</a>. To price a finish against pavers, run your size through the <a href="/tools/patio-cost-calculator">patio cost calculator</a> or the <a href="/tools/paver-driveway-cost-calculator">paver driveway cost calculator</a>.</p>`,
         inspirationSlugs: ["light-grey-brushed-concrete-driveway", "large-slab-driveway-grass-joints", "concrete-strips-turf-driveway", "parallel-strip-driveway-white-gravel"],
       },
+      {
+        heading: "Modern Colored Concrete Driveway: Colors That Work",
+        image: "https://images.pourcanvas.com/charcoal-modern-concrete-driveway-light-exterior.jpg",
+        imageAlt: "Charcoal integral-color broom-finish concrete driveway in front of a white modern farmhouse",
+        imageCaption: "Charcoal integral color reads dark grey, and a light exterior makes it look bold.",
+        body: `<p>Modern driveway color means muted, even tones: the shades real integral pigments produce, not bright paint colors. Integral color adds about $2–4 per sq ft over plain concrete, so a colored slab runs ${colored} per sq ft. Grey and charcoal lead; warm tones suit the modern farmhouse and desert-modern look.</p>
+<table>
+<tr><th>Color</th><th>Look</th><th>Pairs with</th><th>Watch out for</th></tr>
+<tr><td>Natural or light grey</td><td>Clean, architectural, cool</td><td>White, black or wood-clad modern homes; dark steel edges</td><td>Shows oil and tire marks; seal it</td></tr>
+<tr><td>Charcoal</td><td>Dark grey, bold, quiet</td><td>Light exteriors and white garage doors</td><td>Runs hotter in full sun; reseal every 3–5 years to keep depth</td></tr>
+<tr><td>Graphite or near-black</td><td>Monolithic, high contrast</td><td>Dark garage doors, black window frames</td><td>Sits at the top of the $2–4 pigment premium; reseal to avoid a chalky look</td></tr>
+<tr><td>Buff or sand</td><td>Warm, soft, neutral</td><td>Stucco, desert-modern, modern farmhouse</td><td>Shows dirt faster than grey</td></tr>
+<tr><td>Two-tone (charcoal field, light border)</td><td>Defined, framed</td><td>Flat-roof and mid-century homes</td><td>Needs a divider form at the pour</td></tr>
+</table>
+<p>For pigment loads, fade and sealer choice, see our <a href="/blog/driveway/concrete-driveway-color-guide">concrete driveway color guide</a>, the <a href="/materials/colored-concrete">colored concrete page</a> and the <a href="/blog/driveway/black-concrete-driveway">black concrete driveway guide</a>.</p>`,
+        inspirationSlugs: ["modern-black-concrete-driveway", "light-grey-brushed-concrete-driveway"],
+      },
+      {
+        heading: "Modern Concrete Driveway Ideas on a Budget",
+        image: "https://images.pourcanvas.com/cheap-concrete-driveway-ideas-saw-cut-grid-score-line-border.jpg",
+        imageAlt: "Plain light-grey broom finish concrete driveway with saw-cut grid and a score-line border",
+        imageCaption: "A saw-cut grid and score-line border add the modern look for $3-6 per linear foot.",
+        body: `<p>The cheapest modern look is plain concrete with good geometry. A broom-finish slab runs ${sqft("plain-concrete")} per sq ft, so a 400 sq ft driveway is ${total("plain-concrete", 400)}. The ideas below spend a little on design details, not on a finish that costs more per square foot across the whole slab.</p>
+<table>
+<tr><th>Budget idea</th><th>Extra cost</th><th>What it does</th></tr>
+<tr><td>Saw-cut grid on a light broom finish</td><td>Saw-cutting labor on top of the plain range</td><td>Large-format slab look from one pour</td></tr>
+<tr><td>Saw-cut score line border</td><td>$3–6 per linear ft</td><td>A picture-frame edge; see <a href="/blog/driveway/driveway-border-ideas">driveway border ideas</a></td></tr>
+<tr><td>Smooth troweled border around a broom field</td><td>Small labor add-on</td><td>Two textures, one color</td></tr>
+<tr><td>Integral charcoal in plain concrete</td><td>About $2–4 per sq ft</td><td>Dark, modern tone without stamping</td></tr>
+<tr><td>Concrete strips with gravel or turf</td><td>Less concrete than a full slab, plus infill</td><td>Minimal, softened look</td></tr>
+</table>
+<p>Skip stamping and exposed aggregate if the budget is tight; at ${sqft("stamped-concrete")} and ${sqft("exposed-aggregate")} they cost the most per sq ft. For a plain-slab quote at your exact size, use SlabCalc's <a href="${SLABCALC.driveCost}">concrete driveway cost calculator</a>.</p>`,
+        inspirationSlugs: ["concrete-strips-turf-driveway", "scored-concrete-driveway-grass-channels"],
+      },
+      {
+        heading: "Contemporary vs Modern Driveway: What Is the Difference?",
+        body: `<p>Searchers use "contemporary driveway" and "modern driveway" interchangeably, and the design advice overlaps. Strictly, modern means the clean, minimal geometry described above; contemporary means whatever is current, which in ${CURRENT_YEAR} is mostly the same dark, restrained slab, sometimes with softer touches.</p>
+<table>
+<tr><th>Style</th><th>Surface</th><th>Edge</th><th>Landscape</th></tr>
+<tr><td>Modern</td><td>Single dark or grey tone, light broom, saw-cut grid</td><td>Steel or flush concrete edge</td><td>Gravel or decomposed granite strip, ornamental grasses</td></tr>
+<tr><td>Contemporary</td><td>Dark or warm tone, exposed aggregate or plank stamp</td><td>Two-tone border band</td><td>Boxwood hedges, path lights</td></tr>
+</table>
+<p>Either way, match the driveway to the house: a flat-roof or farmhouse exterior suits a plain grid, while a transitional home reads better with a light aggregate or ashlar finish. For the pattern details, see <a href="/blog/patio/stamped-concrete-patterns">stamped concrete patterns</a>.</p>`,
+      },
+      {
+        heading: "Modern Driveway Alternatives: Pavers, Gravel and Concrete Strips",
+        image: "https://images.pourcanvas.com/modern-concrete-strip-driveway-black-gravel-infill.jpg",
+        imageAlt: "Modern driveway of two concrete strips with black gravel between them",
+        imageCaption: "Concrete strips with a gravel infill use less concrete than a full slab.",
+        body: `<p>Not every modern driveway is a full concrete slab. Large-format concrete pavers run ${paverDriveway} per sq ft for a driveway installation, more than a plain slab but with joints that read as the pattern. Gravel and decomposed granite suit the edges and the gaps between concrete strips; they pair with concrete rather than replace it on slopes and vehicle wheel paths. Concrete strips (two parallel bands under the wheels) with turf or gravel between them use less concrete and drain well, at the cost of mowing or raking the infill. To compare a paver driveway with concrete at your size, use the <a href="/tools/paver-driveway-cost-calculator">paver driveway cost calculator</a>, or let the <a href="/tools/driveway-finish-selector">driveway finish selector</a> narrow down the finish.</p>`,
+        inspirationSlugs: ["parallel-strip-driveway-white-gravel", "large-slab-driveway-grass-joints"],
+      },
     ],
     relatedSlugs: ["stamped-concrete-driveway", "concrete-driveway-cost", "black-concrete-driveway", "charcoal-concrete-driveway", "black-stamped-concrete", "exposed-aggregate-driveway", "driveway-edging-ideas"],
     relatedMaterials: ["exposed-aggregate", "broom-finish", "colored-concrete", "stamped-concrete"],
@@ -568,6 +765,22 @@ export const drivewayArticles: Article[] = [
       {
         question: "Is stamped concrete still modern in 2026?",
         answer: "Some stamped concrete patterns read as modern in 2026; others look dated. Linear plank stamps, large-format ashlar in a single dark tone, and simple grid scoring all hold their contemporary quality. Cobblestone, small brick, and multi-color aged-stone effects have shifted to the dated side of the spectrum. The key is choosing patterns with geometry and restraint over patterns that try to replicate historical materials.",
+      },
+      {
+        question: "What are the newest and trendiest driveway styles?",
+        answer: `The current styles are a single dark or grey slab with a saw-cut grid, charcoal integral color, dark exposed aggregate, two-tone border bands, and concrete strips with gravel or turf. The common thread is restraint: one finish, large panels and a defined edge. Plain concrete for this look runs ${sqft("plain-concrete")} per sq ft.`,
+      },
+      {
+        question: "What is the cheapest modern concrete driveway idea?",
+        answer: `A plain light-broom slab with a saw-cut grid and a score-line border. Plain concrete runs ${sqft("plain-concrete")} per sq ft (${total("plain-concrete", 400)} for 400 sq ft), and a score-line border adds $3–6 per linear foot. Integral charcoal color adds about $2–4 per sq ft if you want a darker tone.`,
+      },
+      {
+        question: "What color concrete driveway looks modern?",
+        answer: "Light grey, charcoal and graphite look the most modern, followed by buff on stucco or farmhouse exteriors. Charcoal reads bold against light homes and white garage doors; a near-black slab suits dark garage doors. Use even integral color and a penetrating sealer rather than bright stains.",
+      },
+      {
+        question: "How much does a 20x20 concrete driveway cost?",
+        answer: `A 20x20 ft driveway is 400 sq ft. A plain broom-finish slab costs ${total("plain-concrete", 400)} installed at ${sqft("plain-concrete")} per sq ft; exposed aggregate costs ${total("exposed-aggregate", 400)} and stamped concrete ${total("stamped-concrete", 400)}. For a quote by exact size and thickness, use SlabCalc's <a href="${SLABCALC.driveCost}">concrete driveway cost calculator</a>.`,
       },
     ],
   },
@@ -645,16 +858,16 @@ export const drivewayArticles: Article[] = [
   {
     slug: "black-concrete-driveway",
     pillar: "driveway",
-    title: "Black Concrete Driveway: Cost, Heat, Fading & Photos",
+    title: `Black Concrete Driveway: ${perSqftRange(BLACK_PER_SQFT)}/sq ft, How It's Made & Photos`,
     headline: "Black Concrete Driveway Ideas: Photos, Cost and What to Expect",
-    metaDescription: `Black concrete driveways cost about ${perSqftRange(BLACK_PER_SQFT)}/sq ft installed (${moneyRange({ low: BLACK_PER_SQFT.low * 500, typical: 0, high: BLACK_PER_SQFT.high * 500 })} for 500 sq ft). Photos, charcoal vs black, summer surface heat and how to slow fading.`,
+    metaDescription: `Black concrete is concrete with iron oxide or carbon black pigment mixed in. Driveways cost ${perSqftRange(BLACK_PER_SQFT)}/sq ft (${moneyRange({ low: BLACK_PER_SQFT.low * 500, typical: 0, high: BLACK_PER_SQFT.high * 500 })} for 500 sq ft). Photos, heat, fading.`,
     targetKeywords: ["black concrete driveway", "dark concrete driveway", "black driveway ideas", "black stained concrete driveway", "charcoal concrete driveway"],
     ogImage: "https://images.pourcanvas.com/driveway-black-concrete.jpg",
     ogImageAlt: "Black concrete driveway in front of a modern black home with a frosted glass garage door",
     publishedAt: "2026-03-27",
-    updatedAt: "2026-10-10",
+    updatedAt: "2026-12-03",
     intro:
-      `A black integrally colored concrete driveway costs about ${perSqftRange(BLACK_PER_SQFT)} per sq ft installed — $2–4 per sq ft above plain grey concrete for the pigment. On a 500 sq ft two-car driveway, that's ${moneyRange({ low: BLACK_PER_SQFT.low * 500, typical: 0, high: BLACK_PER_SQFT.high * 500 })}. The look is bold and increasingly popular, but it comes with real practical tradeoffs around heat absorption, fading, and sealer maintenance that most contractors don't volunteer upfront. Here's what you actually need to know before committing. If you're also planning a front walkway, the same dark-pigment considerations apply.`,
+      `Black concrete is regular concrete colored with iron oxide or carbon black pigment mixed in before the pour, not paint. A black integrally colored concrete driveway costs about ${perSqftRange(BLACK_PER_SQFT)} per sq ft installed — $2–4 per sq ft above plain grey concrete for the pigment. On a 500 sq ft two-car driveway, that's ${moneyRange({ low: BLACK_PER_SQFT.low * 500, typical: 0, high: BLACK_PER_SQFT.high * 500 })}. The look is bold and increasingly popular, but it comes with real practical tradeoffs around heat absorption, fading, and sealer maintenance that most contractors don't volunteer upfront. Here's what you actually need to know before committing. If you're also planning a front walkway, the same dark-pigment considerations apply.`,
     sections: [
       {
         heading: "How Black Concrete Is Made — and Why It Matters",
@@ -711,6 +924,9 @@ export const drivewayArticles: Article[] = [
       },
       {
         heading: "Integral Color vs Stain vs Tinted Sealer for a Black Driveway",
+        image: "https://images.pourcanvas.com/black-concrete-new-pour-pigment-mix-driveway-forms.jpg",
+        imageAlt: "Fresh black integrally colored concrete being placed in forms for a driveway",
+        imageCaption: "Integral color is mixed in before the pour, so the whole slab depth is black.",
         body: `<p>There are three ways to make a driveway black, and they differ in where the color sits. Integral color is pigment mixed into the concrete before it is poured, so it runs through the whole slab. Stains and dyes are applied to the surface and can go on existing concrete (${cite(SRC.solomonGuide, "Solomon Colors")}). A tinted sealer carries the pigment in the sealer itself, so the color lasts only as long as the sealer film (${cite(SRC.solomonTint, "Solomon Colors: tinted sealer")}).</p>
 <p>The pigment type matters as much as the method. Black integral color is made from either black iron oxide or carbon black. LANXESS describes its Bayferrox iron oxides as "completely weather- and light-stable". In its maritime-climate trials, paving stones pigmented with carbon black faded after a relatively short time, while iron-oxide-black stones kept their color (${cite(SRC.lanxess, "LANXESS Bayferrox processing instructions")}). Carbon black has two to five times the tinting strength of iron oxide black, but it can leach out of exterior concrete and can lower the entrained air content of the mix (${cite(SRC.concreteDecor, "Concrete Decor")}). Solomon Colors recommends sealing any concrete made with its 908 Carbon Black and keeping that sealer maintained, because carbon "has a tendency to dissipate out of concrete over time" (${cite(SRC.solomonCard, "Solomon Colors integral color card")}).</p>
 <p>Pigment dosage is measured as a percentage of the weight of the cementitious material in the mix, not the total concrete. Solomon puts the optimum loading at 2–4%, the color saturation point at about 7%, and warns that more than 10% can reduce strength. Below 1% the color can look irregular and washed out (${cite(SRC.solomonCard, "Solomon Colors")}). LANXESS says additions above 5% of the binder are generally unnecessary for its iron oxides. Past the saturation point, extra pigment adds cost without making the slab noticeably darker.</p>
@@ -740,6 +956,35 @@ export const drivewayArticles: Article[] = [
         image: "https://images.pourcanvas.com/faded-black-concrete-driveway-lighter-tire-paths-years.jpg",
         imageAlt: "Faded black concrete driveway with lighter tire paths after years without sealer",
       },
+      {
+        heading: "What Is Black Concrete and How Do You Get It?",
+        image: "https://images.pourcanvas.com/dark-concrete-driveway-black-charcoal-close-up-texture.jpg",
+        imageAlt: "Close-up of dark charcoal and black broom-finish concrete driveway texture with a sawn control joint",
+        imageCaption: "Black and charcoal integral colors differ by only a shade once the slab is sealed.",
+        body: `<p>Black concrete is ordinary concrete whose color comes from black pigment, either black iron oxide or carbon black, added to the mix. It is not a different material, and the "black" is really a deep charcoal-black with slight mottling. How you get it depends on whether the slab exists yet.</p>
+<table>
+<tr><th>Your situation</th><th>How to get black concrete</th><th>Cost on this page</th></tr>
+<tr><td>New driveway</td><td>Integral color: pigment mixed into the pour</td><td>${colored}/sq ft installed</td></tr>
+<tr><td>Existing grey slab</td><td>Penetrating stain or dye, or a tinted sealer</td><td>Stain about $1–3/sq ft; it will not reach true black</td></tr>
+<tr><td>Cracked or worn slab</td><td>Resurfacing overlay, then color</td><td>See the <a href="/blog/driveway/driveway-resurfacing">driveway resurfacing guide</a></td></tr>
+</table>
+<p>The pigment methods are compared in detail in the integral color, stain and tinted sealer section above. For a driveway, integral color is the durable route.</p>`,
+      },
+      {
+        heading: "Black Concrete Driveway Finishes: Broom, Smooth, Exposed Aggregate and Stamped",
+        image: "https://images.pourcanvas.com/modern-black-concrete-driveway-fine-broom-finish-flat-roof.jpg",
+        imageAlt: "Modern black concrete driveway with a fine broom finish in front of a flat-roof house",
+        imageCaption: "A fine broom finish on integral black concrete reads as an even matte charcoal-black.",
+        body: `<p>The finish changes how black the surface reads, how it grips and what it costs. A smooth or lightly brushed finish shows the deepest, most even black. Coarser textures scatter light and read lighter, and exposed aggregate adds the stone color on top of the pigment.</p>
+<table>
+<tr><th>Finish</th><th>Cost/sq ft</th><th>How it reads in black</th><th>Best for</th></tr>
+<tr><td>Broom finish, integral black</td><td>${colored}</td><td>Even, matte charcoal-black; the groove lines add subtle texture</td><td>Most modern driveways, wet-climate traction</td></tr>
+<tr><td>Smooth trowel, integral black</td><td>${colored}</td><td>Deepest black; shows tire marks and can be slick when wet</td><td>Dry climates, low-slope drives</td></tr>
+<tr><td>Exposed aggregate (grey or dark stone)</td><td>${sqft("exposed-aggregate")} before color</td><td>Dark stone speckle; black pigment adds about $2–4/sq ft</td><td>Texture and slip resistance</td></tr>
+<tr><td>Dark stamped concrete</td><td>$14–20</td><td>Charcoal with a pattern; see the stamped guide linked below</td><td>Traditional or stone-look homes</td></tr>
+</table>
+<p>For a pattern in the dark tone, read the <a href="/blog/driveway/black-stamped-concrete">black stamped concrete guide</a>. To compare finishes for your climate, use the <a href="/tools/driveway-finish-selector">driveway finish selector</a>, or see <a href="/blog/driveway/modern-driveway-ideas">modern driveway ideas</a> for how these finishes look on real home styles.</p>`,
+      },
     ],
     relatedSlugs: ["modern-driveway-ideas", "concrete-driveway-cost", "concrete-driveway-color-guide", "charcoal-concrete-driveway", "black-stamped-concrete"],
     relatedMaterials: ["colored-concrete", "exposed-aggregate"],
@@ -765,24 +1010,35 @@ export const drivewayArticles: Article[] = [
         question: "What is the best shade of dark concrete for a driveway?",
         answer: "Charcoal or graphite integral color is the most practical dark tone. True maximum-black pigment loading produces the most striking initial result but fades unevenly to a brownish-grey within 3–5 years without diligent sealer maintenance. Charcoal reads as nearly black from the street, fades more uniformly, and requires the same sealer schedule. Most experienced contractors recommend charcoal over true black for driveways — it delivers 90% of the visual impact with significantly less maintenance risk.",
       },
+      {
+        question: "How do you get black concrete?",
+        answer: `For a new driveway, order integral color: iron oxide or carbon black pigment mixed into the concrete, at ${colored} per sq ft installed. For an existing slab, a penetrating stain or dye (about $1–3/sq ft) darkens it but will not reach true black, and a tinted sealer lasts only as long as the sealer film. Specify iron oxide black or charcoal and get the pigment dosage in writing.`,
+      },
+      {
+        question: "Is a black concrete or blacktop driveway better?",
+        answer: `Black concrete costs ${colored} per sq ft against $3–6 for asphalt, but it lasts 30–50 years against 15–30 and holds a consistent charcoal color with a penetrating sealer every 3–5 years. Fresh asphalt is darker at first, then oxidizes to grey and needs seal coating every 3–5 years. Choose asphalt for the lowest upfront cost or in severe freeze-thaw climates, and black concrete when a designed, lasting dark surface matters.`,
+      },
     ],
   },
   {
     slug: "driveway-border-ideas",
     pillar: "driveway",
-    title: "Driveway Border Ideas: 5 Styles and What They Cost",
+    title: "Driveway Border Ideas: 8 Styles With Photos and Cost per Foot",
     headline: "Driveway Border Ideas That Add Curb Appeal Without the Full Price Tag",
     metaDescription:
-      "Driveway border ideas: cobblestone stamp ($8–12/lf), exposed aggregate strip, saw-cut score line, brick inlay. 5 styles with costs and when to use each.",
+      "Driveway border ideas with photos: 8 styles from a $3–6/ft saw-cut line to $14–22/ft paver or brick. Concrete, asphalt and gravel driveways, with costs.",
     targetKeywords: ["driveway border ideas", "concrete driveway border", "stamped concrete border driveway"],
     ogImage: "https://images.pourcanvas.com/driveway-border-ideas.jpg",
     publishedAt: "2026-03-31",
-    updatedAt: "2026-11-16",
+    updatedAt: "2026-12-03",
     intro:
-      "A driveway border adds visual definition to a plain concrete slab without the cost of stamping the entire surface. Border treatments run $8–20 per linear foot installed — on a standard two-car driveway perimeter (roughly 160 linear feet), that's $1,280–3,200. Here are 5 border styles worth considering, with real cost ranges and the home styles they work best with.",
+      "A driveway border adds visual definition to a plain concrete slab without the cost of stamping the entire surface. Border treatments run $8–20 per linear foot installed — on a standard two-car driveway perimeter (roughly 160 linear feet), that's $1,280–3,200. Here are 8 border styles for concrete, asphalt and gravel driveways, with real cost ranges and the home styles they work best with.",
     sections: [
       {
         heading: "Cobblestone Stamp Border: The Most Popular Choice",
+        image: "https://images.pourcanvas.com/cobblestone-driveway-border-grey-concrete-field.jpg",
+        imageAlt: "Cobblestone stamped border in charcoal along a plain grey concrete driveway",
+        imageCaption: "A 12-24 in cobblestone stamp band costs $8-12 per linear foot.",
         body: "A cobblestone-stamped border strip — typically 12–24 inches wide — is the most widely used driveway border treatment. The pattern reads as traditional and upscale, making it a natural match for colonial, craftsman, and Tudor-style homes. In a darker color wash (charcoal, aged iron, or slate), it also works on contemporary homes where you want a defined edge without heavy ornamentation. Cost: $8–12 per linear foot for a border-only stamp treatment. Compare that to $12–20 per sq ft to stamp the entire surface — on a 500 sq ft two-car driveway, a border-only approach saves $4,000–8,000 while delivering most of the visual impact. The border approach works because the eye follows the edge of the driveway naturally; a defined perimeter reads as intentional even when the interior is plain-finish concrete.",
         inspirationSlugs: ["cobblestone-driveway-border", "stamped-concrete-driveway-cobblestone"],
       },
@@ -798,6 +1054,9 @@ export const drivewayArticles: Article[] = [
       },
       {
         heading: "Brick Inlay Border",
+        image: "https://images.pourcanvas.com/concrete-driveway-brick-border-running-bond-close-up.jpg",
+        imageAlt: "Brick inlay border set into a grey concrete driveway, seen from above",
+        imageCaption: "A brick or paver inlay border costs $14-22 per linear foot.",
         body: "A real brick or concrete paver inlay border involves setting a course of bricks or pavers directly into the concrete perimeter — either during the original pour or by cutting and setting them into an existing slab. This is the most labor-intensive border option and the most visually substantial. Cost: $14–22 per linear foot depending on material (concrete pavers at the low end; natural clay brick at the high end). The result is a border with real material variation — actual brick or stone reading differently from the concrete field — not a simulation. Best for: traditional, craftsman, and colonial homes where a brick element ties the driveway to brick facade elements. It also holds up better to snowplow edge contact than a stamped border because the paver units resist chipping under impact.",
         inspirationSlugs: ["herringbone-brick-driveway"],
       },
@@ -842,6 +1101,35 @@ export const drivewayArticles: Article[] = [
         image: "https://images.pourcanvas.com/brick-border-across-entrance-along-sides-concrete-driveway.jpg",
         imageAlt: "Brick border across the entrance and along the sides of a concrete driveway at the sidewalk",
       },
+      {
+        heading: "Concrete Border on an Asphalt Driveway",
+        image: "https://images.pourcanvas.com/asphalt-driveway-concrete-border-bands-both-edges.jpg",
+        imageAlt: "Black asphalt driveway with light grey concrete border bands along both edges",
+        imageCaption: "A concrete band along the edges supports asphalt and adds a clean contrast line.",
+        body: `<p>A border is one of the few upgrades that works on an asphalt driveway without replacing it. Asphalt has no fixed edge, so its sides crumble and spread under tires; a hard border band holds the edge and adds a clean contrast line. The common options are a concrete or paver band set against the asphalt, a brick or paver soldier course, and cobblestone-style units.</p>
+<table>
+<tr><th>Border on asphalt</th><th>Look</th><th>Cost</th><th>Notes</th></tr>
+<tr><td>Concrete band along both edges</td><td>Light or charcoal stripe, modern</td><td>Quote per linear ft locally</td><td>Poured on a compacted base; set flush with the asphalt</td></tr>
+<tr><td>Paver or brick soldier course</td><td>Charcoal, red or grey band, traditional to transitional</td><td>$14–22 per linear ft</td><td>See "Paver Border on a Concrete Driveway" above for counts and joint sand</td></tr>
+<tr><td>Cobblestone-style units</td><td>Old-street look</td><td>Same range as pavers</td><td>Needs a concrete or compacted footer to avoid settling</td></tr>
+</table>
+<p>Keep the border flush with the asphalt so tires and snowplows don't catch an edge. If the asphalt is cracked or failing, fix or resurface it first; our <a href="/blog/driveway/driveway-resurfacing">driveway resurfacing guide</a> covers when that makes sense, and <a href="/blog/driveway/concrete-driveway-vs-asphalt">concrete vs asphalt driveway</a> compares the two surfaces.</p>`,
+      },
+      {
+        heading: "Gravel Driveway Border Ideas",
+        image: "https://images.pourcanvas.com/gravel-driveway-border-steel-edging-stone-row.jpg",
+        imageAlt: "Gravel driveway with a steel edging border on one side and a cobble stone row on the other",
+        imageCaption: "Steel edging and a stone row both keep gravel from spreading onto the lawn.",
+        body: `<p>Gravel has the opposite problem: stones migrate onto the lawn and the surface thins at the edges, so a gravel driveway border is mostly about containment. The usual choices are steel or aluminum edging set upright in the soil, a row of stone or cobble set in mortar or sand, a paver or brick soldier course, and a concrete curb ribbon. A paver or brick row costs $14–22 per linear foot installed, the same as on a concrete driveway.</p>
+<table>
+<tr><th>Gravel border</th><th>Best for</th><th>Trade-off</th></tr>
+<tr><td>Steel or aluminum edging</td><td>Clean, thin line on modern homes</td><td>Needs stakes set below the gravel depth; can shift in frost</td></tr>
+<tr><td>Stone or cobble row</td><td>Natural, cottage or rustic look</td><td>Needs a compacted base so it doesn't tip</td></tr>
+<tr><td>Paver or brick soldier course</td><td>Traditional or transitional homes</td><td>Highest cost, most durable</td></tr>
+<tr><td>Concrete ribbon curb</td><td>Slopes, heavy plow use</td><td>Permanent; plan drainage through it</td></tr>
+</table>
+<p>For more edge materials and installation details, see <a href="/blog/driveway/driveway-edging-ideas">driveway edging ideas</a>; count border pavers with the <a href="/tools/paver-calculator">paver calculator</a>.</p>`,
+      },
     ],
     relatedSlugs: ["driveway-edging-ideas", "stamped-concrete-driveway", "concrete-driveway-cost", "circular-driveway-ideas", "black-stamped-concrete"],
     relatedMaterials: ["colored-concrete", "stamped-concrete"],
@@ -862,6 +1150,18 @@ export const drivewayArticles: Article[] = [
       {
         question: "How many pavers do I need for a driveway border?",
         answer: "For standard 4×8-inch pavers, one row laid lengthwise takes 1.5 pavers per linear foot, and one soldier-course row (laid crosswise) takes 3. Around a two-car driveway perimeter (roughly 160 linear feet), that's 240 pavers for a single lengthwise row, 480 for a single soldier course and 960 for a double soldier course, before cutting waste. Enter the border's length and width in the PourCanvas paver calculator to add cutting waste and bedding sand.",
+      },
+      {
+        question: "What is the cheapest driveway border?",
+        answer: "A saw-cut score line at $3–6 per linear foot, about $480–960 around a 160 linear foot two-car driveway. It works only on concrete. On asphalt or gravel, the cheapest options are metal edging for gravel or a single row of pavers at $14–22 per linear foot.",
+      },
+      {
+        question: "Can you put a border on an asphalt driveway?",
+        answer: "Yes. A concrete band or a paver or brick soldier course along the edges supports the asphalt, which otherwise crumbles at the sides, and gives a clean contrast line. A paver or brick border costs $14–22 per linear foot. Set it flush with the asphalt and fix cracks first.",
+      },
+      {
+        question: "How wide should a driveway border be?",
+        answer: "Stamped, aggregate and color-band borders are usually 12–24 inches wide. Paver borders run about 4 inches for one lengthwise row of 4x8-inch pavers, 8 inches for a soldier course and 16 inches for two soldier rows. Wider bands read better on large driveways; narrow ones suit a single-car drive.",
       },
     ],
   },
@@ -1209,13 +1509,14 @@ export const drivewayArticles: Article[] = [
   {
     slug: "black-stamped-concrete",
     pillar: "driveway",
-    title: "Black Stamped Concrete: Colors, Patterns and Cost",
+    title: "Black Stamped Concrete Driveways & Patios: 8 Color Pairings + Cost",
     headline: "Black Stamped Concrete for Driveways and Patios: Colors, Patterns and Cost",
     metaDescription: `Black stamped concrete costs ${sqft("stamped-concrete")}/sq ft installed. See 8 base and release color pairings, the patterns that read best dark, and heat and sealer caveats.`,
     targetKeywords: ["black stamped concrete", "black stamped concrete driveway", "black stamped concrete patio", "charcoal stamped concrete", "dark stamped concrete"],
     ogImage: "https://images.pourcanvas.com/black-stamped-concrete-ashlar-slate-patio.jpg",
     ogImageAlt: "Black stamped concrete patio in an ashlar slate pattern with grey release highlights",
     publishedAt: "2026-10-10",
+    updatedAt: "2026-12-03",
     intro: `Black stamped concrete is a dark base color pressed with a stone or slate pattern, usually with a dark release powder in the joints. As of ${CURRENT_YEAR}, stamped concrete runs ${sqft("stamped-concrete")} per sq ft installed, or ${total("stamped-concrete", 300)} for a 300 sq ft patio. Most "black" stamped work is really charcoal, because a dark release over a lighter base shows the pattern.`,
     sections: [
       {
@@ -1256,6 +1557,9 @@ export const drivewayArticles: Article[] = [
       },
       {
         heading: "Black Stamped Concrete Driveway vs Patio",
+        image: "https://images.pourcanvas.com/black-stamped-concrete-driveway-ashlar-slate-charcoal-modern-home.jpg",
+        imageAlt: "Black stamped concrete driveway in an ashlar slate pattern with charcoal release in front of a white modern farmhouse",
+        imageCaption: "Dark release in the joints is what makes a grey slate base read as black.",
         body: `<p>The same color behaves differently under cars and under bare feet.</p>
 <table>
 <tr><th>Factor</th><th>Driveway</th><th>Patio</th></tr>
@@ -1299,6 +1603,35 @@ export const drivewayArticles: Article[] = [
 </ul>
 <p>Prefer a smooth dark slab with no pattern? See the <a href="/blog/driveway/charcoal-concrete-driveway">charcoal concrete driveway guide</a>.</p>`,
       },
+      {
+        heading: "Grey and Black Stamped Concrete: Two-Tone Combinations",
+        image: "https://images.pourcanvas.com/grey-and-black-stamped-concrete-slate-close-up-release.jpg",
+        imageAlt: "Close-up of grey and black stamped concrete slate with charcoal release in the joints",
+        imageCaption: "A light grey base with Deep Charcoal release gives the grey and black two-tone look.",
+        body: `<p>Most stamped concrete that people call black is two-tone: a grey base with a near-black release in the joints and texture. The ratio between the two decides the look. A light grey base with Deep Charcoal release (Butterfield U18 Gull Gray with R13) gives a grey slate with black joints. A dark base with a dark release (Shadow Slate with Slate Gray) reads black from the street. The pairings above list the exact codes.</p>
+<table>
+<tr><th>Look</th><th>Base</th><th>Release</th><th>Reads as</th></tr>
+<tr><td>Grey stone, black joints</td><td>Light grey (Gull Gray, Millstone)</td><td>Deep Charcoal</td><td>Grey and black, strong pattern</td></tr>
+<tr><td>Charcoal slate</td><td>Slate Gray</td><td>Deep Charcoal</td><td>Dark blue-grey, pattern still clear</td></tr>
+<tr><td>Near-solid black</td><td>Carbon Black integral</td><td>Black or Dark Gray</td><td>Black, pattern hard to read</td></tr>
+</table>
+<p>The same slate patterns without a stamp are covered in the <a href="/blog/driveway/charcoal-concrete-driveway">charcoal concrete driveway guide</a>.</p>`,
+      },
+      {
+        heading: "Modern Black Stamped Concrete Patterns for a Driveway or Patio",
+        image: "https://images.pourcanvas.com/modern-black-stamped-concrete-patio-seamless-slate-texture.jpg",
+        imageAlt: "Modern charcoal stamped concrete patio in a seamless slate texture with a broom-finish border",
+        imageCaption: "Seamless slate texture suits modern homes because it has no joints to break the dark surface.",
+        body: `<p>For a modern house, choose large units and few joints: seamless slate texture, large-format bluestone or ashlar slate in a single dark tone. Avoid small cobblestone and fan patterns, which read traditional. Keep the release the same family as the base so the surface looks calm, and add one plain broom-finished border or saw-cut grid to frame the slab. A flat-roof or modern-farmhouse facade with black window frames pairs best with this look.</p>
+<table>
+<tr><th>Pattern</th><th>Unit size</th><th>Modern fit</th></tr>
+<tr><td>Seamless slate texture</td><td>No joints</td><td>Best: calm, continuous charcoal surface</td></tr>
+<tr><td>Bluestone / large slab</td><td>18" x 36" or 3' x 3'</td><td>Strong: big units, clean lines</td></tr>
+<tr><td>Ashlar slate, single tone</td><td>Mixed rectangles</td><td>Good for transitional homes</td></tr>
+<tr><td>Cobblestone</td><td>Small, rounded</td><td>Traditional only</td></tr>
+</table>
+<p>For the cost of each pattern, see the <a href="/blog/patio/stamped-concrete-patterns">stamped concrete patterns guide</a>; for the driveway-wide view, see <a href="/blog/driveway/modern-driveway-ideas">modern driveway ideas</a>.</p>`,
+      },
     ],
     relatedSlugs: ["black-concrete-driveway", "charcoal-concrete-driveway", "stamped-concrete-driveway", "stamped-concrete-patterns", "stamped-concrete-driveway-cost"],
     relatedMaterials: ["stamped-concrete", "colored-concrete"],
@@ -1323,6 +1656,10 @@ export const drivewayArticles: Article[] = [
       {
         question: "What stamped pattern looks best in black?",
         answer: "Ashlar slate, slate texture, cobblestone and large bluestone hold up best, because their deep texture and joints carry a dark release. Fine patterns like wood plank lose their detail in solid black.",
+      },
+      {
+        question: "Can you stain stamped concrete black?",
+        answer: "A surface stain or dye can darken stamped concrete, but it will not reach true black: expect a deep charcoal or dark brown-black, and on a driveway the stain wears first in the tire paths. Integral color plus a dark release, set at the pour, is the durable way to get a black stamped look.",
       },
       {
         question: "How often should black stamped concrete be sealed?",

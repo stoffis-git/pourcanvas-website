@@ -31,9 +31,12 @@ export const exposedAggregatePage: MaterialPage = {
     { url: "https://images.pourcanvas.com/inspiration-exposed-aggregate-walkway-tan.jpg", alt: "Tan exposed aggregate walkway with rounded river-stone finish" },
     { url: "https://images.pourcanvas.com/inspiration-exposed-aggregate-driveway-tan.jpg", alt: "Tan exposed aggregate driveway with warm decorative stone" },
     { url: "https://images.pourcanvas.com/inspiration-white-exposed-aggregate-driveway.jpg", alt: "White exposed aggregate driveway with light marble chips that stay cool underfoot" },
+    { url: "https://images.pourcanvas.com/exposed-aggregate-patio-modern-backyard.jpg", alt: "Tan exposed aggregate patio with a smooth border outside a modern farmhouse" },
+    { url: "https://images.pourcanvas.com/exposed-aggregate-porch-front-entry.jpg", alt: "Exposed aggregate porch landing with fine pea gravel at a front door" },
+    { url: "https://images.pourcanvas.com/exposed-aggregate-walkway-white-border.jpg", alt: "Exposed aggregate walkway with troweled borders and regular cross joints" },
   ],
   publishedAt: "2025-06-01",
-  updatedAt: "2026-06-10",
+  updatedAt: "2026-12-03",
   intro:
     "Exposed aggregate concrete reveals the decorative stone beneath the surface by washing away the top paste during cure — it costs $8–16 per sq ft installed, less than stamped concrete. The embedded stones provide natural grip and visual depth, making it the go-to finish for driveways and pool decks where slip resistance matters more than pattern.",
   sections: [
@@ -93,6 +96,33 @@ Both finishes require resealing every 2–3 years and both are difficult to patc
       heading: "DIY Exposed Aggregate: Is It Realistic?",
       body: "Technically, yes — but practically, only for small projects like stepping stones, a utility pad, or a garden bench base. The critical skill is timing the surface retarder wash: too early and you wash away the cream before the slab has set (aggregate falls out), too late and the retarder has no effect (you're left with plain concrete you can't expose). Professionals gauge this timing by feel, reading the concrete's surface firmness, color change, and response to a fingertip test — variables that shift with temperature, humidity, and wind speed. On a 90°F day with low humidity, the wash window might be 3–4 hours; on a cool overcast day, it could be 8–10 hours. A first-timer can't calibrate this by reading instructions — it takes repetition. For anything larger than 50 sq ft, the risk of mis-timing the wash across the full surface area is high enough that hiring a contractor is the pragmatic choice. The material cost savings of DIY don't justify a failed slab you'll need to demolish and repour.",
     },
+    {
+      heading: "Exposed Aggregate Porch and Front Step Landing",
+      body: `<p>A porch or entry landing is a small, high-visibility area where exposed aggregate pays off: the stone texture grips in rain and hides dirt and scuffs from daily foot traffic. At the $8–14 per sq ft range quoted above, a 100 sq ft porch pad costs about $800–1,400 and a 6x8 ft landing about $400–670, though very small pours often carry a minimum-job charge. Use a fine, rounded aggregate (pea gravel or small river stone) so the surface is comfortable for bare feet and door swings, and match the stone tone to the siding or brick. Steps and risers are hard to wash out evenly; many contractors expose the treads and leave the risers smooth-troweled. Our <a href="/blog/driveway/exposed-aggregate-driveway">exposed aggregate driveway guide</a> shows how a matching driveway and entry look together.</p>`,
+    },
+    {
+      heading: "Exposed Aggregate Walkway and Sidewalk",
+      body: `<p>Walkways suit exposed aggregate because the grip works in wet and shaded conditions where algae makes smooth concrete slick. A 3 ft wide, 40 ft long front walk is 120 sq ft, so budget about $960–1,680 at $8–14 per sq ft. Plan cross joints every 4–5 ft to match the walk width, and use a 4-inch slab. A common design is an exposed aggregate walk with a smooth-troweled border band, which also gives a clean edge against lawn or pavers. If you need long, wide paths with a pattern rather than a stone texture, compare <a href="/materials/stamped-concrete">stamped concrete</a>; for a simple low-cost path, <a href="/materials/broom-finish">broom finish</a> is cheaper.</p>`,
+    },
+    {
+      heading: "Exposed Aggregate Cost for a Driveway or Patio, by Size",
+      body: `<p>Plain concrete cost belongs in a dedicated calculator, so here we show only the exposed aggregate range ($8–14 per sq ft installed, from the Cost section above) applied to common sizes.</p>
+
+<table>
+<tr><th>Project</th><th>Size</th><th>Installed cost</th></tr>
+<tr><td>Patio</td><td>200 sq ft (10x20 ft)</td><td>$1,600–2,800</td></tr>
+<tr><td>Patio</td><td>300 sq ft (15x20 ft)</td><td>$2,400–4,200</td></tr>
+<tr><td>One-car driveway</td><td>240 sq ft (12x20 ft)</td><td>$1,920–3,360</td></tr>
+<tr><td>Two-car driveway</td><td>400 sq ft</td><td>$3,200–5,600</td></tr>
+<tr><td>Front walkway</td><td>120 sq ft</td><td>$960–1,680</td></tr>
+</table>
+
+<p>Specialty stone, small jobs, West Coast and Northeast labor, and a 5–6 inch driveway slab push you to the top of the range or beyond. To cost the concrete itself for your dimensions, use the SlabCalc <a href="https://www.slabcalc.co/calculators/concrete-driveway-cost-calculator" rel="noopener">concrete driveway cost calculator</a> or <a href="https://www.slabcalc.co/calculators/concrete-patio-cost-calculator" rel="noopener">concrete patio cost calculator</a>, then add the exposed aggregate premium. To compare this finish with others for your project, try the <a href="/tools/driveway-finish-selector">driveway finish selector</a>.</p>`,
+    },
+    {
+      heading: "Exposed Aggregate Concrete vs Pavers and Plain Concrete",
+      body: `<p>Shoppers often ask whether exposed aggregate costs more than paving or plain concrete. It costs more than a plain broom finish ($6–10/sq ft) by about $2–4 per sq ft, and less than stamped concrete ($12–18). Concrete pavers vary by pattern and base work, so compare them with your own dimensions in our <a href="/tools/paver-patio-cost-calculator">paver patio cost calculator</a>. The practical difference: exposed aggregate is one continuous slab, so it can crack and cannot be re-laid, while pavers can be lifted and replaced individually. For the pool-deck angle, see <a href="/blog/patio/best-concrete-finish-pool-deck">best concrete finish for pool decks</a>.</p>`,
+    },
   ],
   prosAndCons: {
     pros: [
@@ -118,6 +148,18 @@ Both finishes require resealing every 2–3 years and both are difficult to patc
     { pillar: "patio", slug: "best-concrete-finish-pool-deck" },
   ],
   faqs: [
+    {
+      question: "What is exposed aggregate concrete?",
+      answer: "Exposed aggregate concrete is a regular concrete slab whose top cement paste has been washed away so the decorative stones in the mix (pea gravel, river stone, quartz or crushed granite) show on the surface. The stones stay locked in the slab, which gives a textured, slip-resistant finish.",
+    },
+    {
+      question: "How much does an exposed aggregate patio cost?",
+      answer: "At $8–14 per sq ft installed, a 200 sq ft patio costs about $1,600–2,800 and a 300 sq ft patio about $2,400–4,200. Specialty stone, small jobs and high-labor regions push toward or above the top of that range.",
+    },
+    {
+      question: "Is exposed aggregate good for a porch or walkway?",
+      answer: "Yes. The stone texture gives reliable grip in rain and shade, and it hides foot-traffic scuffs. Use fine, rounded aggregate for bare-foot comfort, and expect about $960–1,680 for a 3 ft by 40 ft walkway at $8–14 per sq ft.",
+    },
     {
       question: "How much does exposed aggregate concrete cost per square foot?",
       answer: "Exposed aggregate runs $8–14 per sq ft installed. Standard pea gravel aggregate is at the lower end; specialty stone like crushed granite or recycled glass pushes toward $14+. For a two-car driveway (400 sq ft), budget $3,200–5,600.",

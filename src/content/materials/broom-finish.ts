@@ -30,9 +30,12 @@ export const broomFinishPage: MaterialPage = {
     { url: "https://images.pourcanvas.com/inspiration-warm-tan-broom-finish-patio.jpg", alt: "Warm tan broom finish concrete patio with fine linear texture" },
     { url: "https://images.pourcanvas.com/inspiration-charcoal-broom-finish-walkway.jpg", alt: "Charcoal broom finish concrete walkway with anti-slip parallel lines" },
     { url: "https://images.pourcanvas.com/inspiration-pool-deck-broom-finish.jpg", alt: "Light grey broom finish concrete pool deck with subtle texture" },
+    { url: "https://images.pourcanvas.com/light-medium-heavy-broom-finish-concrete-texture-closeup.jpg", alt: "Light, medium and heavy broom finish concrete texture compared in three bands on one slab" },
+    { url: "https://images.pourcanvas.com/colored-broom-finish-concrete-patio-buff-charcoal-border.jpg", alt: "Buff colored broom finish concrete patio with a charcoal border" },
+    { url: "https://images.pourcanvas.com/broom-vs-smooth-trowel-concrete-finish-side-by-side.jpg", alt: "Broom finish beside smooth trowel finish on one concrete slab, separated by a saw cut" },
   ],
   publishedAt: "2025-06-01",
-  updatedAt: "2026-06-10",
+  updatedAt: "2026-12-03",
   intro:
     "Broom finish concrete is the most affordable poured concrete surface at $6–12 per sq ft installed — a stiff brush dragged across fresh concrete leaves fine parallel lines that provide grip without decorative pattern. It's the default finish for driveways, walkways, and pool decks where durability and low cost matter, and it can be upgraded with integral color or stamped borders without starting over.",
   sections: [
@@ -87,6 +90,37 @@ export const broomFinishPage: MaterialPage = {
       heading: "How Broom Finish Concrete Is Done",
       body: "The process starts with pouring concrete into prepared forms and screeding it to grade — dragging a straightedge across the top of the forms to level the surface. Next, a bull float (a large flat tool on a long handle) is passed over the surface to push aggregate down and bring cream (cement paste) to the top, creating a smooth working surface. Then you wait. Bleed water — moisture pushed to the surface by the weight of the aggregate settling — must evaporate before brooming. Timing depends on temperature and humidity: 30 minutes in hot, dry weather; 2+ hours in cool, overcast conditions. Brooming too early drags the surface and creates an uneven mess. When the surface is ready, the broom is dragged across in consistent, overlapping strokes. Direction matters: pulling parallel to the longest dimension of the slab looks most intentional and professional. Broom pressure controls texture depth — heavier pressure cuts deeper lines for more grip but a coarser feel underfoot.",
     },
+    {
+      heading: "Light, Medium and Heavy Broom Finish Texture",
+      body: `Broom finish is not one texture but a range, set by the broom, the pressure and how soon after floating the pass is made. Ask for the level by name so your contractor and you picture the same surface.
+
+<table>
+<tr><th>Texture</th><th>Typical broom</th><th>Look and feel</th><th>Best for</th></tr>
+<tr><td>Light (fine) broom</td><td>Soft horsehair or soft nylon, light pressure</td><td>Fine lines, barely visible from a few feet, smooth underfoot</td><td>Patios, barefoot areas, covered porches</td></tr>
+<tr><td>Medium (standard) broom</td><td>Medium nylon bristles, even pressure</td><td>Clear parallel lines, the residential default</td><td>Driveways, walkways, most pool decks</td></tr>
+<tr><td>Heavy (coarse) broom</td><td>Stiff bristles, firm pressure, later pass</td><td>Deep grooves, rough to the touch</td><td>Ramps, steep aprons, icy-climate entries</td></tr>
+</table>
+
+Stiffer bristles are also used when the concrete has already started to set, which is why late passes read coarser. A heavy broom grips best but holds dirt in the grooves; a light broom cleans easily but gives the least traction when wet. A sloped drive or an entry that sees ice is the place for medium or heavy; a flat patio can go light. The pattern can run straight across the slab, in a curve, or in a swirl. To see how texture compares with other finishes for your project, run the <a href='/tools/concrete-finish-selector'>concrete finish selector</a>.`,
+    },
+    {
+      heading: "Broom Finish vs Brush Finish vs Smooth Trowel",
+      body: `"Brush finish" and "broom finish" mean the same thing on most job sites: a brush or broom dragged across fresh concrete. Some contractors use "brush" for a softer, finer pass and "broom" for a coarser one, so confirm the texture level (light, medium or heavy) instead of relying on the word. The real choice is against a smooth steel-trowel finish, which looks cleaner but is slick when wet.
+
+<table>
+<tr><th>Factor</th><th>Broom / brush finish</th><th>Smooth trowel finish</th></tr>
+<tr><td>Wet traction</td><td>Good — grooves channel water</td><td>Poor outdoors — can be slick</td></tr>
+<tr><td>Look</td><td>Linear texture, hides small flaws</td><td>Flat and sleek, shows every blemish</td></tr>
+<tr><td>Best location</td><td>Any uncovered exterior slab</td><td>Covered or indoor-adjacent spaces</td></tr>
+<tr><td>Cleaning</td><td>Dirt settles in grooves; hose or scrub</td><td>Wipes clean easily</td></tr>
+</table>
+
+For uncovered patios, driveways and pool decks, broom or brush finish is the safer default. For decorative patterns, compare it with <a href='/materials/stamped-concrete'>stamped concrete</a> or the pebbled texture of <a href='/materials/exposed-aggregate'>exposed aggregate</a>.`,
+    },
+    {
+      heading: "Colored Broom Finish Concrete and Sealing",
+      body: "Broom finish takes color well because the grooves break up the surface and hide small shade differences. Integral color mixed into the batch is the most durable route and adds $2–4 per sq ft; stain applied after curing is the option for an existing slab. Charcoal, buff and sandstone are the common choices, and the <a href='/materials/colored-concrete'>colored concrete guide</a> compares the methods. Should you seal it? Yes, in most climates: a penetrating or acrylic sealer ($0.50–1.50 per sq ft) keeps color from fading and slows staining and salt damage, and it needs reapplying every 2–3 years. Use a sealer with an anti-slip additive on pool decks and ramps, because a thick glossy film can reduce the grip the broom texture provides. Wait until the slab has cured about 28 days before sealing; a contractor can tell you the manufacturer's exact window.",
+    },
   ],
   prosAndCons: {
     pros: [
@@ -135,6 +169,18 @@ export const broomFinishPage: MaterialPage = {
     {
       question: "How textured is broom finish concrete?",
       answer: "Texture is adjustable, set by the broom and the timing of the pass. A light broom (often a horsehair broom) leaves fine lines that are barely visible from a few feet away and feel smooth underfoot — good for patios. A medium nylon-bristle broom is the residential default. A heavy stiff-bristle pass cuts deeper grooves for maximum grip on ramps, sloped driveways, and pool decks. Tell your contractor where the surface will be used and they'll match the broom to it.",
+    },
+    {
+      question: "Should you seal broom finish concrete?",
+      answer: "In most climates, yes. A sealer ($0.50–1.50 per sq ft, reapplied every 2–3 years) protects color and resists stains and de-icing salts. On pool decks and ramps choose a sealer with an anti-slip additive so the film doesn't reduce the grip of the broom texture.",
+    },
+    {
+      question: "What is the difference between broom finish and brush finish concrete?",
+      answer: "Usually nothing: both are made by dragging a broom or brush across fresh concrete. Some crews call a soft, fine pass a brush finish and a coarser pass a broom finish, so ask for light, medium or heavy texture by name.",
+    },
+    {
+      question: "When should concrete be broom finished?",
+      answer: "After floating, once the bleed water has evaporated and the surface can hold a groove without tearing: about 30 minutes in hot, dry weather and 2 hours or more in cool, overcast conditions. Brooming too early drags and roughens the surface.",
     },
   ],
 };

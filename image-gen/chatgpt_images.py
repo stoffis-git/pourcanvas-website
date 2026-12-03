@@ -88,7 +88,7 @@ def build(client, src):
             setattr(og, k, v)
 
 
-PLATE_RE = re.compile(r'(Texas|Washington|California|Virginia|New York|Illinois) license plate reading \\?"([A-Z0-9 -]+)\\?"')
+PLATE_RE = re.compile(r'((?:New |North |South |West |Rhode )?[A-Z][a-z]+) license plate reading \\?"([A-Z0-9 -]+)\\?"')
 
 
 def camera_line(ai_prompt):

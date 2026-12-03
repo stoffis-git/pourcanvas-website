@@ -1,0 +1,28 @@
+# /blog/patio/best-concrete-finish-pool-deck (FROZEN)
+
+## 1. Diagnosis
+- L28: 629 web impressions / 6 clicks, 1.5k image impressions / 12 clicks. Position is the problem, not CTR copy: head queries sit at pos 22-55 ("concrete finish for pool deck" 37 imp pos 22.4, "swimming pool concrete deck finishes" 41 pos 33, "concrete pool deck finishes" 34 pos 42.5, "pool deck finishes" 30 pos 55).
+- Title already carries the exact wording of the top queries; no title/meta/H1/intro change justified by data (CTR at pos 20+ is not a copy problem). Left untouched.
+- SERP ("concrete pool deck finishes", US mobile): AI overview + image pack; top results are coatings (Encore, GatorGuard, Landscape Drains), YouTube, Reddit, Allied Outdoor Solutions, Pinterest, Concrete Network. PAA: can a concrete pool be painted, most popular concrete color, how much is a concrete pool deck, disadvantages. The page had no coating/paint, color or cost-of-deck answer.
+- Secondary demand not answered: brushed/broom/salt/sand finish (about 30 imp), polished (4), "pool deck colors ideas", "concrete pool deck colors", "paint ideas", "best pool deck coatings" in image queries.
+- Image queries: "exposed aggregate concrete pool deck" 27 imp pos 41.6, "modern concrete pool deck" 21, "concrete pool deck ideas" 16, "broom finish concrete pool deck" 13 (pos 19.8, 0 clicks), "salt finish concrete pool deck" 5, "stamped vs brushed concrete pool deck" 4, "concrete pool deck colors" 4.
+
+## 2. Changes made
+- Title/meta/H1/intro: unchanged.
+- New sections appended before FAQ: "Brushed, Salt and Sand Finish: Texture Options for a Concrete Pool Deck" (table), "Concrete Pool Deck Colors: What Stays Cool" (table, links finish selector and cool-deck-vs-kool-deck), "Painting and Coating a Concrete Pool Deck" (links pool deck resurfacing cost calculator and slabcalc pool deck cost calculator).
+- New FAQs: How much does a concrete pool deck cost?; Can you paint or coat a concrete pool deck?; Brushed vs salt finish; Is polished concrete safe around a pool?
+- Links added: /materials/broom-finish, /materials/salt-finish, /tools/pool-deck-finish-selector, /blog/patio/cool-deck-vs-kool-deck, /tools/pool-deck-resurfacing-cost-calculator, slabcalc concrete-pool-deck-cost-calculator.
+- All numbers reused from the page ($6-10, $10-16, $12-18, $4-8, $1-2 pigment). `updatedAt` -> 2026-12-03. tsc clean.
+- Note: the cool-coat price and colour heat claims are the page's existing claims; color table is qualitative.
+
+## 3. Image briefs
+Shot mix: wide landscape establishing, close-up, mid. No existing image reused (current: broom-finish-concrete-pool-deck-modern, travertine, compared).
+
+| image_filename | page_type | orientation | section | ai_prompt | alt_text | caption | target_query | action |
+|---|---|---|---|---|---|---|---|---|
+| exposed-aggregate-concrete-pool-deck-light-pebble.jpg | article-section | landscape 3:2 | Exposed Aggregate: Best All-Around Performer ($10–16/sq ft) | Exposed aggregate concrete pool deck in cream and buff river pebbles, pebble density varying slightly with light porosity between stones, filling the lower 60% of the frame around a rectangular pool edge with white bullnose coping. Camera at 3/4 angle, 28mm, eye level, bright overcast light. Modern one-story stucco home with a flat roof in the background, two lounge chairs at the periphery, a saw-cut control joint every 10 ft running straight to the coping. Slight sealer sheen, faint traffic path from the door to the water. | Light exposed aggregate concrete pool deck with cream and buff pebbles beside white coping | Exposed aggregate keeps the stone texture for grip, and light stone reads cooler underfoot. | exposed aggregate concrete pool deck | ADD (Discover candidate) |
+| brushed-broom-finish-concrete-pool-deck-close-up.jpg | article-section | landscape 3:2 | Brushed, Salt and Sand Finish: Texture Options for a Concrete Pool Deck | Close-up, camera near ground level looking along a light grey broom finish concrete pool deck, parallel brush grooves covering 80% of the frame with minor pressure variation, a saw-cut joint crossing the frame, bullnose coping and a sliver of pool water at the top edge. Raking morning side light to show groove depth, a wet bare footprint partly dried near the edge as the scale cue. Texas ranch house barely visible. | Close-up of broom finish concrete pool deck grooves beside the coping | A light broom finish leaves shallow parallel grooves for wet grip. | broom finish concrete pool deck | ADD |
+| concrete-pool-deck-colors-sand-buff-grey.jpg | article-section | landscape 3:2 | Concrete Pool Deck Colors: What Stays Cool | Wide establishing view of a backyard pool with a deck whose three zones show integral colors side by side as separate slabs divided by a joint: buff sand, natural cement grey and muted charcoal, each broom finished and dry, clearly distinct. Camera 24mm at slight height, afternoon pre-peak light, Southeast brick ranch with live oak and Bermuda grass, lounge chair midground. Colors are muted real pigments, not paint. | Concrete pool deck in sand, grey and charcoal integral colors | Light integral colors run cooler than grey or charcoal in full sun. | concrete pool deck colors | ADD |
+
+## 4. Expected effect and re-check
+Better coverage of "pool deck finishes", brushed/salt, colors and coating intents should lift impressions and positions for the pos 20-55 queries and the image pack queries. Re-check GSC 2026-12-31 and 2027-01-14 (target: "concrete finishes for pool decks" and "concrete pool deck finishes" into pos <= 20; image clicks from 12 to 20+ per 28 days after the 3 new images).

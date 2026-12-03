@@ -172,6 +172,7 @@ export const patioArticles: Article[] = [
     targetKeywords: ["concrete patio colors", "colored concrete", "patio stain colors"],
     ogImage: "https://images.pourcanvas.com/patio-color-ideas.jpg",
     publishedAt: "2026-03-31",
+    updatedAt: "2026-12-03",
     intro:
       `Charcoal gray is the most searched concrete patio color right now — and it costs the same as any other integral color, typically $2–4 per sq ft over plain concrete. But color choice isn't just aesthetic: lighter shades reflect heat (better for hot climates), darker shades hide staining, and some pigments fade faster than others. Here's what's working in ${CURRENT_YEAR} and what to watch out for with each option. Similar decisions apply if you're also coloring a driveway or front walkway.`,
     sections: [
@@ -182,6 +183,9 @@ export const patioArticles: Article[] = [
       },
       {
         heading: "Warm Sandstone vs. Charcoal: Which Is Right for Your Climate",
+        image: "https://images.pourcanvas.com/sandstone-colored-concrete-patio-backyard.jpg",
+        imageAlt: "Sandstone colored concrete patio beside a red brick house",
+        imageCaption: "Sandstone and buff reflect more heat than charcoal.",
         body: "Charcoal gray absorbs heat — in full sun in a hot climate, the surface can get uncomfortably hot underfoot. A warm sandstone or buff tone reflects more heat, reads as more traditional, works well with red brick houses, and feels warmer and less harsh on bare feet. Choose sandstone for hot climates and traditional homes; charcoal for cooler climates and contemporary exteriors.",
         inspirationSlugs: ["warm-tan-broom-finish-patio", "salt-finish-concrete-patio"],
       },
@@ -194,6 +198,9 @@ export const patioArticles: Article[] = [
       },
       {
         heading: "Terracotta",
+        image: "https://images.pourcanvas.com/terracotta-concrete-patio-mediterranean-home.jpg",
+        imageAlt: "Terracotta stamped concrete patio at a white stucco Mediterranean home",
+        imageCaption: "Terracotta needs UV-stable pigment to avoid uneven fading.",
         body: "Terracotta tones suit Mediterranean and Spanish-style homes. They're warm, complementary to greenery, and age attractively. The risk is fading — make sure your contractor uses UV-stable pigments. A terracotta patio that fades unevenly looks worse than plain gray.",
         inspirationSlugs: ["terracotta-stamped-patio", "terracotta-stamped-concrete-driveway"],
       },
@@ -222,10 +229,61 @@ export const patioArticles: Article[] = [
         heading: "What Happens If You Choose the Wrong Color",
         body: "A concrete patio color cannot be changed without significant effort after the pour. Surface staining over an integral-pigmented slab can shift tone slightly — going darker is more achievable than going lighter — but the change is limited and adds $1–3/sq ft. A full color correction requires a concrete overlay at $3–8/sq ft, which adds cost and reduces the durability margin. The practical implication: decide on color before the concrete is ordered, not while the crew is on site. Getting a concrete color chip from your contractor, viewing it in outdoor light at your home, and comparing it to exterior paint colors and trim before committing to the pour is the best way to avoid a costly color regret.",
       },
+      {
+        heading: "Best Concrete Patio Color for Hot Climates",
+        image: "https://images.pourcanvas.com/light-buff-concrete-patio-hot-climate-desert.jpg",
+        imageAlt: "Light buff concrete patio in a desert backyard in Las Vegas",
+        imageCaption: "Light buff stays cooler than charcoal in full sun.",
+        body: `For a hot, sunny climate such as Las Vegas, Phoenix or Texas, pick a light sandstone, buff or light grey integral color. Light tones reflect more sunlight and stay cooler underfoot, while charcoal in direct afternoon sun can reach 40–60°F above air temperature. Color is only half the answer: a broom or salt texture scatters heat better than a smooth trowel finish, and a light, UV-stable sealer keeps the surface from yellowing.
+
+<table>
+<tr><th>Color</th><th>Surface heat in full sun</th><th>Best climate</th><th>Fade risk</th></tr>
+<tr><td>Light sandstone / buff</td><td>Coolest of the earth tones</td><td>Hot, sunny regions</td><td>Low (iron oxide)</td></tr>
+<tr><td>Light grey</td><td>Cool</td><td>Hot and mixed climates</td><td>Low</td></tr>
+<tr><td>Terracotta</td><td>Moderate</td><td>Warm, Spanish or Mediterranean homes</td><td>Medium without resealing</td></tr>
+<tr><td>Slate blue</td><td>Moderate to warm</td><td>Coastal, mild climates</td><td>Higher, reseal every 2 years</td></tr>
+<tr><td>Charcoal / black</td><td>Hottest</td><td>Cool climates, shaded patios</td><td>Low, but shows dust and efflorescence</td></tr>
+</table>
+
+If you are already set on charcoal, shade it with a pergola or keep the dark color to a border. Pool surrounds are the same story, see the <a href='/blog/patio/best-concrete-finish-pool-deck'>best concrete finish for a pool deck</a> and <a href='/blog/patio/cool-deck-vs-kool-deck'>cool deck vs Kool Deck</a>.`,
+      },
+      {
+        heading: "Stamped Concrete Patio Color Combinations",
+        image: "https://images.pourcanvas.com/earth-tone-stamped-concrete-patio-color-combination.jpg",
+        imageAlt: "Tan base stamped concrete with chestnut brown release color",
+        imageCaption: "Release color is darker than the base.",
+        body: "Stamped patios use two colors: an integral base color mixed into the pour and a contrasting release (accent) color dusted on before stamping. The release shows in the grout lines and texture, so it should be darker than the base. Reliable earth-tone pairings are a tan base with a chestnut brown release, a buff base with a charcoal release, and a light grey base with a dark grey release. For a warm, Mediterranean look, a terracotta base with a brown release works. Cool palettes pair a medium grey base with a charcoal release and suit modern homes. Ask your contractor for a sample board in your own light, because pigment looks different in direct sun than under a shop light. Pattern ideas that pair well with these colors are covered in our <a href='/blog/patio/stamped-concrete-ideas'>stamped concrete ideas</a>.",
+        inspirationSlugs: ["terracotta-stamped-patio", "stamped-concrete-patio-grey"],
+      },
+      {
+        heading: "How Much Does Colored Concrete Cost?",
+        body: `Colored concrete costs $1–4 per sq ft more than plain concrete, depending on the method. Integral color adds $2–4 per sq ft and is the most durable. Stain applied to an existing slab adds $1–3 per sq ft and is the cheapest way to add color. A color-correcting overlay runs $3–8 per sq ft.
+
+<table>
+<tr><th>Method</th><th>Extra cost/sq ft</th><th>300 sq ft patio</th><th>Durability</th></tr>
+<tr><td>Surface stain on existing slab</td><td>$1–3</td><td>$300–900</td><td>Good with sealer, reseal every 2–3 years</td></tr>
+<tr><td>Integral pigment in a new pour</td><td>$2–4</td><td>$600–1,200</td><td>Best, color runs through the slab</td></tr>
+<tr><td>Overlay with color</td><td>$3–8</td><td>$900–2,400</td><td>Good if the base slab is sound</td></tr>
+</table>
+
+Natural grey costs nothing extra. For plain concrete patio cost by size, use the <a href='/tools/patio-cost-calculator'>patio cost calculator</a>, and see <a href='/blog/patio/concrete-patio-cost'>concrete patio cost</a> for finish pricing.`,
+      },
     ],
     relatedSlugs: ["stamped-concrete-ideas", "concrete-patio-cost"],
     relatedMaterials: ["colored-concrete"],
     faqs: [
+      {
+        question: "What is the best concrete color for hot climates?",
+        answer: "A light sandstone, buff or light grey integral color is the best choice for hot climates like Las Vegas or Phoenix. Light tones reflect more sunlight and stay cooler on bare feet, while charcoal in direct afternoon sun can reach 40–60°F above air temperature. Pair a light color with a broom or salt texture and a UV-stable sealer.",
+      },
+      {
+        question: "Is colored concrete more expensive?",
+        answer: "Yes, by $1–4 per sq ft. Integral pigment adds $2–4/sq ft, surface stain adds $1–3/sq ft, and a color overlay adds $3–8/sq ft. On a 300 sq ft patio that is $300–1,200 for stain or integral color. Plain natural grey concrete costs nothing extra.",
+      },
+      {
+        question: "What is the cheapest way to color concrete?",
+        answer: "Staining an existing slab at $1–3 per sq ft is the cheapest way to add color, since it needs no new pour. For a new patio, integral color at $2–4 per sq ft lasts longest. Expect to reseal stained concrete every 2–3 years.",
+      },
       {
         question: "What is the most popular concrete patio color in 2026?",
         answer: "Charcoal gray is the most-searched concrete patio color right now. It pairs with virtually any house exterior, reads as modern without being trendy, and hides surface staining better than lighter shades. It's available as an integral pigment (mixed into the pour) for $2–4/sq ft above plain concrete pricing.",
@@ -737,7 +795,7 @@ export const patioArticles: Article[] = [
     targetKeywords: ["best concrete finish for pool deck", "pool deck concrete finish", "concrete pool deck ideas"],
     ogImage: "https://images.pourcanvas.com/patio-best-concrete-finish-pool-deck.jpg",
     publishedAt: "2026-03-30",
-    updatedAt: "2026-10-10",
+    updatedAt: "2026-12-03",
     intro:
       "The best concrete finish for a pool deck is exposed aggregate or travertine-stamped concrete for most homeowners — both stay cooler than smooth surfaces, provide reliable grip when wet, and hold up well to pool chemicals and sun. Broom finish is the budget choice. Stamped patterns add visual interest. Cool-coat overlays solve heat problems on existing slabs. Here's how each option compares on the five decisions that matter: slip resistance, heat absorption, cost, maintenance, and appearance.",
     sections: [
@@ -748,6 +806,9 @@ export const patioArticles: Article[] = [
       },
       {
         heading: "Exposed Aggregate: Best All-Around Performer ($10–16/sq ft)",
+        image: "https://images.pourcanvas.com/exposed-aggregate-concrete-pool-deck-light-pebble.jpg",
+        imageAlt: "Light exposed aggregate concrete pool deck with cream and buff pebbles beside white coping",
+        imageCaption: "Exposed aggregate keeps the stone texture for grip, and light stone reads cooler underfoot.",
         body: "Exposed aggregate is the most practical choice for most pool decks. The exposed stone surface is naturally slip-resistant — no additional texture treatment needed — and the aggregate composition can be specified to minimize heat retention (light-colored river pebbles and quartz aggregate scatter heat better than dark stone mixes). The surface also hides chemical staining and surface wear better than any smooth finish, which matters around a pool where chlorine, sunscreen, and algaecides get onto the deck regularly. Cost runs $10–16 per sq ft installed for standard aggregate. The main constraint: aggregate color and mix composition are specified at pour time and can't be changed later. Spend time selecting the aggregate mix — the warmth and tone of your pool deck depends almost entirely on it. A tan-and-buff warm aggregate mix reads very differently from a charcoal-and-grey cool mix, both aesthetically and in terms of heat.",
         inspirationSlugs: ["exposed-aggregate-patio-white"],
       },
@@ -781,6 +842,24 @@ export const patioArticles: Article[] = [
         imageCaption: "Three concrete pool deck finishes along the same coping: broom finish (left), exposed aggregate (center) and travertine-look stamped (right).",
         body: `<p>The scores below rate each finish from 1 to 5, where higher is better for the homeowner. They are the same sourced scores behind our <a href="/tools/pool-deck-finish-selector">pool deck finish selector</a>, so the article and the tool always agree. "Barefoot comfort" combines sun heat and texture underfoot.</p>${scoreMatrix()}<p><strong>Slip:</strong> research by Cement Concrete &amp; Aggregates Australia, summarized by the <a href="https://www.homemods.info/Download.ashx?File=ab8bcafa659ebdf27d20d0b6e6a753d&amp;C=31342c3333362c30" rel="nofollow noopener">UNSW Home Modification Clearinghouse</a>, found that new wood-floated, broom and exposed-aggregate concrete usually reach the top wet slip class. <a href="https://www.concretedecor.net/departments/stamping-texturing-concrete/a-slippery-problem-stamped-concrete-near-pools/" rel="nofollow noopener">Concrete Decor</a> traces most slick stamped pool decks to the sealer rather than the stamp. Grit additives help but don't make a surface non-slip.</p><p><strong>Heat:</strong> color drives surface heat more than texture. New concrete reflects about 0.30–0.50 of sunlight (<a href="https://heatisland.lbl.gov/coolscience/cool-pavements" rel="nofollow noopener">LBNL</a>), and in <a href="https://www.solomoncolors.com/tech-docs/pdf/solomon/Integral-Color-SRI-Values.pdf" rel="nofollow noopener">Solomon Colors test data</a> dark integral colors reflected roughly half as much as light ones. On texture, <a href="https://www.concretenetwork.com/slip-resistant-coatings/broom-finish.html" rel="nofollow noopener">Concrete Network</a> notes broom can be harsh on bare feet, and suggests small or polished stones for <a href="https://www.concretenetwork.com/concrete/pool_decks/exposed_aggregate.htm" rel="nofollow noopener">exposed aggregate decks</a>.</p><p><strong>Upkeep:</strong> a penetrating sealer on exposed aggregate lasts about 7–10 years, while a topical acrylic needs redoing every 12–36 months (<a href="https://www.concretedecor.net/departments/concrete-sealers/seal-exposed-aggregate-concrete-for-best-results/" rel="nofollow noopener">Concrete Decor</a>). Stamped decks need cleaning and resealing every 2–3 years (<a href="https://www.concretenetwork.com/stamped-concrete/" rel="nofollow noopener">Concrete Network</a>).</p><p>Two options not covered above are worth a look in hot climates. A <a href="/materials/salt-finish">salt finish</a> grips and feels gentle barefoot but struggles where slabs freeze. Coatings are covered in <a href="/blog/patio/cool-deck-vs-kool-deck">cool deck vs Kool Deck</a>. To rank finishes for your own climate and priorities, use the <a href="/tools/pool-deck-finish-selector">pool deck finish selector</a> or the general <a href="/tools/concrete-finish-selector">concrete finish selector</a>.</p>`,
       },
+      {
+        heading: "Brushed, Salt and Sand Finish: Texture Options for a Concrete Pool Deck",
+        image: "https://images.pourcanvas.com/brushed-broom-finish-concrete-pool-deck-close-up.jpg",
+        imageAlt: "Close-up of broom finish concrete pool deck grooves beside the coping",
+        imageCaption: "A light broom finish leaves shallow parallel grooves for wet grip.",
+        body: `<p>Most "pool deck finish options" come down to how the surface is textured before it cures. Brushed and <a href="/materials/broom-finish">broom finish</a> drag a stiff broom across the slab; a light broom is gentler on bare feet, a heavy broom grips more. <a href="/materials/salt-finish">Salt finish</a> presses rock salt into the surface and washes it out for small, rounded pits. A sand finish broadcasts fine sand into the surface or sealer for an even, fine grip.</p><table><thead><tr><th>Texture</th><th>Grip when wet</th><th>Barefoot feel</th><th>Cost position</th></tr></thead><tbody><tr><td>Light broom</td><td>Good</td><td>Comfortable</td><td>Lowest ($6–10/sq ft)</td></tr><tr><td>Heavy broom</td><td>Very good</td><td>Can be harsh</td><td>Lowest ($6–10/sq ft)</td></tr><tr><td>Salt finish</td><td>Good (non-skid pits)</td><td>Fairly smooth</td><td>Close to broom, plus the salting labor</td></tr><tr><td>Sand finish (sealer additive)</td><td>Good</td><td>Fine and even</td><td>Small add-on to any sealed finish</td></tr><tr><td>Exposed aggregate</td><td>Very high</td><td>Rough unless small stone</td><td>$10–16/sq ft</td></tr></tbody></table><p>Polished concrete is not a pool deck finish: a polished surface is smooth and slippery when wet, so keep it for indoor floors and covered areas away from the water. The same grip-first logic applies to decorative upgrades, so ask your contractor which texture sits under any color or stamp.</p>`,
+      },
+      {
+        heading: "Concrete Pool Deck Colors: What Stays Cool",
+        image: "https://images.pourcanvas.com/concrete-pool-deck-colors-sand-buff-grey.jpg",
+        imageAlt: "Concrete pool deck in sand, grey and charcoal integral colors",
+        imageCaption: "Light integral colors run cooler than grey or charcoal in full sun.",
+        body: `<p>Color matters as much as texture for barefoot comfort. Light sand, buff, cream and limestone tones reflect more sun than plain grey or charcoal, so they run cooler on a south-facing deck. Integral pigment costs about $1–2 per sq ft extra and runs through the full slab depth, so it does not wear off the way a surface paint can. Grey is the most common choice and also the hottest in direct sun; dark colors suit shaded decks.</p><table><thead><tr><th>Color family</th><th>Heat in full sun</th><th>Looks best with</th></tr></thead><tbody><tr><td>Cream, ivory, limestone</td><td>Coolest</td><td>Travertine-look stamping, white coping</td></tr><tr><td>Sand, buff, tan</td><td>Cool</td><td>Light aggregate, warm landscaping</td></tr><tr><td>Natural grey</td><td>Warm to hot</td><td>Modern homes, light broom finish</td></tr><tr><td>Charcoal, graphite</td><td>Hottest</td><td>Shaded decks only</td></tr></tbody></table><p>To compare colors against your climate and finish, run the <a href="/tools/pool-deck-finish-selector">pool deck finish selector</a>, or see the <a href="/blog/patio/cool-deck-vs-kool-deck">cool deck vs Kool Deck</a> comparison for a topping that stays cool in any shade.</p>`,
+      },
+      {
+        heading: "Painting and Coating a Concrete Pool Deck",
+        body: `<p>Yes, a concrete pool deck can be painted or coated, and it is the cheapest way to change an existing finish. Use a coating made for pool decks (elastomeric, acrylic or polymer-modified cool-coat), not ordinary floor paint: it needs a textured, non-slip top coat and has to tolerate pool chemicals and standing water. Expect about $4–8 per sq ft for a professional coating, versus $6–16 per sq ft to pour a new finished deck (figures above). Prep decides how long it lasts: degrease, etch or grind the slab, and patch cracks first. A deck with settlement or wide moving cracks needs structural repair before any coating.</p><p>To price a coating, a stain or a full overlay on your own deck size, use the <a href="/tools/pool-deck-resurfacing-cost-calculator">pool deck resurfacing cost calculator</a>. For the cost of pouring a new plain concrete pool deck, see the <a href="https://www.slabcalc.co/calculators/concrete-pool-deck-cost-calculator" rel="noopener">SlabCalc concrete pool deck cost calculator</a>.</p>`,
+      },
     ],
     relatedSlugs: ["pool-deck-ideas-concrete", "concrete-patio-sealing", "cool-deck-vs-kool-deck"],
     faqs: [
@@ -796,16 +875,32 @@ export const patioArticles: Article[] = [
         question: "Is stamped concrete slippery around a pool?",
         answer: "Stamped concrete can be slippery when wet if sealed with a standard gloss sealer. The solution is a non-slip additive — silica sand broadcast into the wet sealer coat before it cures — which creates grip without affecting the stamped pattern's appearance. This is a contractor-specified detail; confirm it's included before signing a pool deck contract. Exposed aggregate is inherently slip-resistant without any additive treatment.",
       },
+      {
+        question: "How much does a concrete pool deck cost?",
+        answer: "According to PourCanvas, a new concrete pool deck runs about $6–10 per sq ft with a broom finish, $10–16 with exposed aggregate and $12–18 with travertine-look stamping, so a 600 sq ft deck lands near $3,600–10,800 depending on the finish. Resurfacing an existing slab with a coating runs about $4–8 per sq ft. Price your own deck with our pool deck resurfacing cost calculator.",
+      },
+      {
+        question: "Can you paint or coat a concrete pool deck?",
+        answer: "Yes, but use a coating rated for pool decks (cool-coat, elastomeric or polymer-modified) with a non-slip texture, not ordinary concrete paint. Degrease and etch the slab, repair cracks first, and expect about $4–8 per sq ft professionally applied. Coatings wear faster than integral color, so plan to recoat.",
+      },
+      {
+        question: "What is the difference between a brushed and a salt finish on a pool deck?",
+        answer: "A brushed (broom) finish is parallel grooves drawn across the wet slab; a salt finish is small rounded pits left after rock salt is pressed in and washed out. Salt finish is usually gentler on bare feet, while a heavy broom grips more. Both are low-cost, and pits can hold water in freeze-thaw climates.",
+      },
+      {
+        question: "Is polished concrete safe around a pool?",
+        answer: "No. Polished concrete is smooth and becomes slippery when wet, so it is not recommended for pool decks. Choose broom, salt, exposed aggregate or a textured coating for wet barefoot traffic.",
+      },
     ],
     // GEO: FAQ candidates — What concrete finish is best for pool decks? Does stamped concrete get hot in the sun? How do I make my concrete pool deck less slippery?
   },
   {
     slug: "stamped-concrete-patterns",
     pillar: "patio",
-    title: "Stamped Concrete Patterns: 30+ Designs With Photos",
+    title: `Stamped Concrete Patterns: Photos, Colors and Costs ($12–20/sq ft)`,
     headline: "Stamped Concrete Patterns",
     metaDescription:
-      "Stamped concrete patterns from ashlar slate to herringbone — 30+ real installations with costs from $12–20/sq ft. See every pattern before you choose.",
+      "Stamped concrete patterns from ashlar slate to herringbone, with photos, colors and costs of $12–20 per sq ft. See modern designs and what a 300 sq ft patio runs.",
     targetKeywords: [
       "stamped concrete patterns",
       "cement stamp patterns",
@@ -817,9 +912,9 @@ export const patioArticles: Article[] = [
     ogImage: "https://images.pourcanvas.com/modern-grey-ashlar-slate-stamped-concrete-patio.jpg",
     ogImageAlt: "Modern grey ashlar slate stamped concrete patio with a smooth charcoal border behind a flat-roof home",
     publishedAt: "2026-05-25",
-    updatedAt: "2026-05-25",
+    updatedAt: "2026-12-03",
     intro:
-      "Stamped concrete patterns replicate the look of natural stone, brick, and wood on a poured slab at $12–20 per sq ft installed — roughly half the cost of the real materials they mimic. This guide covers 30+ patterns across six major categories, each shown with real installations on patios, driveways, and walkways. Every section includes cost ranges, best-fit applications, and maintenance expectations so you can compare patterns side by side before committing to a contractor.",
+      "Stamped concrete patterns replicate natural stone, brick, and wood on a poured slab at $12–20 per sq ft installed, roughly half the cost of the real materials. Ashlar slate in charcoal or grey is the most popular and the most modern; cobblestone and herringbone brick read traditional. This guide covers the six main pattern families with photos, colors, cost ranges, best-fit applications, and maintenance, so you can compare before you hire a contractor.",
     sections: [
       {
         heading: "Ashlar Slate Stamped Concrete",
@@ -857,6 +952,9 @@ export const patioArticles: Article[] = [
       },
       {
         heading: "Flagstone Stamp Patterns",
+        image: "https://images.pourcanvas.com/flagstone-stamped-concrete-pattern-close-up-grey.jpg",
+        imageAlt: "Overhead close-up of grey flagstone stamped concrete with irregular stones and dark release in the joints",
+        imageCaption: "Stamped flagstone: irregular stones 1-3 feet across with varied joint widths.",
         body: "Flagstone stamping produces irregular, organic stone shapes that mimic natural quarried flagstone. The random layout is forgiving of slight color variations between stamps, which makes it easier to patch or extend years later without visible seams. It is one of the most popular patterns in residential landscaping because it fits virtually any setting — cottage gardens, traditional ranches, contemporary yards. Cost runs $12–18 per sq ft installed. Flagstone works particularly well in garden and landscape settings where the organic shapes complement natural plantings and curved bed edges. On walkways, the irregular pattern creates a relaxed, garden-path feel that reads as more natural than geometric alternatives. A grey or buff color wash with a dark release agent creates convincing stone depth. Reseal every 2–3 years to maintain the color contrast between base and release tones.",
         inspirationSlugs: [
           "flagstone-patio-grey",
@@ -867,6 +965,9 @@ export const patioArticles: Article[] = [
       },
       {
         heading: "Random Stone and Roman Slate",
+        image: "https://images.pourcanvas.com/roman-slate-stamped-concrete-pattern-close-up.jpg",
+        imageAlt: "Close-up of medium grey Roman slate stamped concrete with charcoal release in the grout lines",
+        imageCaption: "Roman slate units run 18-30 inches across, bigger than flagstone.",
         body: "Random stone and Roman slate patterns use large-format irregular shapes — bigger and bolder than traditional flagstone — to create a clean, transitional look. The larger units mean fewer joint lines per square foot, which gives the surface a less busy, more contemporary feel. These patterns work well on patios and driveways where a modern but not minimal aesthetic is the goal. Cost runs $14–18 per sq ft installed, in line with most mid-complexity stamp patterns. In a medium grey or warm sandstone color wash, random stone reads as upscale without being ornate. Roman slate adds a subtle linear texture within each stone unit that catches light and enhances surface depth. Both patterns are contractor-friendly to stamp on large surfaces because the oversized units cover area quickly. Reseal every 2–3 years. These patterns are a strong choice for homeowners who find ashlar too rigid and flagstone too rustic.",
         inspirationSlugs: [
           "stamped-concrete-patio-grey",
@@ -907,8 +1008,23 @@ All patterns require a structurally sound 4-inch slab on a compacted gravel base
           "scored-grid-concrete-patio",
         ],
       },
+      {
+        heading: "Modern Stamped Concrete Patterns",
+        image: "https://images.pourcanvas.com/modern-light-grey-roman-slate-stamped-concrete-patio.jpg",
+        imageAlt: "Modern light grey Roman slate stamped concrete patio with a smooth border behind a flat-roof home",
+        imageCaption: "Large-format Roman slate in light grey: fewer joint lines and a cooler surface than dark colors.",
+        body: `<p>The most modern stamped concrete patterns use large units, straight lines and restrained color. Large-format ashlar slate or Roman slate in charcoal, medium grey or light grey is the safe choice for flat-roof, farmhouse and contemporary homes; a smooth border band in the same color frames the stamped field. Grey stamped concrete with a darker grey release reads as natural slate, while a very light grey keeps a sunny patio cooler. Clean linear wood plank in a grey wash also works around modern pools. Avoid small cobblestone and busy fan patterns on modern exteriors.</p><table><thead><tr><th>Modern look</th><th>Pattern</th><th>Color</th><th>Cost/sq ft</th></tr></thead><tbody><tr><td>Large panel stone</td><td>Roman slate or random stone</td><td>Medium grey, light grey</td><td>$14–18</td></tr><tr><td>Cut slate</td><td>Large-format ashlar slate</td><td>Charcoal, grey</td><td>$14–18</td></tr><tr><td>Linear wood</td><td>Plank, 6–8 in boards</td><td>Grey-brown wash</td><td>$14–20</td></tr><tr><td>Minimal grid</td><td>Saw-cut scoring, no stamp</td><td>Natural or charcoal</td><td>$8–14</td></tr></tbody></table><p>Scored grid concrete uses shallow saw-cut lines at 24–36 inch spacing instead of a stamp texture, so it is technically not stamped; it is covered with photos in our <a href="/blog/patio/concrete-patio-ideas">concrete patio ideas</a>. For a modern driveway, see the <a href="/blog/driveway/stamped-concrete-driveway">stamped concrete driveway guide</a>.</p>`,
+      },
+      {
+        heading: "Stamped Concrete Patio Patterns by Size",
+        body: `<p>Pattern scale should match the patio. On a 12x16 ft or smaller patio, medium units such as ashlar slate or herringbone brick look balanced; very small cobblestone looks busy and large random stone can look sparse. On patios above about 400 sq ft, large-format slate or random stone avoids a repetitive, tiled look. At $12–20 per sq ft installed, the price difference between patterns is small next to the price of size.</p><table><thead><tr><th>Patio size</th><th>Area</th><th>Best pattern scale</th><th>Installed cost ($12–20/sq ft)</th></tr></thead><tbody><tr><td>10x12 ft</td><td>120 sq ft</td><td>Medium ashlar slate, herringbone</td><td>$1,440–2,400</td></tr><tr><td>12x16 ft</td><td>192 sq ft</td><td>Ashlar slate, flagstone</td><td>$2,304–3,840</td></tr><tr><td>16x20 ft</td><td>320 sq ft</td><td>Ashlar slate, random stone</td><td>$3,840–6,400</td></tr><tr><td>20x25 ft</td><td>500 sq ft</td><td>Large-format slate, Roman slate</td><td>$6,000–10,000</td></tr></tbody></table><p>Add a contrasting border or a second color only on the edges to keep the cost near the low end. For the full cost build-up see <a href="/blog/patio/concrete-patio-cost">concrete patio cost</a> and the <a href="/tools/patio-cost-calculator">patio cost calculator</a>, and compare with real pavers in <a href="/blog/patio/concrete-patio-vs-pavers">concrete patio vs pavers</a>.</p>`,
+      },
+      {
+        heading: "Stamped Concrete Driveway and Sidewalk Patterns",
+        body: "Cobblestone, ashlar slate and running-bond brick are the usual driveway patterns, because smaller or mid-size units disguise tire marks better than very large panels. For walkways and sidewalks, running-bond brick, herringbone and flagstone follow the line of the path, and a stamped band down the middle of a broom-finish walk is a lower-cost option. Driveways need at least a 4-inch reinforced slab and more frequent resealing than patios. Photos, costs and thickness details are in the <a href=\"/blog/driveway/stamped-concrete-driveway\">stamped concrete driveway guide</a> and in <a href=\"/blog/walkway/concrete-walkway-patterns\">concrete walkway patterns</a>. The <a href=\"/materials/stamped-concrete\">stamped concrete material guide</a> covers cost by size, pros and cons, and maintenance.",
+      },
     ],
-    relatedSlugs: ["stamped-concrete-ideas", "stamped-concrete-driveway", "stamped-concrete-driveway-cost"],
+    relatedSlugs: ["stamped-concrete-ideas", "stamped-concrete-driveway", "stamped-concrete-driveway-cost", "concrete-patio-cost", "concrete-walkway-patterns"],
     relatedMaterials: ["stamped-concrete", "colored-concrete"],
     faqs: [
       {
@@ -936,16 +1052,43 @@ All patterns require a structurally sound 4-inch slab on a compacted gravel base
         answer:
           "Large-format ashlar slate in charcoal or medium grey is the most popular modern stamped pattern — its clean geometric lines and neutral tone suit contemporary architecture. Clean linear wood plank stamping in a grey-wash finish also reads as modern, especially around pools and on patios with minimalist landscaping. Minimal grid scoring (saw-cut geometric lines without a traditional stamp texture) is the most contemporary option available, though it technically falls outside traditional stamping. Avoid cobblestone and small-scale brick patterns for modern homes — their busy, traditional texture conflicts with clean contemporary lines and makes the surface read as dated rather than classic.",
       },
+      {
+        question: "What are the most popular stamped concrete patterns for patios?",
+        answer:
+          "Ashlar slate and random flagstone are the most popular stamped concrete patio patterns, followed by herringbone brick and large-format Roman slate. Ashlar slate suits modern and traditional homes and costs $14–18 per sq ft installed; flagstone costs $12–18 and hides alignment seams. Wood plank ($14–20) is popular around pool decks, and cobblestone ($14–20) is better on driveways and as a border band than across a whole patio.",
+      },
+      {
+        question: "What is the difference between stamped and textured concrete?",
+        answer:
+          "Stamped concrete has a pattern pressed in with rubber mats, such as slate, brick or wood, usually with a color layer, and costs $12–20 per sq ft. Textured concrete has a simple surface finish such as broom, salt or exposed aggregate with no pattern, and costs about $6–14 per sq ft. Textured finishes give better wet traction; stamped gives the stone or brick look.",
+      },
+      {
+        question: "How thick does stamped concrete have to be?",
+        answer:
+          "A standard stamped concrete patio or walkway is poured at least 4 inches thick on a compacted gravel base, with control joints cut to follow the grout lines. Driveways use the same 4-inch minimum, often with reinforcement, and a thicker edge where heavy vehicles turn. A stamped overlay is only 3/8–1/2 inch thick and is applied over an existing sound slab.",
+      },
+      {
+        question: "What is the best sealer for stamped concrete?",
+        answer:
+          "A film-forming acrylic sealer is the most common choice for stamped concrete because it deepens color and protects the release-agent detail; polyurethane lasts longer on high-traffic areas. Reseal every 2–3 years, or every 18–24 months on driveways, and add a slip-resistant additive on pool decks and shaded walks. Budget $1–3 per sq ft per resealing.",
+      },
     ],
   },
   {
     slug: "concrete-patio-ideas",
+    toolWidget: {
+      tool: "patio-cost-calculator",
+      variant: "compare",
+      heading: "Price your patio on a budget",
+      defaults: { length: 12, width: 16 },
+      compareMaterials: ["plain-concrete", "exposed-aggregate", "concrete-paver"],
+    },
     relatedTools: ["patio-cost-calculator", "paver-patio-cost-calculator", "concrete-finish-selector"],
     pillar: "patio",
-    title: "Concrete Patio Ideas: 45+ Designs for Every Style and Budget",
+    title: "Concrete Patio Ideas on a Budget: 45+ Designs From $6/Sq Ft",
     headline: "Concrete Patio Ideas",
     metaDescription:
-      "45+ concrete patio ideas from $6/sq ft broom finish to $20/sq ft stamped stone — real installations organized by style, budget, and application.",
+      "Concrete patio ideas on a budget: 45+ designs from $6/sq ft broom finish to $18 stamped. A 12×16 slab runs $1,152–2,304 plain. Costs per idea, with photos.",
     targetKeywords: [
       "concrete patio ideas",
       "concrete patio designs",
@@ -958,17 +1101,23 @@ All patterns require a structurally sound 4-inch slab on a compacted gravel base
     ogImage: "https://images.pourcanvas.com/backyard-concrete-patio-stamped-border-fire-pit.jpg",
     ogImageAlt: "Backyard concrete patio with a broom-finish field, stamped slate border and a round fire pit",
     publishedAt: "2026-05-25",
-    updatedAt: "2026-05-25",
+    updatedAt: "2026-12-03",
     intro:
-      "Concrete patios range from $6 per sq ft for a basic broom finish to $20 per sq ft for multi-color stamped stone — and the right choice depends on your budget, style, and how you use the space. This guide covers 45+ real installations organized by finish type: stamped, modern scored, exposed aggregate, budget broom and salt finish, stained, pool deck, and small-patio layouts. Each section includes cost ranges, material notes, and contractor considerations so you can narrow down before requesting quotes.",
+      "Concrete patios range from $6 per sq ft for a basic broom finish to $20 per sq ft for multi-color stamped stone — and the right choice depends on your budget, style, and how you use the space. On a budget, a 12×16 broom-finish slab runs about $1,152–1,920, and staining an existing slab costs as little as $192–768. This guide covers 45+ real installations organized by finish type: stamped, modern scored, exposed aggregate, budget broom and salt finish, stained, pool deck, and small-patio layouts. Each section includes cost ranges, material notes, and contractor considerations so you can narrow down before requesting quotes.",
     sections: [
       {
         heading: "Stamped Concrete Patio Ideas",
+        image: "https://images.pourcanvas.com/stamped-concrete-patio-ideas-ashlar-slate-backyard.jpg",
+        imageAlt: "Stamped ashlar slate concrete patio in grey with two-tone color",
+        imageCaption: "Stamped concrete runs $12–18 per sq ft.",
         body: "Stamped concrete is the most popular decorative patio finish in 2026, running $12–18 per sq ft installed. The three most requested patterns are ashlar slate (rectangular cut-stone look), cobblestone (old-world texture), and herringbone brick (classic interlocking diagonal). Single-color stamping with a release agent produces a subtle, natural variation. Multi-color release — where two or three accent tones are hand-applied over a base pour color — adds depth that reads as real stone from normal viewing distance. The cost difference between single and multi-color is $1–3 per sq ft, mostly labor. On a 300 sq ft patio, stamped concrete runs $3,600–5,400 total. Sealing every 2–3 years with a film-forming acrylic sealer maintains color depth and protects the surface from UV fading and freeze-thaw damage.",
         inspirationSlugs: ["stamped-concrete-patio-grey", "ashlar-slate-patio-charcoal", "cobblestone-stamped-patio"],
       },
       {
         heading: "Modern Concrete Patio Designs",
+        image: "https://images.pourcanvas.com/modern-concrete-patio-ideas-dark-grey-scored.jpg",
+        imageAlt: "Modern dark grey scored concrete patio with a 30-inch grid",
+        imageCaption: "Scored grids cost $8–14 per sq ft.",
         body: "Modern concrete patios rely on clean lines, dark tones, and geometric scoring rather than stamped texture. Scored grid patterns — shallow saw cuts at 24–36 inch intervals — create a large-format slab look at $8–14 per sq ft, well below the cost of actual large-format pavers ($20–35/sq ft). Charcoal or dark grey integral pigment paired with a matte sealer gives the surface a contemporary, architectural quality. Minimalist scoring works best on patios 200 sq ft and larger where the grid has room to repeat. For smaller spaces, a single diagonal score line or an asymmetric pattern avoids the busy feel that tight grid spacing creates. River rock or pea gravel borders between scored sections add contrast without introducing a second material. The overall effect is restrained and intentional — closer to interior polished concrete than traditional outdoor stamping. True <a href='/materials/polished-concrete'>polished concrete outdoors</a> only suits covered, sheltered slabs.",
         inspirationSlugs: ["concrete-patio-ideas-modern-grey", "scored-grid-concrete-patio", "large-slab-patio-river-rock"],
       },
@@ -979,11 +1128,37 @@ All patterns require a structurally sound 4-inch slab on a compacted gravel base
       },
       {
         heading: "Budget Concrete Patio Ideas",
-        body: "Broom finish and salt finish are the two most cost-effective concrete patio options, running $6–10 per sq ft installed. Broom finish — parallel grooves drawn across fresh concrete — provides adequate grip and a clean, functional surface. Salt finish — rock salt pressed into wet concrete and washed out after curing — creates a subtle, organic pitting texture that looks more intentional than plain broom for roughly the same cost. Adding integral color ($2–4 per sq ft extra) transforms either finish from utilitarian grey to a warm sandstone, buff, or light charcoal that reads as a deliberate design choice. On a 300 sq ft patio, a colored broom-finish slab runs $2,400–4,200 total. Smart budget strategies: pour in fall when contractor demand drops 10–20%, bundle with a walkway or driveway pour to split mobilization costs, and skip decorative borders that add $2–4 per linear foot without proportional visual return on a budget project.",
+        image: "https://images.pourcanvas.com/concrete-patio-ideas-on-a-budget-broom-finish.jpg",
+        imageAlt: "Budget broom-finish concrete patio, 12 by 16 feet, with two control joints",
+        imageCaption: "A 12×16 broom-finish patio runs about $1,152–1,920.",
+        body: `Broom finish and salt finish are the two most cost-effective concrete patio options, running $6–10 per sq ft installed. Broom finish — parallel grooves drawn across fresh concrete — provides adequate grip and a clean, functional surface. Salt finish — rock salt pressed into wet concrete and washed out after curing — creates a subtle, organic pitting texture that looks more intentional than plain broom for roughly the same cost. Adding integral color ($2–4 per sq ft extra) transforms either finish from utilitarian grey to a warm sandstone, buff, or light charcoal that reads as a deliberate design choice. On a 300 sq ft patio, a colored broom-finish slab runs $2,400–4,200 total. Smart budget strategies: pour in fall when contractor demand drops 10–20%, bundle with a walkway or driveway pour to split mobilization costs, and skip decorative borders that add $2–4 per linear foot without proportional visual return on a budget project.
+
+<h3>Cheap Concrete Patio Ideas: Cost per Idea</h3>
+
+The table prices six budget routes for two common sizes. Per-sq-ft ranges for broom, salt, scored and stained finishes come from this guide's finish ranges; the DIY concrete-pad route is the patio cost calculator's DIY total for concrete pavers on a compacted gravel base (no edging, no removal). All figures are U.S. national averages, before regional multipliers.
+
+<table>
+<tr><th>Idea</th><th>Cost/sq ft</th><th>12×12 (144 sq ft)</th><th>12×16 (192 sq ft)</th><th>Trade-off</th></tr>
+<tr><td>Broom finish</td><td>$6–10</td><td>$864–1,440</td><td>$1,152–1,920</td><td>Cheapest poured slab; plain look</td></tr>
+<tr><td>Salt finish</td><td>$7–11</td><td>$1,008–1,584</td><td>$1,344–2,112</td><td>Organic texture for about $1 more</td></tr>
+<tr><td>Stain over an existing slab</td><td>$1–4</td><td>$144–576</td><td>$192–768</td><td>Needs a sound slab; no new pour</td></tr>
+<tr><td>Scored pattern (saw-cut grid)</td><td>$8–14</td><td>$1,152–2,016</td><td>$1,536–2,688</td><td>Large-slab look without pavers</td></tr>
+<tr><td>Concrete pads + gravel (DIY)</td><td>$5–13</td><td>$733–1,904</td><td>$911–2,366</td><td>Your labor; needs a compacted base</td></tr>
+<tr><td>Stamped border only (broom field + border)</td><td>$6–10 + $2–4 per linear ft of border</td><td>$960–1,632</td><td>$1,264–2,144</td><td>Stamped look where eyes land, not everywhere</td></tr>
+</table>
+
+For a plain poured slab, the calculator's 12×12 range is $864–1,728 (typical $1,296) and a 12×16 is $1,152–2,304 (typical $1,728); full stamped coverage on the same 12×16 averages $2,880. The widget above this guide lets you change size and material. For plain-concrete volume and cost down to the cubic yard, use SlabCalc's <a href='https://www.slabcalc.co/calculators/concrete-patio-cost-calculator'>concrete patio cost calculator</a>.
+
+<h3>What Is the Cheapest Material to Make a Patio?</h3>
+
+Compacted gravel is the cheapest patio material. At the 4-inch depth used in our paver-base calculations, a 12×12 gravel patio needs about 3 tons of crushed stone, roughly $115–295 delivered at $20–45 per ton plus $50–150 delivery. Poured broom-finish concrete is the cheapest hard surface at $6–10 per sq ft installed, and it lasts decades longer than loose stone. If you already have a slab, staining it ($1–4 per sq ft) beats replacing it. For a side-by-side of pavers and poured concrete, see <a href='/blog/patio/concrete-patio-vs-pavers'>concrete patio vs pavers</a>, or use the <a href='/tools/paver-patio-cost-calculator'>paver patio cost calculator</a> for the DIY route. Small footprints cut cost fastest, so also see these <a href='/blog/patio/small-patio-ideas'>small patio ideas</a>.`,
         inspirationSlugs: ["warm-tan-broom-finish-patio", "salt-finish-concrete-patio", "charcoal-salt-finish-patio", "poured-concrete-patio"],
       },
       {
         heading: "Stained and Colored Concrete Patios",
+        image: "https://images.pourcanvas.com/scored-grid-concrete-patio-charcoal-modern-home.jpg",
+        imageAlt: "Charcoal scored grid concrete patio with 30 inch squares in front of a modern farmhouse",
+        imageCaption: "Scored grid: shallow saw cuts at 30 inch spacing instead of a stamp texture.",
         body: "Three methods add color to concrete patios, each with different cost and durability profiles. Acid stain ($2–4 per sq ft applied) reacts chemically with the cement to produce translucent, mottled earth tones — browns, ambers, and blue-greens — that look organic rather than painted. Water-based stain ($1–3 per sq ft) offers a wider color palette including greys, blacks, and custom tones, with more uniform coverage than acid stain. Integral color ($2–4 per sq ft added to the mix) runs through the full slab depth and is the most durable option since chips and wear never expose a different-colored base. For new patios, integral color is the strongest long-term choice. For existing concrete, acid or water-based stain is the most cost-effective upgrade at $1–4 per sq ft — transforming a tired grey slab without demolition. All stained and colored surfaces require sealing every 2–3 years to maintain color depth and UV resistance.",
         inspirationSlugs: ["acid-stained-concrete-patio", "flagstone-patio-grey"],
       },
@@ -999,6 +1174,9 @@ All patterns require a structurally sound 4-inch slab on a compacted gravel base
       },
       {
         heading: "Concrete Patio Style Comparison",
+        image: "https://images.pourcanvas.com/salt-finish-cement-patio-ideas.jpg",
+        imageAlt: "Salt-finish cement patio close-up with a pitted tan surface",
+        imageCaption: "Salt finish costs about $7–11 per sq ft.",
         body: `This comparison table summarizes cost, best use, and maintenance for every major concrete patio finish covered in this guide.
 
 <table>
@@ -1017,6 +1195,11 @@ All costs are per square foot installed in 2026 and assume standard site conditi
     relatedSlugs: ["concrete-patio-cost", "stamped-concrete-ideas", "concrete-patio-vs-pavers", "small-patio-ideas", "stamped-concrete-patterns"],
     relatedMaterials: ["stamped-concrete", "exposed-aggregate", "broom-finish", "colored-concrete"],
     faqs: [
+      {
+        question: "What is the cheapest material to make a patio?",
+        answer:
+          "Compacted gravel is the cheapest patio material: a 12×12 patio needs about 3 tons of crushed stone at $20–45 per ton, roughly $115–295 delivered. The cheapest hard surface is broom-finish concrete at $6–10 per sq ft installed, or $864–1,440 for a 12×12 slab. DIY concrete pavers on a gravel base run $733–1,904 for the same size. According to PourCanvas, staining an existing slab at $1–4 per sq ft is cheaper than any new surface.",
+      },
       {
         question: "How much does a concrete patio cost?",
         answer:

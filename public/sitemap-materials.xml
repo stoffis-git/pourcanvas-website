@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pourcanvas.com/materials/broom-finish</loc>
-    <lastmod>2026-06-10</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://images.pourcanvas.com/broom-finish-concrete-driveway-raking-light.jpg</image:loc></image:image>
@@ -10,10 +10,13 @@
     <image:image><image:loc>https://images.pourcanvas.com/inspiration-warm-tan-broom-finish-patio.jpg</image:loc></image:image>
     <image:image><image:loc>https://images.pourcanvas.com/inspiration-charcoal-broom-finish-walkway.jpg</image:loc></image:image>
     <image:image><image:loc>https://images.pourcanvas.com/inspiration-pool-deck-broom-finish.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/light-medium-heavy-broom-finish-concrete-texture-closeup.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/colored-broom-finish-concrete-patio-buff-charcoal-border.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/broom-vs-smooth-trowel-concrete-finish-side-by-side.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pourcanvas.com/materials/colored-concrete</loc>
-    <lastmod>2026-10-10</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://images.pourcanvas.com/colored-concrete-driveway-sandstone-integral-color.jpg</image:loc></image:image>
@@ -23,6 +26,9 @@
     <image:image><image:loc>https://images.pourcanvas.com/inspiration-stained-concrete-driveway-walnut.jpg</image:loc></image:image>
     <image:image><image:loc>https://images.pourcanvas.com/inspiration-stained-concrete-walkway-blue-grey.jpg</image:loc></image:image>
     <image:image><image:loc>https://images.pourcanvas.com/inspiration-acid-stained-concrete-walkway.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/charcoal-integral-color-concrete-driveway-broom-finish.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/walnut-brown-integral-color-concrete-driveway.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/buff-sandstone-vs-charcoal-integral-color-concrete-samples-outdoors.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pourcanvas.com/materials/concrete-overlay</loc>
@@ -38,7 +44,7 @@
   </url>
   <url>
     <loc>https://pourcanvas.com/materials/exposed-aggregate</loc>
-    <lastmod>2026-06-10</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://images.pourcanvas.com/inspiration-exposed-aggregate-driveway-grey.jpg</image:loc></image:image>
@@ -47,6 +53,9 @@
     <image:image><image:loc>https://images.pourcanvas.com/inspiration-exposed-aggregate-walkway-tan.jpg</image:loc></image:image>
     <image:image><image:loc>https://images.pourcanvas.com/inspiration-exposed-aggregate-driveway-tan.jpg</image:loc></image:image>
     <image:image><image:loc>https://images.pourcanvas.com/inspiration-white-exposed-aggregate-driveway.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/exposed-aggregate-patio-modern-backyard.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/exposed-aggregate-porch-front-entry.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/exposed-aggregate-walkway-white-border.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pourcanvas.com/materials/flagstone</loc>
@@ -72,9 +81,25 @@
   </url>
   <url>
     <loc>https://pourcanvas.com/materials/stamped-concrete</loc>
-    <lastmod>2026-05-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://images.pourcanvas.com/patio-stamped-concrete-ideas.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/modern-grey-ashlar-slate-stamped-concrete-patio.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/stamped-concrete-that-looks-like-pavers-grey.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/modern-stamped-concrete-driveway-charcoal-slate-smooth-border.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/stamped-concrete-patterns-six-sample-panels.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/cobblestone-stamped-concrete-pattern-close-up.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/herringbone-brick-stamped-concrete-pattern-close-up.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/buff-stamped-concrete-patio-walnut-release-ashlar-slate.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/light-medium-dark-stamped-concrete-color-sample-panels.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/terracotta-stamped-concrete-walkway-cobblestone-tan-stucco-home.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/travertine-look-stamped-concrete-pool-deck.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/running-bond-brick-stamped-concrete-driveway.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/stamped-concrete-patio-300-sq-ft-ashlar-slate-backyard.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/stamped-concrete-walkway-running-bond-brick-front-yard.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/stamped-vs-broom-finish-concrete-patio-border.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/stamping-concrete-pressing-stamp-mat-wet-slab.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://pourcanvas.com/materials/travertine</loc>
