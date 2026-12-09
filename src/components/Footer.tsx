@@ -109,7 +109,10 @@ const Footer = () => {
             <Link to="/terms#images" className="underline hover:text-foreground">
               CC BY 4.0
             </Link>
-            .
+            .{" "}
+            <Link to="/privacy" className="underline hover:text-foreground">
+              Privacy
+            </Link>
           </p>
         </div>
       </div>

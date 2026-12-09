@@ -13,6 +13,7 @@ import { FAQSection } from "@/components/FAQSection";
 import { inspirationPages } from "@/content";
 import { LeanWidget } from "@/components/tools/LeanWidget";
 import { widgetForSlug } from "@/content/tools/widgetForSlug";
+import { AdSlot } from "@/components/AdSlot";
 
 const inspirationBySlug = new Map(inspirationPages.map((p) => [p.slug, p]));
 
@@ -56,6 +57,7 @@ const InspirationPage = () => {
               )}
             </div>
           </div>
+          <AdSlot unit="in-article" />
           {page.additionalImages && page.additionalImages.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {page.additionalImages.map((img) => (
@@ -98,6 +100,7 @@ const InspirationPage = () => {
           {page.faqs && page.faqs.length > 0 && (
             <FAQSection faqs={page.faqs} />
           )}
+          <AdSlot unit="multiplex" />
         </div>
       </main>
       <Footer />

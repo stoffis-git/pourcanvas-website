@@ -174,3 +174,24 @@
   0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
   50%       { border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%; }
 }
+
+/* AdSense frames (src/components/AdSlot.tsx). Label via CSS so it stays out of the page text. */
+.ad-slot {
+  margin: 2.5rem 0;
+}
+.ad-slot::before {
+  content: "Advertisement";
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  color: hsl(var(--muted-foreground));
+}
+.ad-slot--in-article .ad-slot__box {
+  min-height: 280px;
+}
+.ad-slot:has(ins[data-ad-status="unfilled"]) {
+  display: none;
+}

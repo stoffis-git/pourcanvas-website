@@ -4,6 +4,7 @@ import RootLayout from "./components/RootLayout";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import TermsPage from "./pages/TermsPage";
+import PrivacyPage from "./pages/PrivacyPage";
 import BlogHub from "./pages/blog/BlogHub";
 import PillarPage from "./pages/blog/PillarPage";
 import ArticlePage from "./pages/blog/ArticlePage";
@@ -49,6 +50,7 @@ export const routes: RouteObject[] = [
       { path: "tools/:slug", element: <ToolPage /> },
       { path: "methodology", element: <MethodologyPage /> },
       { path: "terms", element: <TermsPage /> },
+      { path: "privacy", element: <PrivacyPage /> },
       { path: "*", element: <NotFound /> },
     ],
   },
@@ -70,6 +72,7 @@ export const staticPaths = [
   "/tools",
   "/methodology",
   "/terms",
+  "/privacy",
 ];
 
 export const dynamicPaths = [

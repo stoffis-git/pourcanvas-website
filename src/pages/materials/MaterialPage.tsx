@@ -9,6 +9,8 @@ import { FAQSection } from "@/components/FAQSection";
 import { materialsBySlug } from "@/content";
 import { LeanWidget } from "@/components/tools/LeanWidget";
 import { RelatedToolsList } from "@/components/tools/RelatedToolsList";
+import { AdSlot } from "@/components/AdSlot";
+import { adBreaks } from "@/lib/ads";
 
 const MaterialPage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -17,6 +19,7 @@ const MaterialPage = () => {
   if (!material) return null;
 
   const midpoint = Math.floor(material.sections.length / 2);
+  const ads = adBreaks(material.sections.map((s) => s.body), [midpoint - 1]);
 
   return (
     <>
@@ -84,6 +87,7 @@ const MaterialPage = () => {
               {i === midpoint - 1 && (
                 <RelatedToolsList slugs={material.relatedTools?.length ? material.relatedTools : ["concrete-finish-selector", "patio-cost-calculator", "paver-patio-cost-calculator"]} />
               )}
+              {ads.has(i) && <AdSlot unit="in-article" />}
             </Fragment>
           ))}
         </div>
@@ -137,6 +141,8 @@ const MaterialPage = () => {
             </div>
           </div>
         )}
+
+        <AdSlot unit="multiplex" />
       </main>
       <Footer />
     </>

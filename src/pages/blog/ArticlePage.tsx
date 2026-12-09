@@ -10,6 +10,8 @@ import { LeanWidget } from "@/components/tools/LeanWidget";
 import { widgetForSlug } from "@/content/tools/widgetForSlug";
 import { RelatedToolsList } from "@/components/tools/RelatedToolsList";
 import { PILLAR_TOOLS } from "@/content/tools/pillars";
+import { AdSlot } from "@/components/AdSlot";
+import { adBreaks } from "@/lib/ads";
 
 const materialLabels: Record<string, string> = {
   "stamped-concrete": "Stamped Concrete",
@@ -31,6 +33,7 @@ const ArticlePage = () => {
   if (!article) return null;
 
   const midpoint = Math.floor(article.sections.length / 2);
+  const ads = adBreaks(article.sections.map((s) => s.body), article.toolWidget ? [] : [midpoint - 1]);
 
   const relatedArticles = (article.relatedSlugs ?? [])
     .map((s) => allArticles.find((a) => a.slug === s))
@@ -148,6 +151,7 @@ const ArticlePage = () => {
               {i === midpoint - 1 && !article.toolWidget && (
                 <LeanWidget widget={widgetForSlug(article.slug, article.pillar)} source={`blog/${article.pillar}/${article.slug}`} />
               )}
+              {ads.has(i) && <AdSlot unit="in-article" />}
             </Fragment>
           ))}
         </div>
@@ -199,6 +203,8 @@ const ArticlePage = () => {
             </ul>
           </div>
         )}
+
+        <AdSlot unit="multiplex" />
       </main>
       <Footer />
     </>
