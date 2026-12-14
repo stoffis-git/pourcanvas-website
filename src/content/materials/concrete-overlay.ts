@@ -100,7 +100,7 @@ export const concreteOverlayPage: MaterialPage = {
       body: `<p>Same rates, different sizes. Installed totals for a common example of each surface:</p>${htmlTable(
         ["Surface", "Example", "Area", "Resurfacer", "Spray knockdown", "Stamped overlay"],
         surfaces.map(([s, ex, sf]) => [s, ex, sq(sf), moneyRange(row(sf, "resurfacer").total), moneyRange(row(sf, "spray").total), moneyRange(row(sf, "stamped").total)]),
-      )}<p>Grip and heat follow the finish: a spray knockdown is "${DECK_HEAT_SLIP.spray.heat.toLowerCase()}" with ${DECK_HEAT_SLIP.spray.slip.toLowerCase()} slip resistance, while a stamped overlay needs grit in the sealer. More on each surface: ${a("/blog/patio/patio-resurfacing-cost", "patio resurfacing cost")}, ${a("/blog/driveway/driveway-resurfacing", "driveway resurfacing")} and ${a("/blog/patio/cool-deck-vs-kool-deck", "cool deck vs Kool Deck")}.</p>`,
+      )}<p>Grip and heat follow the finish: a spray knockdown is "${DECK_HEAT_SLIP.spray.heat.toLowerCase()}" with ${DECK_HEAT_SLIP.spray.slip.toLowerCase()} slip resistance, while a stamped overlay needs grit in the sealer. Data basis: these rates and lifespans were measured on pool decks and patios. A driveway under vehicle load needs a stampable or polymer overlay rated for traffic, and any overlay may wear faster there. More on each surface: ${a("/blog/patio/patio-resurfacing-cost", "patio resurfacing cost")}, ${a("/blog/driveway/driveway-resurfacing", "driveway resurfacing")} and ${a("/blog/patio/cool-deck-vs-kool-deck", "cool deck vs Kool Deck")}.</p>`,
     },
     {
       heading: "Cheapest Way to Resurface a Concrete Driveway or Patio",

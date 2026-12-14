@@ -16,7 +16,7 @@ import {
   STAMPED_TIER,
   type Climate,
 } from "@/lib/tools/data/lifetime";
-import { DECK_LIFESPAN, DECK_PRO } from "@/lib/tools/data/poolDeck";
+import { DECK_PRO } from "@/lib/tools/data/poolDeck";
 import { SLABCALC, a, htmlTable, pavingAt } from "../tools/_shared";
 
 const pavers = perSqftRange(INSTALLED["concrete-paver"]);
@@ -44,6 +44,10 @@ const cvpFt20 = cvpLife(12, 16, 20, "freeze-thaw");
 const cvpBase = pavingAt({ length: 12, width: 16 });
 const cvpDrive = pavingAt({ length: 24, width: 20, use: "driveway" });
 const reseal = perSqftRange(DECK_PRO.reseal);
+/** Unrounded "$1,152–2,304" so the patio-ideas page shows one value for the same slab everywhere. */
+const exact = (r: Range) => `$${num(r.low)}–${num(r.high)}`;
+const plain1212 = exact(cvpTotal(12, 12, "plain-concrete"));
+const plain1216 = exact(cvpTotal(12, 16, "plain-concrete"));
 
 export const patioArticles: Article[] = [
   {
@@ -346,7 +350,7 @@ Natural grey costs nothing extra. For plain concrete patio cost by size, use the
     },
     relatedTools: ["patio-cost-calculator", "paver-patio-cost-calculator", "paver-installation-cost-calculator", "stamped-concrete-vs-pavers-cost-calculator", "paver-calculator", "paver-base-calculator", "paver-driveway-cost-calculator", "paver-walkway-cost-calculator"],
     pillar: "patio",
-    title: `Concrete Patio vs Pavers (${CURRENT_YEAR}): ${plain} vs ${pavers}/Sq Ft, 20-Year Cost`,
+    title: `Concrete Patio vs Pavers (${CURRENT_YEAR}): ${plain} vs ${pavers}/Sq Ft`,
     headline: "Concrete Patio vs Pavers: Which Is Cheaper Over 20 Years?",
     metaDescription: `Pavers vs concrete: a 12×16 patio costs ${moneyRange(cvp1216.plain)} poured vs ${moneyRange(cvp1216.pav)} in pavers; 20×20: ${moneyRange(cvp2020.plain)} vs ${moneyRange(cvp2020.pav)}. 20-year cost compared.`,
     targetKeywords: ["concrete patio vs pavers", "pavers vs concrete", "paver patio vs concrete patio", "concrete vs pavers cost", "is it cheaper to pour concrete or pavers"],
@@ -372,15 +376,15 @@ Natural grey costs nothing extra. For plain concrete patio cost by size, use the
           ["Option", "Upfront", "After 10 years", "After 20 years"],
           [
             ["Plain concrete, unsealed", money(cvp1216.plain.typical), money(cvpLife(12, 16, 10, "freeze-thaw").unsealed.typical), money(cvpFt20.unsealed.typical)],
-            [`Plain concrete, resealed every ${STAMPED_RESEAL_YEARS["freeze-thaw"].value} years`, money(cvp1216.plain.typical), money(cvpLife(12, 16, 10, "freeze-thaw").sealed.typical), money(cvpFt20.sealed.typical)],
+            [`Plain concrete, pro-resealed every ${STAMPED_RESEAL_YEARS["freeze-thaw"].value} years (upper bound)`, money(cvp1216.plain.typical), money(cvpLife(12, 16, 10, "freeze-thaw").sealed.typical), money(cvpFt20.sealed.typical)],
             ["Concrete pavers", money(cvpFt20.paverUpfront.typical), money(cvpLife(12, 16, 10, "freeze-thaw").pavers.typical), money(cvpFt20.pavers.typical)],
           ],
-        )}<p>What is counted: concrete gets a crack-repair visit (${moneyRange(STAMPED_CRACK_REPAIR_JOB)}) every ${STAMPED_CRACK_REPAIR_YEARS["freeze-thaw"].value} years, and the sealed case adds a pro clean and reseal at ${reseal} per sq ft. Pavers get polymeric joint sand every ${PAVER_RESAND_YEARS["freeze-thaw"].value} years (${dec(PAVER_RESAND_PER_SQFT)} per sq ft) and a lift-and-relevel of ${Math.round(PAVER_RELEVEL_SHARE["freeze-thaw"].value * 100)}% of the area every decade. The repair intervals are planning allowances, not published rates. According to PourCanvas, an unsealed concrete patio stays cheapest over 20 years; a concrete patio you pay a pro to reseal on schedule ends up costing more than pavers.</p>`,
+        )}<p>What is counted: concrete gets a crack-repair visit (${moneyRange(STAMPED_CRACK_REPAIR_JOB)}) every ${STAMPED_CRACK_REPAIR_YEARS["freeze-thaw"].value} years, and the sealed case adds a pro clean and reseal at ${reseal} per sq ft on the interval published for stamped and decorative concrete. A plain broom slab is often left unsealed or sealed less often, so treat that row as an upper bound. Pavers get polymeric joint sand every ${PAVER_RESAND_YEARS["freeze-thaw"].value} years (${dec(PAVER_RESAND_PER_SQFT)} per sq ft) and a lift-and-relevel of ${Math.round(PAVER_RELEVEL_SHARE["freeze-thaw"].value * 100)}% of the area every decade. The repair intervals are planning allowances, not published rates. According to PourCanvas, plain concrete stays cheapest over 20 years unless you pay a pro to reseal it as often as decorative concrete; at that upper bound it can cost more than pavers.</p>`,
       },
       {
         heading: "Pavers vs Concrete by Climate",
         body: `<p>Cold winters shorten every upkeep interval. Twenty-year totals for a 12×16 patio, typical prices:</p>${htmlTable(
-          ["Climate", "Concrete reseal", "Paver joint sand", "Paver relevel", "Concrete (unsealed)", "Concrete (sealed)", "Pavers"],
+          ["Climate", "Concrete reseal (decorative schedule)", "Paver joint sand", "Paver relevel", "Concrete (unsealed)", "Concrete (pro-sealed, upper bound)", "Pavers"],
           (["mild", "freeze-thaw"] as Climate[]).map((c) => {
             const r = cvpLife(12, 16, 20, c);
             return [c === "mild" ? "Mild winters" : "Freeze-thaw", `every ${STAMPED_RESEAL_YEARS[c].value} yrs`, `every ${PAVER_RESAND_YEARS[c].value} yrs`, `${Math.round(PAVER_RELEVEL_SHARE[c].value * 100)}% per decade`, money(r.unsealed.typical), money(r.sealed.typical), money(r.pavers.typical)];
@@ -420,13 +424,12 @@ Natural grey costs nothing extra. For plain concrete patio cost by size, use the
       {
         heading: "Do Pavers Last Longer Than Concrete?",
         body: `${htmlTable(
-          ["Surface", "Typical life", "Range"],
+          ["Patio surface", "Typical life", "Range"],
           [
-            ["Poured concrete slab", `${DECK_LIFESPAN.replace.typical} years`, `${DECK_LIFESPAN.replace.low}–${DECK_LIFESPAN.replace.high} years`],
-            ["Concrete pavers", `${LIFESPAN_YEARS.pavers.typical} years`, `${LIFESPAN_YEARS.pavers.low}–${LIFESPAN_YEARS.pavers.high} years`],
-            ["Stamped concrete", `${LIFESPAN_YEARS.stamped.typical} years`, `${LIFESPAN_YEARS.stamped.low}–${LIFESPAN_YEARS.stamped.high} years`],
+            ["Concrete patio", `${LIFESPAN_YEARS.stamped.typical} years`, `${LIFESPAN_YEARS.stamped.low}–${LIFESPAN_YEARS.stamped.high} years`],
+            ["Concrete paver patio", `${LIFESPAN_YEARS.pavers.typical} years`, `${LIFESPAN_YEARS.pavers.low}–${LIFESPAN_YEARS.pavers.high} years`],
           ],
-        )}<p>Pavers outlast a slab on average because damage stays local: a heaved or cracked unit gets reset instead of ending the surface. Both last decades when the base is right. More on paver formats and styles: <a href="/materials/concrete-pavers">concrete pavers</a>.</p>`,
+        )}<p>Both last ${LIFESPAN_YEARS.pavers.low}–${LIFESPAN_YEARS.pavers.high} years with a proper base and upkeep. Sources put a typical paver patio a little higher because damage stays local: a heaved or cracked unit gets reset instead of ending the surface. The concrete patio figures come from stamped-concrete patio guides (Angi, HomeAdvisor, HomeGuide, Concrete Network). More on paver formats and styles: <a href="/materials/concrete-pavers">concrete pavers</a>.</p>`,
       },
       {
         heading: "Can You Lay Pavers on Dirt? Base Requirements",
@@ -457,7 +460,7 @@ Natural grey costs nothing extra. For plain concrete patio cost by size, use the
       },
       {
         heading: "Key Takeaways",
-        body: `<ul><li>Plain concrete costs ${plain} per sq ft installed; concrete pavers ${pavers}.</li><li>A 12×16 patio: ${moneyRange(cvp1216.plain)} poured vs ${moneyRange(cvp1216.pav)} in pavers. A 20×20: ${moneyRange(cvp2020.plain)} vs ${moneyRange(cvp2020.pav)}.</li><li>Over 20 years in a freeze-thaw climate, unsealed concrete still costs less (${money(cvpFt20.unsealed.typical)} vs ${money(cvpFt20.pavers.typical)}); pro-sealed concrete costs more (${money(cvpFt20.sealed.typical)}).</li><li>Pavers last ${LIFESPAN_YEARS.pavers.low}–${LIFESPAN_YEARS.pavers.high} years and repair invisibly; never lay them on bare dirt.</li></ul>`,
+        body: `<ul><li>Plain concrete costs ${plain} per sq ft installed; concrete pavers ${pavers}.</li><li>A 12×16 patio: ${moneyRange(cvp1216.plain)} poured vs ${moneyRange(cvp1216.pav)} in pavers. A 20×20: ${moneyRange(cvp2020.plain)} vs ${moneyRange(cvp2020.pav)}.</li><li>Over 20 years in a freeze-thaw climate, unsealed concrete still costs less (${money(cvpFt20.unsealed.typical)} vs ${money(cvpFt20.pavers.typical)}); only concrete pro-resealed on the decorative schedule can cost more (up to ${money(cvpFt20.sealed.typical)}).</li><li>Both last ${LIFESPAN_YEARS.pavers.low}–${LIFESPAN_YEARS.pavers.high} years; pavers repair invisibly. Never lay them on bare dirt.</li></ul>`,
       },
     ],
     relatedSlugs: ["concrete-patio-ideas", "concrete-patio-cost", "small-patio-ideas"],
@@ -477,11 +480,11 @@ Natural grey costs nothing extra. For plain concrete patio cost by size, use the
       },
       {
         question: "Are pavers worth it over concrete?",
-        answer: `According to PourCanvas, pavers are worth the premium when repairability matters: freeze-thaw winters, tree roots or moving soil. Over 20 years a 12×16 paver patio costs about ${money(cvpFt20.pavers.typical)} with upkeep, versus ${money(cvpFt20.unsealed.typical)} for unsealed concrete and ${money(cvpFt20.sealed.typical)} for concrete resealed by a pro.`,
+        answer: `According to PourCanvas, pavers are worth the premium when repairability matters: freeze-thaw winters, tree roots or moving soil. Over 20 years a 12×16 paver patio costs about ${money(cvpFt20.pavers.typical)} with upkeep, versus ${money(cvpFt20.unsealed.typical)} for unsealed concrete and up to ${money(cvpFt20.sealed.typical)} if a pro reseals the concrete every ${STAMPED_RESEAL_YEARS["freeze-thaw"].value} years.`,
       },
       {
         question: "Do pavers last longer than concrete?",
-        answer: `Usually. Concrete pavers last ${LIFESPAN_YEARS.pavers.low}–${LIFESPAN_YEARS.pavers.high} years (typical ${LIFESPAN_YEARS.pavers.typical}); a poured slab ${DECK_LIFESPAN.replace.low}–${DECK_LIFESPAN.replace.high} years (typical ${DECK_LIFESPAN.replace.typical}). Damaged pavers are reset one by one, while a badly cracked slab has to be replaced.`,
+        answer: `About the same: concrete and paver patios both last ${LIFESPAN_YEARS.pavers.low}–${LIFESPAN_YEARS.pavers.high} years with a good base. Sources put a typical paver patio at ${LIFESPAN_YEARS.pavers.typical} years and a concrete patio at ${LIFESPAN_YEARS.stamped.typical}, because damaged pavers are reset one by one while a badly cracked slab has to be replaced.`,
       },
       {
         question: "Is a paver driveway more expensive than concrete?",
@@ -1197,7 +1200,7 @@ All patterns require a structurally sound 4-inch slab on a compacted gravel base
     title: "Concrete Patio Ideas on a Budget: 45+ Designs From $6/Sq Ft",
     headline: "Concrete Patio Ideas",
     metaDescription:
-      "Concrete patio ideas on a budget: 45+ designs from $6/sq ft broom finish to $18 stamped. A 12×16 slab runs $1,152–2,304 plain. Costs per idea, with photos.",
+      `Concrete patio ideas on a budget: 45+ designs from $6/sq ft broom finish to $18 stamped. A 12×16 slab runs ${plain1216} plain. Costs per idea, with photos.`,
     targetKeywords: [
       "concrete patio ideas",
       "concrete patio designs",
@@ -1212,7 +1215,7 @@ All patterns require a structurally sound 4-inch slab on a compacted gravel base
     publishedAt: "2026-05-25",
     updatedAt: "2026-12-14",
     intro:
-      "Concrete patios range from $6 per sq ft for a basic broom finish to $20 per sq ft for multi-color stamped stone — and the right choice depends on your budget, style, and how you use the space. On a budget, a 12×16 broom-finish slab runs about $1,152–1,920, and staining an existing slab costs as little as $192–768. This guide covers 45+ real installations organized by finish type: stamped, modern scored, exposed aggregate, budget broom and salt finish, stained, pool deck, and small-patio layouts. Each section includes cost ranges, material notes, and contractor considerations so you can narrow down before requesting quotes.",
+      `Concrete patios range from $6 per sq ft for a basic broom finish to $20 per sq ft for multi-color stamped stone — and the right choice depends on your budget, style, and how you use the space. On a budget, a 12×16 broom-finish slab runs about ${plain1216}, and staining an existing slab costs as little as $192–768. This guide covers 45+ real installations organized by finish type: stamped, modern scored, exposed aggregate, budget broom and salt finish, stained, pool deck, and small-patio layouts. Each section includes cost ranges, material notes, and contractor considerations so you can narrow down before requesting quotes.`,
     sections: [
       {
         heading: "Stamped Concrete Patio Ideas",
@@ -1239,7 +1242,7 @@ All patterns require a structurally sound 4-inch slab on a compacted gravel base
         heading: "Budget Concrete Patio Ideas",
         image: "https://images.pourcanvas.com/concrete-patio-ideas-on-a-budget-broom-finish.jpg",
         imageAlt: "Budget broom-finish concrete patio, 12 by 16 feet, with two control joints",
-        imageCaption: "A 12×16 broom-finish patio runs about $1,152–1,920.",
+        imageCaption: `A 12×16 broom-finish patio runs about ${plain1216}.`,
         body: `Broom finish and salt finish are the two most cost-effective concrete patio options, running $6–10 per sq ft installed. Broom finish — parallel grooves drawn across fresh concrete — provides adequate grip and a clean, functional surface. Salt finish — rock salt pressed into wet concrete and washed out after curing — creates a subtle, organic pitting texture that looks more intentional than plain broom for roughly the same cost. Adding integral color ($2–4 per sq ft extra) transforms either finish from utilitarian grey to a warm sandstone, buff, or light charcoal that reads as a deliberate design choice. On a 300 sq ft patio, a colored broom-finish slab runs $2,400–4,200 total. Smart budget strategies: pour in fall when contractor demand drops 10–20%, bundle with a walkway or driveway pour to split mobilization costs, and skip decorative borders that add $2–4 per linear foot without proportional visual return on a budget project.
 
 <h3>Cheap Concrete Patio Ideas: Cost per Idea</h3>
@@ -1248,7 +1251,7 @@ The table prices six budget routes for two common sizes. Per-sq-ft ranges for br
 
 <table>
 <tr><th>Idea</th><th>Cost/sq ft</th><th>12×12 (144 sq ft)</th><th>12×16 (192 sq ft)</th><th>Trade-off</th></tr>
-<tr><td>Broom finish</td><td>$6–10</td><td>$864–1,440</td><td>$1,152–1,920</td><td>Cheapest poured slab; plain look</td></tr>
+<tr><td>Broom finish</td><td>${plain}</td><td>${plain1212}</td><td>${plain1216}</td><td>Cheapest poured slab; plain look</td></tr>
 <tr><td>Salt finish</td><td>$7–11</td><td>$1,008–1,584</td><td>$1,344–2,112</td><td>Organic texture for about $1 more</td></tr>
 <tr><td>Stain over an existing slab</td><td>$1–4</td><td>$144–576</td><td>$192–768</td><td>Needs a sound slab; no new pour</td></tr>
 <tr><td>Scored pattern (saw-cut grid)</td><td>$8–14</td><td>$1,152–2,016</td><td>$1,536–2,688</td><td>Large-slab look without pavers</td></tr>
@@ -1256,7 +1259,7 @@ The table prices six budget routes for two common sizes. Per-sq-ft ranges for br
 <tr><td>Stamped border only (broom field + border)</td><td>$6–10 + $2–4 per linear ft of border</td><td>$960–1,632</td><td>$1,264–2,144</td><td>Stamped look where eyes land, not everywhere</td></tr>
 </table>
 
-For a plain poured slab, the calculator's 12×12 range is $864–1,728 (typical $1,296) and a 12×16 is $1,152–2,304 (typical $1,728); full stamped coverage on the same 12×16 averages $2,880. The widget above this guide lets you change size and material. For plain-concrete volume and cost down to the cubic yard, use SlabCalc's <a href='https://www.slabcalc.co/calculators/concrete-patio-cost-calculator'>concrete patio cost calculator</a>.
+For a plain poured slab, the calculator's 12×12 range is ${plain1212} (typical ${money(cvpTotal(12, 12, "plain-concrete").typical)}) and a 12×16 is ${plain1216} (typical ${money(cvpTotal(12, 16, "plain-concrete").typical)}); full stamped coverage on the same 12×16 averages $2,880. The widget above this guide lets you change size and material. For plain-concrete volume and cost down to the cubic yard, use SlabCalc's <a href='https://www.slabcalc.co/calculators/concrete-patio-cost-calculator'>concrete patio cost calculator</a>.
 
 <h3>What Is the Cheapest Material to Make a Patio?</h3>
 
@@ -1273,7 +1276,7 @@ ${htmlTable(
             ["Stamped, basic (one pattern, one color)", STAMPED_TIER.basic],
             ["Stamped, mid-range (border or two colors)", STAMPED_TIER.standard],
             ["Concrete pavers", INSTALLED["concrete-paver"]],
-          ] as [string, Range][]).map(([label, r]) => [label, perSqftRange(r), ...[100, 144, 192, 320].map((sf) => moneyRange(mulR(r, sf)))]),
+          ] as [string, Range][]).map(([label, r]) => [label, perSqftRange(r), ...[100, 144, 192, 320].map((sf) => exact(mulR(r, sf)))]),
         )}
 
 Installed U.S. national averages; the resurfacing row is a cement resurfacer over a sound slab, priced in our <a href='/materials/concrete-overlay'>concrete overlay guide</a>. Plain concrete is the cheapest new patio at every size, and a basic stamped slab costs about the same as concrete pavers per sq ft at the low end. For the paver side in detail, see <a href='/blog/patio/concrete-patio-vs-pavers'>concrete patio vs pavers</a>.`,
