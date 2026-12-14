@@ -391,7 +391,7 @@ export const drivewayArticles: Article[] = [
     sections: [
       {
         heading: "Concrete Overlay",
-        body: "A concrete micro-topping or overlay applied over an existing concrete or asphalt driveway costs $3–8 per sq ft. It bonds to the existing surface and can be stamped, stained, or textured. It works only on structurally sound bases — overlaying a cracked, heaving slab just delays the problem. Minimum overlay thickness is typically 1/4\"–3/8\" for durability under vehicle traffic; thinner applications chip and delaminate faster.",
+        body: "A concrete micro-topping or overlay applied over an existing concrete or asphalt driveway costs $3–8 per sq ft. It bonds to the existing surface and can be stamped, stained, or textured. It works only on structurally sound bases — overlaying a cracked, heaving slab just delays the problem. Minimum overlay thickness is typically 1/4\"–3/8\" for durability under vehicle traffic; thinner applications chip and delaminate faster. Overlay types, costs and lifespans are compared in our <a href='/materials/concrete-overlay'>concrete overlay guide</a>.",
         inspirationSlugs: ["poured-concrete-driveway"],
       },
       {

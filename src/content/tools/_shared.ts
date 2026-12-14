@@ -13,3 +13,9 @@ export const SLABCALC = {
 
 /** Internal link helper for HTML section bodies. */
 export const a = (href: string, text: string) => `<a href="${href}">${text}</a>`;
+
+/** Plain HTML table for section bodies (rendered with the prose-table styles). */
+export const htmlTable = (head: string[], rows: string[][]) =>
+  `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows
+    .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`)
+    .join("")}</tbody></table>`;

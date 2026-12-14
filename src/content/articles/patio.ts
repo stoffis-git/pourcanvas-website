@@ -1,12 +1,49 @@
 import type { Article } from "../types";
 import { CURRENT_YEAR } from "@/lib/year";
-import { moneyRange, perSqftRange } from "@/lib/format";
-import { INSTALLED, REMOVAL_PER_SQFT } from "@/lib/tools/data/paving";
+import { money, moneyRange, num, perSqftRange } from "@/lib/format";
+import { BASE_DEPTH_IN, BEDDING_SAND_IN, INSTALLED, REGION_LABELS, REGION_MULTIPLIER, REMOVAL_PER_SQFT, type AnyMaterial, type Range, type Region } from "@/lib/tools/data/paving";
 import { scoreMatrix } from "@/lib/tools/finishTables";
+import { calculateSvp, SVP_DEFAULT_INPUTS } from "@/lib/tools/stampedVsPavers";
+import {
+  LIFESPAN_YEARS,
+  PAVER_RELEVEL_PER_SQFT,
+  PAVER_RELEVEL_SHARE,
+  PAVER_RESAND_PER_SQFT,
+  PAVER_RESAND_YEARS,
+  STAMPED_CRACK_REPAIR_JOB,
+  STAMPED_CRACK_REPAIR_YEARS,
+  STAMPED_RESEAL_YEARS,
+  STAMPED_TIER,
+  type Climate,
+} from "@/lib/tools/data/lifetime";
+import { DECK_LIFESPAN, DECK_PRO } from "@/lib/tools/data/poolDeck";
+import { SLABCALC, a, htmlTable, pavingAt } from "../tools/_shared";
 
 const pavers = perSqftRange(INSTALLED["concrete-paver"]);
 const plain = perSqftRange(INSTALLED["plain-concrete"]);
 const removal = perSqftRange(REMOVAL_PER_SQFT.concrete);
+
+// --- concrete-patio-vs-pavers: every figure from data/paving.ts, data/lifetime.ts, data/poolDeck.ts via the tool engines ---
+const sumR = (...rs: Range[]): Range => rs.reduce((x, y) => ({ low: x.low + y.low, typical: x.typical + y.typical, high: x.high + y.high }), { low: 0, typical: 0, high: 0 });
+const mulR = (r: Range, f: number): Range => ({ low: r.low * f, typical: r.typical * f, high: r.high * f });
+const dec = (r: Range) => `$${num(r.low, 2)}–${num(r.high, 2)}`;
+const cvpTotal = (l: number, w: number, m: AnyMaterial, over: Parameters<typeof pavingAt>[0] = {}) =>
+  pavingAt({ length: l, width: w, ...over }).compare.find((c) => c.material === m)!.total;
+/** Upfront + upkeep for plain concrete (sealed or not) and concrete pavers over 10 or 20 years. */
+const cvpLife = (l: number, w: number, years: 10 | 20, climate: Climate) => {
+  const area = l * w;
+  const upfront = cvpTotal(l, w, "plain-concrete");
+  const cracks = mulR(STAMPED_CRACK_REPAIR_JOB, Math.floor(years / STAMPED_CRACK_REPAIR_YEARS[climate].value));
+  const seal = mulR(DECK_PRO.reseal, area * Math.floor(years / STAMPED_RESEAL_YEARS[climate].value));
+  const p = calculateSvp({ ...SVP_DEFAULT_INPUTS, length: l, width: w, years, climate }).pavers;
+  return { unsealed: sumR(upfront, cracks), sealed: sumR(upfront, cracks, seal), pavers: p.lifetime, paverUpfront: p.upfront };
+};
+const cvp1216 = { plain: cvpTotal(12, 16, "plain-concrete"), pav: cvpTotal(12, 16, "concrete-paver") };
+const cvp2020 = { plain: cvpTotal(20, 20, "plain-concrete"), pav: cvpTotal(20, 20, "concrete-paver") };
+const cvpFt20 = cvpLife(12, 16, 20, "freeze-thaw");
+const cvpBase = pavingAt({ length: 12, width: 16 });
+const cvpDrive = pavingAt({ length: 24, width: 20, use: "driveway" });
+const reseal = perSqftRange(DECK_PRO.reseal);
 
 export const patioArticles: Article[] = [
   {
@@ -303,84 +340,156 @@ Natural grey costs nothing extra. For plain concrete patio cost by size, use the
     toolWidget: {
       tool: "patio-cost-calculator",
       variant: "compare",
-      heading: "Price your patio both ways",
+      heading: "Price your patio in pavers and poured concrete",
+      defaults: { length: 12, width: 16 },
       compareMaterials: ["concrete-paver", "plain-concrete"],
     },
-    relatedTools: ["patio-cost-calculator", "paver-patio-cost-calculator", "paver-installation-cost-calculator", "stamped-concrete-vs-pavers-cost-calculator", "paver-calculator", "paver-base-calculator"],
+    relatedTools: ["patio-cost-calculator", "paver-patio-cost-calculator", "paver-installation-cost-calculator", "stamped-concrete-vs-pavers-cost-calculator", "paver-calculator", "paver-base-calculator", "paver-driveway-cost-calculator", "paver-walkway-cost-calculator"],
     pillar: "patio",
-    title: `Concrete Patio vs Pavers: Which Wins in ${CURRENT_YEAR}?`,
-    headline: "Concrete Patio vs Pavers: An Honest Comparison",
-    metaDescription:
-      `Concrete patio vs pavers: plain concrete costs ${plain}/sq ft installed, concrete pavers ${pavers}. A straight comparison to help you choose for your backyard.`,
-    targetKeywords: ["concrete patio vs pavers", "patio materials comparison", "pavers cost"],
+    title: `Concrete Patio vs Pavers (${CURRENT_YEAR}): ${plain} vs ${pavers}/Sq Ft, 20-Year Cost`,
+    headline: "Concrete Patio vs Pavers: Which Is Cheaper Over 20 Years?",
+    metaDescription: `Pavers vs concrete: a 12×16 patio costs ${moneyRange(cvp1216.plain)} poured vs ${moneyRange(cvp1216.pav)} in pavers; 20×20: ${moneyRange(cvp2020.plain)} vs ${moneyRange(cvp2020.pav)}. 20-year cost compared.`,
+    targetKeywords: ["concrete patio vs pavers", "pavers vs concrete", "paver patio vs concrete patio", "concrete vs pavers cost", "is it cheaper to pour concrete or pavers"],
     ogImage: "https://images.pourcanvas.com/patio-vs-pavers.jpg",
     publishedAt: "2026-03-27",
-    intro:
-      `Concrete patios cost $6–18 per sq ft installed depending on finish (plain ${plain}). Concrete paver patios run ${pavers} per sq ft. On a 400 sq ft patio at typical prices, plain concrete costs about $2,000 less — before you factor in repairs, maintenance, and longevity. Both materials are legitimate choices. This comparison tells you which is right given your budget, climate, and how much you care about long-term repairability. The same logic applies to concrete vs. paver driveways.`,
+    updatedAt: "2026-12-14",
+    intro: `As of ${CURRENT_YEAR}, a plain concrete patio costs ${plain} per sq ft installed and concrete pavers ${pavers}. A 12×16 patio runs about ${money(cvp1216.plain.typical)} poured versus ${money(cvp1216.pav.typical)} in pavers; a 20×20 runs ${money(cvp2020.plain.typical)} versus ${money(cvp2020.pav.typical)}. Price your own size in the <a href="/tools/patio-cost-calculator">patio cost calculator</a>.`,
     sections: [
       {
-        heading: "Cost: Concrete Wins",
-        body: `A poured concrete patio runs $6–18 per sq ft installed depending on finish. Concrete paver patios cost ${pavers} per sq ft. On a 400 sq ft patio at typical prices, plain concrete costs about $2,000 less. Concrete's lower cost is the single biggest reason most homeowners choose it. To price a paver patio at your exact size, use the <a href='/tools/paver-patio-cost-calculator'>paver patio cost calculator</a>; the <a href='/tools/paver-installation-cost-calculator'>paver installation cost calculator</a> splits that price into labor and materials, and the <a href='/tools/paver-calculator'>paver calculator</a> counts the pavers you need.`,
-        inspirationSlugs: ["poured-concrete-patio", "stamped-concrete-patio-grey"],
+        heading: "Concrete vs Pavers Cost per Square Foot",
+        body: `<p>Poured concrete is cheaper up front at every size. Installed U.S. national averages for a patio:</p>${htmlTable(
+          ["Material", "Per sq ft", "12×16 patio (192 sq ft)", "20×20 patio (400 sq ft)"],
+          (["plain-concrete", "exposed-aggregate", "concrete-paver", "clay-brick"] as AnyMaterial[]).map((m) => {
+            const r = pavingAt({ length: 12, width: 16 }).compare.find((c) => c.material === m)!;
+            return [r.label, perSqftRange(r.perSqft), moneyRange(r.total), moneyRange(cvpTotal(20, 20, m))];
+          }),
+        )}<p>Concrete pavers cost about ${money(cvp1216.pav.typical - cvp1216.plain.typical)} more than plain concrete on a 12×16 patio at typical prices. Count units with the <a href="/tools/paver-calculator">paver calculator</a>, price a paver patio in the <a href="/tools/paver-patio-cost-calculator">paver patio cost calculator</a>, or see the labor split in the <a href="/tools/paver-installation-cost-calculator">paver installation cost calculator</a>. For plain-slab cost down to the cubic yard, use SlabCalc's ${a(SLABCALC.patioCost, "concrete patio cost calculator")}. Weighing a patterned slab instead? The <a href="/tools/stamped-concrete-vs-pavers-cost-calculator">stamped concrete vs pavers cost calculator</a> prices that matchup.</p>`,
+        inspirationSlugs: ["poured-concrete-patio", "herringbone-brick-patio"],
       },
       {
-        heading: "Repairs: Pavers Win",
-        body: "This is where pavers pull ahead. A cracked concrete slab is difficult and expensive to repair invisibly — patches almost always show. A cracked paver can be lifted and replaced with a matching unit in an hour. If you're in a climate with hard freeze-thaw cycles, that repairability matters.",
+        heading: "Is It Cheaper to Pour Concrete or Lay Pavers? 10- and 20-Year Cost",
+        body: `<p>Upkeep closes part of the gap. A 12×16 patio in a freeze-thaw climate, typical prices, upfront plus upkeep:</p>${htmlTable(
+          ["Option", "Upfront", "After 10 years", "After 20 years"],
+          [
+            ["Plain concrete, unsealed", money(cvp1216.plain.typical), money(cvpLife(12, 16, 10, "freeze-thaw").unsealed.typical), money(cvpFt20.unsealed.typical)],
+            [`Plain concrete, resealed every ${STAMPED_RESEAL_YEARS["freeze-thaw"].value} years`, money(cvp1216.plain.typical), money(cvpLife(12, 16, 10, "freeze-thaw").sealed.typical), money(cvpFt20.sealed.typical)],
+            ["Concrete pavers", money(cvpFt20.paverUpfront.typical), money(cvpLife(12, 16, 10, "freeze-thaw").pavers.typical), money(cvpFt20.pavers.typical)],
+          ],
+        )}<p>What is counted: concrete gets a crack-repair visit (${moneyRange(STAMPED_CRACK_REPAIR_JOB)}) every ${STAMPED_CRACK_REPAIR_YEARS["freeze-thaw"].value} years, and the sealed case adds a pro clean and reseal at ${reseal} per sq ft. Pavers get polymeric joint sand every ${PAVER_RESAND_YEARS["freeze-thaw"].value} years (${dec(PAVER_RESAND_PER_SQFT)} per sq ft) and a lift-and-relevel of ${Math.round(PAVER_RELEVEL_SHARE["freeze-thaw"].value * 100)}% of the area every decade. The repair intervals are planning allowances, not published rates. According to PourCanvas, an unsealed concrete patio stays cheapest over 20 years; a concrete patio you pay a pro to reseal on schedule ends up costing more than pavers.</p>`,
       },
       {
-        heading: "Maintenance: Draw",
-        body: "Both require periodic maintenance. Concrete needs resealing every 2–3 years. Pavers need joint sand replenishment and occasional re-leveling of sunken units. Neither is maintenance-free — but neither requires significant ongoing expense if you stay on schedule.",
+        heading: "Pavers vs Concrete by Climate",
+        body: `<p>Cold winters shorten every upkeep interval. Twenty-year totals for a 12×16 patio, typical prices:</p>${htmlTable(
+          ["Climate", "Concrete reseal", "Paver joint sand", "Paver relevel", "Concrete (unsealed)", "Concrete (sealed)", "Pavers"],
+          (["mild", "freeze-thaw"] as Climate[]).map((c) => {
+            const r = cvpLife(12, 16, 20, c);
+            return [c === "mild" ? "Mild winters" : "Freeze-thaw", `every ${STAMPED_RESEAL_YEARS[c].value} yrs`, `every ${PAVER_RESAND_YEARS[c].value} yrs`, `${Math.round(PAVER_RELEVEL_SHARE[c].value * 100)}% per decade`, money(r.unsealed.typical), money(r.sealed.typical), money(r.pavers.typical)];
+          }),
+        )}<p>In freeze-thaw areas the paver advantage is repair, not price: frost heave lifts single units that can be reset (${dec(PAVER_RELEVEL_PER_SQFT)} per sq ft of affected area), while a heaved slab cracks. For the frost-proof base under pavers, see the <a href="/tools/paver-base-calculator">paver base calculator</a>.</p>`,
       },
       {
-        heading: "Appearance: Depends on Finish",
-        body: "Plain concrete looks plain. Stamped and colored concrete can look exceptional. Pavers naturally have variation and texture. Up close, high-quality pavers have a depth and authenticity that stamped concrete doesn't fully replicate — but from a normal outdoor viewing distance, the difference shrinks considerably. Weighing stamped concrete instead of plain? The <a href='/tools/stamped-concrete-vs-pavers-cost-calculator'>stamped concrete vs pavers cost calculator</a> prices that matchup at your size, including upkeep.",
-        inspirationSlugs: ["herringbone-brick-patio", "cobblestone-stamped-patio"],
+        heading: "Concrete vs Pavers Cost by Region",
+        body: `<p>Labor rates move both materials by the same factor. Typical 12×16 totals:</p>${htmlTable(
+          ["Region", "Price factor", "Plain concrete", "Concrete pavers"],
+          (Object.keys(REGION_LABELS) as Region[]).map((rg) => [REGION_LABELS[rg], `${num(REGION_MULTIPLIER[rg].value, 2)}×`, moneyRange(cvpTotal(12, 16, "plain-concrete", { region: rg })), moneyRange(cvpTotal(12, 16, "concrete-paver", { region: rg }))]),
+        )}<p>The calculator above applies the same factors when you change the region.</p>`,
       },
       {
-        heading: "Longevity",
-        body: "Both last 25–50 years with proper installation and maintenance. Concrete is more vulnerable to cracking from tree roots and soil movement. Pavers flex slightly and tend to handle ground movement better — individual units shift rather than the whole surface cracking.",
+        heading: "Pavers vs Concrete for a Patio, Driveway or Walkway",
+        body: `<p>Driveways cost more per sq ft than patios for both materials (deeper base, thicker slab). Installed totals for a common size of each:</p>${htmlTable(
+          ["Project", "Size", "Plain concrete", "Concrete pavers", "Paver premium (typical)"],
+          [
+            ["Patio", "12×16 ft", moneyRange(cvp1216.plain), moneyRange(cvp1216.pav), money(cvp1216.pav.typical - cvp1216.plain.typical)],
+            ["Walkway", "4×30 ft", moneyRange(cvpTotal(30, 4, "plain-concrete")), moneyRange(cvpTotal(30, 4, "concrete-paver")), money(cvpTotal(30, 4, "concrete-paver").typical - cvpTotal(30, 4, "plain-concrete").typical)],
+            ["Driveway", "20×24 ft", moneyRange(cvpTotal(24, 20, "plain-concrete", { use: "driveway" })), moneyRange(cvpTotal(24, 20, "concrete-paver", { use: "driveway" })), money(cvpTotal(24, 20, "concrete-paver", { use: "driveway" }).typical - cvpTotal(24, 20, "plain-concrete", { use: "driveway" }).typical)],
+          ],
+        )}<p>A paver driveway needs a ${BASE_DEPTH_IN.driveway.value} in compacted base (${num(cvpDrive.baseTons, 1)} tons of gravel for 20×24 ft). Price one in the <a href="/tools/paver-driveway-cost-calculator">paver driveway cost calculator</a> or the <a href="/tools/paver-walkway-cost-calculator">paver walkway cost calculator</a>; plain concrete driveway pricing is on SlabCalc's ${a(SLABCALC.driveCost, "concrete driveway cost calculator")}. For finish choices on a poured driveway, see the <a href="/blog/driveway/concrete-driveway-vs-asphalt">concrete vs asphalt driveway guide</a>.</p>`,
+        inspirationSlugs: ["modern-driveway-concrete", "cobblestone-driveway-border", "stamped-concrete-walkway-grey"],
       },
       {
-        heading: "The Bottom Line",
-        body: "Choose concrete if: you have a moderate budget, want a clean/modern look, and aren't in a severe freeze-thaw climate. Choose pavers if: you're willing to pay more upfront, want easy long-term repairability, or have an irregular space where the flexibility of individual units is an installation advantage.",
+        heading: "Repairs and Maintenance: Pavers vs Concrete",
+        body: `${htmlTable(
+          ["Task", "Poured concrete", "Concrete pavers"],
+          [
+            ["Routine upkeep", `Clean and reseal, ${reseal} per sq ft, every ${STAMPED_RESEAL_YEARS.mild.value}–${STAMPED_RESEAL_YEARS["freeze-thaw"].value} years if sealed`, `Polymeric joint sand, ${dec(PAVER_RESAND_PER_SQFT)} per sq ft, every ${PAVER_RESAND_YEARS["freeze-thaw"].value}–${PAVER_RESAND_YEARS.mild.value} years`],
+            ["Cracks or settling", `Crack fill or patch, ${moneyRange(STAMPED_CRACK_REPAIR_JOB)} per visit; the patch usually shows`, `Lift and relevel, ${dec(PAVER_RELEVEL_PER_SQFT)} per sq ft of affected area; the same units go back`],
+            ["Worn surface", `Resurface with an overlay, ${perSqftRange(DECK_PRO.resurfacer)} per sq ft`, "Replace single units"],
+          ],
+        )}<p>Pavers win on repairability: a cracked unit lifts out and a matching one drops in. A cracked slab can be filled but rarely invisibly. A worn but sound slab can take a <a href="/materials/concrete-overlay">concrete overlay</a> instead of a repour; see the <a href="/blog/patio/concrete-patio-crack-repair">crack repair guide</a> and the <a href="/blog/patio/concrete-patio-sealing">sealing guide</a>.</p>`,
       },
       {
-        heading: "Concrete vs. Pavers for a Driveway",
-        body: "The same comparison plays out on driveways, with one important difference: vehicle weight. Pavers on a driveway require a mechanically compacted base that costs more than the typical patio base preparation — improper base prep leads to uneven settling under vehicle load. Concrete driveways are less sensitive to base quality variations. In cold climates, paver driveways also require more aggressive joint sand replenishment because road salt, snowplow passes, and repeated freeze-thaw cycles disturb the joint material faster than on a sheltered patio. For driveways in northern climates, sealed concrete is often the more practical long-term choice even for homeowners who prefer pavers aesthetically. For a side-by-side price of a stamped concrete driveway and a paver driveway, including upkeep and break-even year, try the <a href='/tools/stamped-concrete-vs-pavers-cost-calculator'>pavers vs stamped concrete cost calculator</a>.",
-        inspirationSlugs: ["modern-driveway-concrete", "cobblestone-driveway-border"],
+        heading: "Do Pavers Last Longer Than Concrete?",
+        body: `${htmlTable(
+          ["Surface", "Typical life", "Range"],
+          [
+            ["Poured concrete slab", `${DECK_LIFESPAN.replace.typical} years`, `${DECK_LIFESPAN.replace.low}–${DECK_LIFESPAN.replace.high} years`],
+            ["Concrete pavers", `${LIFESPAN_YEARS.pavers.typical} years`, `${LIFESPAN_YEARS.pavers.low}–${LIFESPAN_YEARS.pavers.high} years`],
+            ["Stamped concrete", `${LIFESPAN_YEARS.stamped.typical} years`, `${LIFESPAN_YEARS.stamped.low}–${LIFESPAN_YEARS.stamped.high} years`],
+          ],
+        )}<p>Pavers outlast a slab on average because damage stays local: a heaved or cracked unit gets reset instead of ending the surface. Both last decades when the base is right. More on paver formats and styles: <a href="/materials/concrete-pavers">concrete pavers</a>.</p>`,
       },
       {
-        heading: "Concrete vs. Pavers for a Walkway",
-        body: "For front walkways, the pavers-vs-concrete decision is more evenly balanced than for patios. Natural stone or clay brick pavers on a walkway ($20–35/sq ft) have a texture and authenticity that reads well at close range — important because walkways are the surface visitors interact with most closely. Stamped concrete replicates the look convincingly from 5+ feet away. For a primary front entry on a higher-value home, real stone or brick pavers on the walkway can be a worthwhile premium. For most residential applications, stamped concrete is the stronger value — indistinguishable from the street and lower long-term maintenance than jointed pavers in cold climates. To compare the two at your walkway size, use the <a href='/tools/stamped-concrete-vs-pavers-cost-calculator'>stamped concrete vs pavers cost calculator</a>.",
-        inspirationSlugs: ["stamped-concrete-walkway-grey"],
+        heading: "Can You Lay Pavers on Dirt? Base Requirements",
+        body: `<p>No. Pavers laid on bare soil sink and shift. They need a compacted gravel base and a sand setting bed (ICPI):</p>${htmlTable(
+          ["Layer", "Patio or walkway", "Driveway", "12×16 patio quantity"],
+          [
+            ["Compacted gravel base", `${BASE_DEPTH_IN.patio.value} in`, `${BASE_DEPTH_IN.driveway.value} in`, `${num(cvpBase.baseTons, 1)} tons`],
+            ["Bedding sand", `${BEDDING_SAND_IN.value} in`, `${BEDDING_SAND_IN.value} in`, `${num(cvpBase.sandTons, 1)} tons`],
+            ["Clay or wet soil", `+${BASE_DEPTH_IN.poorSoilExtra.value} in base`, `+${BASE_DEPTH_IN.poorSoilExtra.value} in base`, "—"],
+            ["Edge restraint", "All open edges", "All open edges", `${num(cvpBase.edgeLF)} ft`],
+          ],
+        )}<p>A poured slab also needs a compacted sub-base, but it bridges small soft spots that would sink individual pavers. Size your base with the <a href="/tools/paver-base-calculator">paver base calculator</a> and the <a href="/tools/paver-sand-calculator">paver sand calculator</a>.</p>`,
       },
       {
-        heading: "Concrete Maintenance Over Time: 10-Year Timeline",
-        body: "Year 1: seal new concrete after 60-day cure. Years 2–3: inspect surface; reseal stamped or colored finishes if water no longer beads on the surface. Years 4–5: fill any hairline cracks with polyurethane filler before winter if in a freeze-thaw climate. Years 6–10: the patio, driveway, and walkway continue to require periodic sealing; properly maintained surfaces should show minimal deterioration. Year 10+: some surface wear and minor cracking is normal; a resurfacing overlay ($3–8/sq ft) can refresh a cosmetically worn but structurally sound slab and extend its life another 10–15 years for a fraction of the cost of full replacement. The 10-year maintenance cycle for concrete is simpler than most homeowners expect — the single most impactful habit is consistent sealing every 2–3 years.",
+        heading: "Which Should You Choose? Verdict by Situation",
+        body: `${htmlTable(
+          ["Your situation", "Better choice", "Why"],
+          [
+            ["Lowest upfront cost", "Plain concrete", `${plain} vs ${pavers} per sq ft`],
+            ["Freeze-thaw winters, tree roots or moving soil", "Pavers", "Single units reset; a slab cracks"],
+            ["Clean, modern look", "Concrete", "Broom, salt or scored finishes; see our concrete patio ideas"],
+            ["Pattern, color variety, curves", "Pavers", "Hundreds of shapes and colors; easy curved edges"],
+            ["DIY on a budget", "Pavers", "No pour-day deadline; work in sections"],
+            ["Patterned look for less than pavers", "Stamped concrete", "Compare in the stamped vs pavers calculator"],
+          ],
+        )}<p>Browse looks in our <a href="/blog/patio/concrete-patio-ideas">concrete patio ideas on a budget</a> or check finish trade-offs in the <a href="/tools/concrete-finish-selector">concrete finish selector</a>.</p>`,
+        inspirationSlugs: ["stamped-concrete-patio-grey", "cobblestone-stamped-patio"],
       },
       {
-        heading: "Drainage and Grading: What Determines Long-Term Performance",
-        body: "The surface material is less important to the long-term performance of any hardscape than the drainage and grading beneath it. Concrete poured over poorly compacted subgrade, on expansive soil, or without adequate drainage breaks and heaves regardless of quality. The minimum requirements for a durable concrete surface: a 4-inch compacted gravel sub-base, proper slope (1/8\" per foot minimum away from the house foundation), and control joints every 8–12 feet to manage shrinkage cracking. Pavers are slightly more forgiving of poor drainage since individual units can be re-leveled, but they still require a proper base for long-term stability. When getting quotes for any concrete surface — patio, driveway, or walkway — ask specifically about sub-base preparation and drainage planning.",
-      },
-      {
-        heading: "Warranties on Concrete Patio Work",
-        body: "Most reputable concrete contractors offer a 1-year warranty on residential patio work — covering installation defects like significant cracking or surface delamination within 12 months of the pour. A few offer longer terms (2–5 years) for stamped and decorative work. What warranties typically don't cover: surface crazing or minor hairline cracking (considered normal concrete behavior), color fading from sealer neglect, or damage from impact or chemical exposure. Ask for the warranty terms in writing before signing a contract. A contractor who refuses to offer any written warranty is a red flag — most professionals in this trade stand behind their work. Compare warranty terms alongside price when evaluating quotes: a 2-year warranty from a slightly more expensive contractor may be the better overall value if the base price difference is modest.",
+        heading: "Key Takeaways",
+        body: `<ul><li>Plain concrete costs ${plain} per sq ft installed; concrete pavers ${pavers}.</li><li>A 12×16 patio: ${moneyRange(cvp1216.plain)} poured vs ${moneyRange(cvp1216.pav)} in pavers. A 20×20: ${moneyRange(cvp2020.plain)} vs ${moneyRange(cvp2020.pav)}.</li><li>Over 20 years in a freeze-thaw climate, unsealed concrete still costs less (${money(cvpFt20.unsealed.typical)} vs ${money(cvpFt20.pavers.typical)}); pro-sealed concrete costs more (${money(cvpFt20.sealed.typical)}).</li><li>Pavers last ${LIFESPAN_YEARS.pavers.low}–${LIFESPAN_YEARS.pavers.high} years and repair invisibly; never lay them on bare dirt.</li></ul>`,
       },
     ],
-    relatedSlugs: ["stamped-concrete-ideas", "concrete-patio-cost"],
-    relatedMaterials: ["concrete-pavers", "flagstone"],
+    relatedSlugs: ["concrete-patio-ideas", "concrete-patio-cost", "small-patio-ideas"],
+    relatedMaterials: ["concrete-pavers", "flagstone", "concrete-overlay"],
     faqs: [
       {
-        question: "Is concrete or pavers cheaper for a patio?",
-        answer: `Plain concrete is cheaper. A poured concrete patio runs $6–18 per sq ft depending on finish; concrete paver patios cost ${pavers} per sq ft. On a 400 sq ft patio at typical prices, plain concrete costs about $2,000 less.`,
+        question: "Is it cheaper to pour concrete or pavers?",
+        answer: `Pouring concrete is cheaper. Plain concrete costs ${plain} per sq ft installed and concrete pavers ${pavers}. On a 12×16 patio that is about ${money(cvp1216.plain.typical)} versus ${money(cvp1216.pav.typical)} at typical prices.`,
       },
       {
-        question: "How long do concrete patios last compared to pavers?",
-        answer: "Both last 25–50 years with proper installation and maintenance. Concrete is more vulnerable to cracking from soil movement and freeze-thaw cycles, and patches are difficult to make invisible. Pavers handle ground movement better since individual units shift rather than the whole surface cracking — and a damaged paver can be replaced in an hour.",
+        question: "How much would a 20x20 paver patio cost?",
+        answer: `A 20×20 (400 sq ft) concrete paver patio costs ${moneyRange(cvp2020.pav)} installed, about ${money(cvp2020.pav.typical)} at typical prices. The same patio in plain poured concrete runs ${moneyRange(cvp2020.plain)}.`,
       },
       {
-        question: "Which is easier to repair: a concrete or paver patio?",
-        answer: "Pavers are far easier to repair. A cracked paver can be lifted and replaced with a matching unit at minimal cost. A cracked concrete slab requires cutting, removal, and re-pouring a section — and the patch almost always shows due to color variation between old and new concrete. In freeze-thaw climates, this repairability advantage makes pavers worth the higher upfront cost for some homeowners.",
+        question: "Can I just lay pavers on dirt?",
+        answer: `No. Pavers need a compacted gravel base of at least ${BASE_DEPTH_IN.patio.value} inches for a patio (${BASE_DEPTH_IN.driveway.value} for a driveway) plus a ${BEDDING_SAND_IN.value} inch sand bed. On bare soil they sink, shift and grow weeds within a season or two.`,
+      },
+      {
+        question: "Are pavers worth it over concrete?",
+        answer: `According to PourCanvas, pavers are worth the premium when repairability matters: freeze-thaw winters, tree roots or moving soil. Over 20 years a 12×16 paver patio costs about ${money(cvpFt20.pavers.typical)} with upkeep, versus ${money(cvpFt20.unsealed.typical)} for unsealed concrete and ${money(cvpFt20.sealed.typical)} for concrete resealed by a pro.`,
+      },
+      {
+        question: "Do pavers last longer than concrete?",
+        answer: `Usually. Concrete pavers last ${LIFESPAN_YEARS.pavers.low}–${LIFESPAN_YEARS.pavers.high} years (typical ${LIFESPAN_YEARS.pavers.typical}); a poured slab ${DECK_LIFESPAN.replace.low}–${DECK_LIFESPAN.replace.high} years (typical ${DECK_LIFESPAN.replace.typical}). Damaged pavers are reset one by one, while a badly cracked slab has to be replaced.`,
+      },
+      {
+        question: "Is a paver driveway more expensive than concrete?",
+        answer: `Yes. A 20×24 driveway costs about ${money(cvpTotal(24, 20, "plain-concrete", { use: "driveway" }).typical)} in plain concrete versus ${money(cvpTotal(24, 20, "concrete-paver", { use: "driveway" }).typical)} in concrete pavers at typical prices, because both need a deeper base than a patio.`,
+      },
+      {
+        question: "Is stamped concrete cheaper than pavers?",
+        answer: "Often, but it depends on the design tier and how long you keep it. The stamped concrete vs pavers cost calculator compares both at your size, including resealing, joint sand and the break-even year.",
       },
     ],
   },
@@ -405,7 +514,7 @@ Natural grey costs nothing extra. For plain concrete patio cost by size, use the
       },
       {
         heading: "Eliminate Borders",
-        body: "A decorative border adds visual weight and effectively shrinks the usable area. On a small patio, skip the border — or use a very thin, same-color score line instead. Let the slab read as one continuous surface. Skipping the border also saves $1–3 per sq ft on stamping labor.",
+        body: "A decorative border adds visual weight and effectively shrinks the usable area. On a small patio, skip the border — or use a very thin, same-color score line instead. Let the slab read as one continuous surface. Skipping the border also saves $1–3 per sq ft on stamping labor. More low-cost finishes, priced by patio size, are in our <a href='/blog/patio/concrete-patio-ideas'>concrete patio ideas on a budget</a>.",
       },
       {
         heading: "Extend Into the Lawn",
@@ -543,7 +652,7 @@ Natural grey costs nothing extra. For plain concrete patio cost by size, use the
     sections: [
       {
         heading: "What Resurfacing Actually Is",
-        body: "Concrete resurfacing means applying a thin overlay (typically 1/4\"–3/8\") of a polymer-modified concrete mix over your existing slab. The overlay bonds to the existing surface and can be stamped, textured, or stained to look like new concrete.",
+        body: "Concrete resurfacing means applying a thin overlay (typically 1/4\"–3/8\") of a polymer-modified concrete mix over your existing slab. The overlay bonds to the existing surface and can be stamped, textured, or stained to look like new concrete. Our <a href='/materials/concrete-overlay'>concrete overlay guide</a> compares the overlay types by cost per sq ft and lifespan.",
       },
       {
         heading: "When Resurfacing Works",
@@ -1101,7 +1210,7 @@ All patterns require a structurally sound 4-inch slab on a compacted gravel base
     ogImage: "https://images.pourcanvas.com/backyard-concrete-patio-stamped-border-fire-pit.jpg",
     ogImageAlt: "Backyard concrete patio with a broom-finish field, stamped slate border and a round fire pit",
     publishedAt: "2026-05-25",
-    updatedAt: "2026-12-03",
+    updatedAt: "2026-12-14",
     intro:
       "Concrete patios range from $6 per sq ft for a basic broom finish to $20 per sq ft for multi-color stamped stone — and the right choice depends on your budget, style, and how you use the space. On a budget, a 12×16 broom-finish slab runs about $1,152–1,920, and staining an existing slab costs as little as $192–768. This guide covers 45+ real installations organized by finish type: stamped, modern scored, exposed aggregate, budget broom and salt finish, stained, pool deck, and small-patio layouts. Each section includes cost ranges, material notes, and contractor considerations so you can narrow down before requesting quotes.",
     sections: [
@@ -1151,7 +1260,23 @@ For a plain poured slab, the calculator's 12×12 range is $864–1,728 (typical 
 
 <h3>What Is the Cheapest Material to Make a Patio?</h3>
 
-Compacted gravel is the cheapest patio material. At the 4-inch depth used in our paver-base calculations, a 12×12 gravel patio needs about 3 tons of crushed stone, roughly $115–295 delivered at $20–45 per ton plus $50–150 delivery. Poured broom-finish concrete is the cheapest hard surface at $6–10 per sq ft installed, and it lasts decades longer than loose stone. If you already have a slab, staining it ($1–4 per sq ft) beats replacing it. For a side-by-side of pavers and poured concrete, see <a href='/blog/patio/concrete-patio-vs-pavers'>concrete patio vs pavers</a>, or use the <a href='/tools/paver-patio-cost-calculator'>paver patio cost calculator</a> for the DIY route. Small footprints cut cost fastest, so also see these <a href='/blog/patio/small-patio-ideas'>small patio ideas</a>.`,
+Compacted gravel is the cheapest patio material. At the 4-inch depth used in our paver-base calculations, a 12×12 gravel patio needs about 3 tons of crushed stone, roughly $115–295 delivered at $20–45 per ton plus $50–150 delivery. Poured broom-finish concrete is the cheapest hard surface at $6–10 per sq ft installed, and it lasts decades longer than loose stone. If you already have a slab, staining it ($1–4 per sq ft) beats replacing it. For a side-by-side of pavers and poured concrete, see <a href='/blog/patio/concrete-patio-vs-pavers'>concrete patio vs pavers</a>, or use the <a href='/tools/paver-patio-cost-calculator'>paver patio cost calculator</a> for the DIY route. Small footprints cut cost fastest, so also see these <a href='/blog/patio/small-patio-ideas'>small patio ideas</a>.
+
+<h3>Concrete Patio Budget Tiers by Size</h3>
+
+${htmlTable(
+          ["Budget tier", "Per sq ft", "10×10", "12×12", "12×16", "16×20"],
+          ([
+            ["Resurface an existing slab", DECK_PRO.resurfacer],
+            ["Plain broom-finish concrete", INSTALLED["plain-concrete"]],
+            ["Exposed aggregate", INSTALLED["exposed-aggregate"]],
+            ["Stamped, basic (one pattern, one color)", STAMPED_TIER.basic],
+            ["Stamped, mid-range (border or two colors)", STAMPED_TIER.standard],
+            ["Concrete pavers", INSTALLED["concrete-paver"]],
+          ] as [string, Range][]).map(([label, r]) => [label, perSqftRange(r), ...[100, 144, 192, 320].map((sf) => moneyRange(mulR(r, sf)))]),
+        )}
+
+Installed U.S. national averages; the resurfacing row is a cement resurfacer over a sound slab, priced in our <a href='/materials/concrete-overlay'>concrete overlay guide</a>. Plain concrete is the cheapest new patio at every size, and a basic stamped slab costs about the same as concrete pavers per sq ft at the low end. For the paver side in detail, see <a href='/blog/patio/concrete-patio-vs-pavers'>concrete patio vs pavers</a>.`,
         inspirationSlugs: ["warm-tan-broom-finish-patio", "salt-finish-concrete-patio", "charcoal-salt-finish-patio", "poured-concrete-patio"],
       },
       {
@@ -1250,7 +1375,7 @@ All costs are per square foot installed in 2026 and assume standard site conditi
     sections: [
       {
         heading: "Acid Stain: Natural, Mottled Color",
-        body: "Acid stains react chemically with cured concrete to produce translucent, variegated color that penetrates the surface rather than sitting on top. No two applications look identical — the final result depends on the concrete's composition, age, porosity, and finishing texture. The most popular patio colors in acid stain are cola brown, desert amber, blue-grey, and verdigris green — all earth-derived tones that emerge from metallic salt reactions with calcium hydroxide in the slab. Cost runs $3-7/sq ft on existing concrete including stain, neutralization, and sealer application. The mottled, organic aesthetic suits Mediterranean, rustic, and transitional homes particularly well. Acid stain is the most artistic concrete color method available: you control the general direction but the concrete itself determines the final character. Heavily troweled areas absorb less stain and read lighter; broom-finished areas accept more and go deeper. This variation is a feature, not a flaw — it's what makes acid-stained concrete look like stone rather than paint. The same methods work on paths; see <a href='/blog/walkway/stained-concrete-walkway-ideas'>stained concrete walkway ideas</a>.",
+        body: "Acid stains react chemically with cured concrete to produce translucent, variegated color that penetrates the surface rather than sitting on top. No two applications look identical — the final result depends on the concrete's composition, age, porosity, and finishing texture. The most popular patio colors in acid stain are cola brown, desert amber, blue-grey, and verdigris green — all earth-derived tones that emerge from metallic salt reactions with calcium hydroxide in the slab. Cost runs $3-7/sq ft on existing concrete including stain, neutralization, and sealer application. The mottled, organic aesthetic suits Mediterranean, rustic, and transitional homes particularly well. Acid stain is the most artistic concrete color method available: you control the general direction but the concrete itself determines the final character. Heavily troweled areas absorb less stain and read lighter; broom-finished areas accept more and go deeper. This variation is a feature, not a flaw — it's what makes acid-stained concrete look like stone rather than paint. The same methods work on paths; see <a href='/blog/walkway/stained-concrete-walkway-ideas'>stained concrete walkway ideas</a>. For other cheap ways to upgrade a slab, see these <a href='/blog/patio/concrete-patio-ideas'>concrete patio ideas on a budget</a>.",
         inspirationSlugs: ["acid-stained-concrete-patio"],
       },
       {
@@ -1419,7 +1544,7 @@ All costs are per square foot installed in 2026 and assume standard site conditi
     sections: [
       {
         heading: "Resurfacing vs Full Replacement: When Each Makes Sense",
-        body: "Resurfacing works when the existing slab is structurally sound — no major cracks running through the full depth, no heaving or settling that has shifted sections more than 1/4 inch relative to each other, and no active drainage problems causing ongoing damage. Cosmetic issues — surface spalling, discoloration, worn sealer, minor surface cracks under 1/8 inch — are all candidates for resurfacing. Full replacement is the right call when: cracks extend through the slab depth, sections have heaved or settled creating trip hazards, the sub-base has failed (evidenced by rocking or hollow-sounding sections), or tree roots have lifted portions of the slab. A contractor can assess slab condition in 15 minutes — the cost of a site visit ($0–150) is worth it before committing to a resurfacing method that won't hold on a compromised base.",
+        body: "Resurfacing works when the existing slab is structurally sound — no major cracks running through the full depth, no heaving or settling that has shifted sections more than 1/4 inch relative to each other, and no active drainage problems causing ongoing damage. Cosmetic issues — surface spalling, discoloration, worn sealer, minor surface cracks under 1/8 inch — are all candidates for resurfacing. Full replacement is the right call when: cracks extend through the slab depth, sections have heaved or settled creating trip hazards, the sub-base has failed (evidenced by rocking or hollow-sounding sections), or tree roots have lifted portions of the slab. A contractor can assess slab condition in 15 minutes — the cost of a site visit ($0–150) is worth it before committing to a resurfacing method that won't hold on a compromised base. For how each overlay type is applied and why overlays fail, see our <a href='/materials/concrete-overlay'>concrete overlay guide</a>.",
       },
       {
         heading: "Microtopping and Skim Coat ($3–6/sq ft)",
@@ -1584,7 +1709,7 @@ All costs are per square foot installed in 2026 and assume standard site conditi
       },
       {
         heading: "Cool Deck vs Kool Deck vs Light Concrete Compared",
-        body: `<table><thead><tr><th>Factor</th><th>Kool Deck (Mortex)</th><th>Generic cool deck coating</th><th>Light-colored concrete</th></tr></thead><tbody><tr><td>What it is</td><td>Cement topping, max 1/8 in thick</td><td>Spray-applied textured overlay</td><td>The slab itself, no topping</td></tr><tr><td>When applied</td><td>On fresh concrete, same day as the pour</td><td>New or existing concrete</td><td>At the pour</td></tr><tr><td>Texture</td><td>Knock-down splash, about 40% smooth / 60% voids</td><td>"Orange peel" spray texture</td><td>Broom, salt or exposed aggregate</td></tr><tr><td>Why it's cooler</td><td>Light color (manufacturer claim)</td><td>Light color plus texture</td><td>Light cement and pigment</td></tr><tr><td>Grip</td><td>Non-skid texture (manufacturer claim)</td><td>Textured; grit can go in the sealer</td><td>Depends on the finish</td></tr></tbody></table><p>Sources: <a href="https://mortex.com/pdf/KoolDeckInstructions.pdf" rel="nofollow noopener">Mortex</a>, <a href="https://www.concretenetwork.com/concrete/pool_decks/heat-and-slip-resistance-comparison.html" rel="nofollow noopener">Concrete Network</a>. The Concrete Network page promotes a coating brand, so treat its comfort claims as industry claims too.</p>`,
+        body: `<table><thead><tr><th>Factor</th><th>Kool Deck (Mortex)</th><th>Generic cool deck coating</th><th>Light-colored concrete</th></tr></thead><tbody><tr><td>What it is</td><td>Cement topping, max 1/8 in thick</td><td>Spray-applied textured overlay</td><td>The slab itself, no topping</td></tr><tr><td>When applied</td><td>On fresh concrete, same day as the pour</td><td>New or existing concrete</td><td>At the pour</td></tr><tr><td>Texture</td><td>Knock-down splash, about 40% smooth / 60% voids</td><td>"Orange peel" spray texture</td><td>Broom, salt or exposed aggregate</td></tr><tr><td>Why it's cooler</td><td>Light color (manufacturer claim)</td><td>Light color plus texture</td><td>Light cement and pigment</td></tr><tr><td>Grip</td><td>Non-skid texture (manufacturer claim)</td><td>Textured; grit can go in the sealer</td><td>Depends on the finish</td></tr></tbody></table><p>Sources: <a href="https://mortex.com/pdf/KoolDeckInstructions.pdf" rel="nofollow noopener">Mortex</a>, <a href="https://www.concretenetwork.com/concrete/pool_decks/heat-and-slip-resistance-comparison.html" rel="nofollow noopener">Concrete Network</a>. The Concrete Network page promotes a coating brand, so treat its comfort claims as industry claims too.</p><p>A generic cool deck coating is one of several overlay types; our <a href="/materials/concrete-overlay">concrete overlay guide</a> compares it with resurfacers and stamped overlays.</p>`,
       },
       {
         heading: "How Much Cooler Is a Cool Deck?",

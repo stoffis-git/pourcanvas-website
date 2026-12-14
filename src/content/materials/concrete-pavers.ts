@@ -1,11 +1,13 @@
 import type { MaterialPage } from "../types";
 import { moneyRange, perSqftRange } from "@/lib/format";
 import { INSTALLED } from "@/lib/tools/data/paving";
+import { LIFESPAN_YEARS } from "@/lib/tools/data/lifetime";
 
 const pav = INSTALLED["concrete-paver"];
 const PAV = perSqftRange(pav);
 const PLAIN = perSqftRange(INSTALLED["plain-concrete"]);
 const STAMPED = perSqftRange(INSTALLED["stamped-concrete"]);
+const LIFE = LIFESPAN_YEARS.pavers;
 const PAV300 = moneyRange({ low: pav.low * 300, typical: pav.typical * 300, high: pav.high * 300 });
 
 export const concretePagersPage: MaterialPage = {
@@ -16,15 +18,16 @@ export const concretePagersPage: MaterialPage = {
     heading: "How many pavers does your project need?",
   },
   relatedTools: ["paver-calculator", "paver-patio-cost-calculator", "paver-installation-cost-calculator", "paver-base-calculator", "paver-sand-calculator", "polymeric-sand-calculator"],
-  title: "Concrete Pavers vs Poured Concrete: Cost and Styles",
+  title: "Concrete Pavers: Cost, Styles & Lifespan",
   headline: "Concrete Pavers",
   summary:
     "Concrete pavers are individual units laid in a pattern — not poured concrete. Higher upfront cost than a poured slab, but easier to repair and available in hundreds of colors and shapes.",
   metaDescription:
-    `Concrete pavers cost about ${PAV}/sq ft installed, more than a plain poured slab, but single units replace in minutes. Styles, costs and when pavers pay off.`,
-  targetKeywords: ["concrete pavers", "paver patio", "concrete pavers vs poured concrete"],
+    `Concrete pavers cost about ${PAV}/sq ft installed and last ${LIFE.low}–${LIFE.high} years. Brick, large-format and tumbled styles, upkeep, and why single units replace in minutes.`,
+  targetKeywords: ["concrete pavers", "concrete paver cost", "concrete paver styles", "paver patio"],
   ogImage: "https://images.pourcanvas.com/patio-vs-pavers.jpg",
   publishedAt: "2025-06-15",
+  updatedAt: "2026-12-14",
   intro:
     `Concrete pavers cost about ${PAV} per sq ft installed (typical about $${pav.typical}) — more than a plain poured slab at ${PLAIN} — but they offer one advantage no poured slab can match: a cracked or damaged unit lifts out and replaces in minutes. They're factory-made individual blocks laid over a compacted base, available in hundreds of colors, shapes, and patterns.`,
   sections: [
@@ -38,7 +41,7 @@ export const concretePagersPage: MaterialPage = {
     },
     {
       heading: "Cost",
-      body: `Concrete paver installation runs about ${PAV} per sq ft, compared to ${PLAIN} for plain poured concrete and ${STAMPED} for stamped. The cost breakdown: materials ($3–8/sq ft for the pavers themselves), base preparation (gravel, sand), installation labor, and edging restraints. On a 300 sq ft patio, budget about ${PAV300} installed. The higher upfront cost versus a plain slab is the primary reason most homeowners choose poured concrete — but the repair advantage can offset this over time. Price your own size with the <a href="/tools/paver-patio-cost-calculator">paver patio cost calculator</a>, or see the labor and materials split in the <a href="/tools/paver-installation-cost-calculator">paver installation cost calculator</a>.`,
+      body: `Concrete paver installation runs about ${PAV} per sq ft, compared to ${PLAIN} for plain poured concrete and ${STAMPED} for stamped. The cost breakdown: materials ($3–8/sq ft for the pavers themselves), base preparation (gravel, sand), installation labor, and edging restraints. On a 300 sq ft patio, budget about ${PAV300} installed. The higher upfront cost versus a plain slab is the primary reason most homeowners choose poured concrete — but the repair advantage can offset this over time. For a side-by-side of <a href="/blog/patio/concrete-patio-vs-pavers">pavers vs concrete</a> over 10 and 20 years, see our comparison. Price your own size with the <a href="/tools/paver-patio-cost-calculator">paver patio cost calculator</a>, or see the labor and materials split in the <a href="/tools/paver-installation-cost-calculator">paver installation cost calculator</a>.`,
     },
     {
       heading: "The Repair Advantage",
@@ -46,7 +49,7 @@ export const concretePagersPage: MaterialPage = {
     },
     {
       heading: "Maintenance",
-      body: "Pavers require two maintenance tasks: joint sand replenishment and occasional re-leveling of sunken units. Polymeric joint sand typically lasts 3–5 years before it needs refreshing — some areas require it more frequently due to heavy rain or foot traffic. Individual pavers that sink (due to base compaction or tree roots) can be lifted and re-set. A penetrating paver sealer applied every 2–3 years deepens the color and reduces staining.",
+      body: `Pavers require two maintenance tasks: joint sand replenishment and occasional re-leveling of sunken units. Polymeric joint sand typically lasts 3–5 years before it needs refreshing — some areas require it more frequently due to heavy rain or foot traffic. Individual pavers that sink (due to base compaction or tree roots) can be lifted and re-set. A penetrating paver sealer applied every 2–3 years deepens the color and reduces staining. With that upkeep, concrete pavers last ${LIFE.low}–${LIFE.high} years (typical ${LIFE.typical}).`,
     },
     {
       heading: "When Pavers Are the Right Call",

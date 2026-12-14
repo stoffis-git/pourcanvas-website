@@ -87,3 +87,14 @@ Data: `_planning/ctr-push-2026-12/data/` (GSC L28 2026-11-05..12-02, bot queries
 | /blog/patio/stamped-concrete-patterns | 0 clicks on ~1k impr at pos 28–58, and the title promised "30+ designs" while the page covers 6 families | Stamped Concrete Patterns: 30+ Designs With Photos | Stamped Concrete Patterns: Photos, Colors and Costs ($12–20/sq ft). Intro is answer-first; the "30+" claim is removed |
 | /inspiration/stamped-concrete-driveway-cobblestone | 0 clicks on 286 impr at pos 4–18 | Cobblestone Stamped Concrete Driveway Inspiration | Cobblestone Stamped Concrete Driveway: Colors, Cost & Photos. Meta adds $12–20 vs $25–50 (figures already on the page) |
 | /blog/patio/patio-color-ideas, /blog/patio/best-concrete-finish-pool-deck, /blog/walkway/flagstone-vs-concrete-walkway, /materials/broom-finish, /materials/colored-concrete, /materials/exposed-aggregate | No snippet problem found (positions 20–70, or the head query already front-loaded) | unchanged | Title, meta, H1 and intro unchanged; appended sections and FAQs only |
+
+## 2026-12-14: Rank push batch 2 (plan rows 3, 4a, 5), no FROZEN pages touched
+
+Data: `_planning/rank-push-2026-12/plan.md` (GSC L28 to 2026-12-01). None of these pages is FROZEN in `url-inventory.csv`; logged for the ~2026-12-29 and ~2027-01-26 re-checks. URLs unchanged.
+
+| Page | Evidence | Before (title) | After (title) |
+|---|---|---|---|
+| /blog/patio/concrete-patio-vs-pavers | Cluster 328 impr @53.7, split with /materials/concrete-pavers; 0 tables | Concrete Patio vs Pavers: Which Wins in YEAR? | Concrete Patio vs Pavers (YEAR): $6–12 vs $8–22/Sq Ft, 20-Year Cost. Rebuilt: 11 H2s, 9 tables, FAQ 7 |
+| /materials/concrete-pavers | Title "Concrete Pavers vs Poured Concrete" cannibalized "pavers vs concrete" (59 @43.6) | Concrete Pavers vs Poured Concrete: Cost and Styles | Concrete Pavers: Cost, Styles & Lifespan; contextual "pavers vs concrete" link to the blog |
+| /materials/concrete-overlay | "concrete overlay" 255 @58.2; 938 words, 0 tables | Concrete Overlay: Cost, How It Works, When to Use It | Concrete Overlay (YEAR): Types, Cost per Sq Ft & Lifespan. 11 H2s, 9 tables, figures from data/poolDeck.ts |
+| /blog/patio/concrete-patio-ideas | "concrete patio ideas on a budget" 101 @20.1 | unchanged | Budget tier table (6 tiers × 4 sizes) appended to the budget H2 |
