@@ -1,0 +1,128 @@
+{
+ "endpoint": "/v3/serp/google/organic/live/advanced",
+ "location_code": 2840,
+ "language_code": "en",
+ "depth": 10,
+ "pulled": "2026-12-15",
+ "note": "AI-optimized response subset returned by the DataForSEO MCP (noAiMode=false); image-pack thumbnails and product listings trimmed to titles/URLs/prices.",
+ "keyword": "stamped concrete patterns",
+ "task_id": "12150220-2467-0139-0000-5abf289d3f9c",
+ "features": [
+  "images (rank 1)",
+  "people_also_ask",
+  "popular_products"
+ ],
+ "image_pack_domains": [
+  "patrickbreenstampedconcrete.com",
+  "brickform.com",
+  "denverconcretecompany.net",
+  "facebook.com",
+  "biondocement.com",
+  "concreteimpressionsmi.com",
+  "concreteconstructionsupply.com",
+  "billscustomconcrete.com",
+  "aparnarmc.com",
+  "artisanconcreteandstamping.com",
+  "concretenetwork.com/concrete-patio/stamped-patterns.html",
+  "chubbconcrete.com",
+  "chattanoogaconcreteco.com",
+  "stampedconcretespecialistsinc.com",
+  "h3outdoordesign.com",
+  "colinconcretedesmoines.com",
+  "decorativeconcreteorlando.com",
+  "ferrazzaconcrete.com",
+  "stakerparson.com",
+  "pinterest.com",
+  "instagram.com",
+  "amelialawrencestyle.com",
+  "signatureconcretedesign.com",
+  "impressedconcrete.com"
+ ],
+ "organic": [
+  {
+   "rank": 1,
+   "domain": "globmarble.com",
+   "title": "Concrete Stamps: Stone, Brick & Wood Patterns",
+   "url": "https://globmarble.com/stamped-concrete/concrete-stamp-mats/",
+   "snippet": "Explore over 190 concrete stamp patterns, including ashlar slate, natural stone, brick, cobblestone, wood plank and decorative borders. ($75 to $390)"
+  },
+  {
+   "rank": 2,
+   "domain": "deco-cretesupply.com",
+   "title": "Stamped Concrete",
+   "url": "https://www.deco-cretesupply.com/photos/stamped-concrete",
+   "snippet": "Stamped Concrete \u00b7 Medallions \u00b7 Old Granite Cleft Stone \u00b7 Quarry Stone Seamless \u00b7 Random Boardwalk."
+  },
+  {
+   "rank": 3,
+   "domain": "brickform.com",
+   "title": "Brickform Concrete Stamps: Realistic, Long-Lasting, Pro- ...",
+   "url": "https://www.brickform.com/product-category/concrete-stamping/",
+   "snippet": "Choose from 115+ stamp patterns including stone, wood, brick, and slate."
+  },
+  {
+   "rank": 4,
+   "domain": "pinterest.com",
+   "title": "21 Best Stamped concrete patterns ideas",
+   "url": "https://www.pinterest.com/dp1success/stamped-concrete-patterns/",
+   "snippet": ""
+  },
+  {
+   "rank": 5,
+   "domain": "youtube.com",
+   "title": "You Won't Believe These Stamped Concrete Patterns!",
+   "url": "https://www.youtube.com/watch?v=tamluTM2brM",
+   "snippet": "Odell Complete Concrete"
+  },
+  {
+   "rank": 6,
+   "domain": "expressions-ltd.com",
+   "title": "Concrete Stamping",
+   "url": "https://www.expressions-ltd.com/collections/concrete-stamps-stamping-mats",
+   "snippet": "Seamless Stamps create stone textures the stamp can be placed onto the concrete in any orientation."
+  },
+  {
+   "rank": 7,
+   "domain": "concretenetwork.com",
+   "title": "Stamped Concrete Patterns and Designs",
+   "url": "https://www.concretenetwork.com/stamped-concrete/patterns.html",
+   "snippet": "used to create the look of brick, slate, flagstone, cobblestone or other patterns"
+  },
+  {
+   "rank": 8,
+   "domain": "patrickbreenstampedconcrete.com",
+   "title": "Stamped Concrete Patio Ideas: Patterns, Colors & Designs",
+   "url": "https://www.patrickbreenstampedconcrete.com/blog/stamped-concrete-patio-ideas",
+   "snippet": "Feb 20, 2026 \u2014 Ashlar Slate \u00b7 Random Flagstone \u00b7 Wood Plank \u00b7 Cobblestone \u00b7 Herringbone Brick."
+  },
+  {
+   "rank": 9,
+   "domain": "toddsservices.com",
+   "title": "Stamped Concrete Colors and Patterns",
+   "url": "https://www.toddsservices.com/stamped-concrete-colors-patterns",
+   "snippet": ""
+  },
+  {
+   "rank": 10,
+   "domain": "en.wikipedia.org",
+   "title": "Stamped concrete",
+   "url": "https://en.wikipedia.org/wiki/Stamped_concrete",
+   "snippet": ""
+  }
+ ],
+ "paa": [
+  "What is the most popular stamped concrete pattern?",
+  "What are the drawbacks of stamped concrete?",
+  "How much would a 20x20 stamped concrete patio cost?",
+  "What pattern works best for stamped concrete?"
+ ],
+ "popular_products": [
+  "Calico Arizona Flagstone package $1,960",
+  "GlobMarble Antique Slate Random Stone $195.03",
+  "VEVOR 24x24 texturing skin $219.79",
+  "Calico Random Canyon Stone package $1,255",
+  "Best Materials Ashlar Slate 24x24 rigid $275",
+  "Calico California Weave Belgium Slate $291.72",
+  "VEVOR 91x3 in stamp $57.87"
+ ]
+}

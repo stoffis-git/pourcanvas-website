@@ -1,0 +1,93 @@
+{
+ "endpoint": "/v3/serp/google/organic/live/advanced",
+ "location_code": 2840,
+ "language_code": "en",
+ "depth": 10,
+ "pulled": "2026-12-15",
+ "note": "AI-optimized response subset returned by the DataForSEO MCP (noAiMode=false); image-pack thumbnails and product listings trimmed to titles/URLs/prices.",
+ "keyword": "ashlar slate stamped concrete",
+ "task_id": "12150222-2467-0139-0000-68f757442f66",
+ "features": [
+  "images (rank 1)",
+  "people_also_ask",
+  "popular_products"
+ ],
+ "organic": [
+  {
+   "rank": 1,
+   "domain": "calicoproducts.com",
+   "title": "Ashlar Concrete Stamps | Slate & Stone Patterns",
+   "url": "https://calicoproducts.com/product-category/concrete-stamps-accessories/concrete-pattern-stamps/ashlar/",
+   "snippet": "shop, $43-$286"
+  },
+  {
+   "rank": 2,
+   "domain": "marshalltown.com",
+   "title": "Ashlar Slate Stamp",
+   "url": "https://marshalltown.com/pro-2198-ashlar-slate-stamp",
+   "snippet": "24 x 24 in stamp with 1/2 in deep grout lines; $247-$395"
+  },
+  {
+   "rank": 3,
+   "domain": "brickform.com",
+   "title": "Slate Patterns for Stamped Concrete",
+   "url": "https://www.brickform.com/product-category/slate/",
+   "snippet": "Ashlar Cut Slate ... texture with small, deep joints"
+  },
+  {
+   "rank": 4,
+   "domain": "walttools.com",
+   "title": "Ashler Slate Concrete Stamp Set (11pc)",
+   "url": "https://walttools.com/product/ashler-notched-slate-concrete-stamp-set-11-pc/",
+   "snippet": "$939"
+  },
+  {
+   "rank": 5,
+   "domain": "reddit.com",
+   "title": "r/Concrete ashlar slate patio",
+   "url": "https://www.reddit.com/r/Concrete/comments/umwuyh/",
+   "snippet": ""
+  },
+  {
+   "rank": 6,
+   "domain": "butterfieldcolor.com",
+   "title": "Ashlar Slate",
+   "url": "https://www.butterfieldcolor.com/tool/ashlar-slate/",
+   "snippet": "Width: 3/16-5/16 in; Recommended Contractor Set: 12 Rigid, 2 Flex, 1 Skin, 1 Roller Sleeve"
+  },
+  {
+   "rank": 7,
+   "domain": "pinterest.com",
+   "title": "9 Ashlar slate stamped concrete ideas",
+   "url": "https://www.pinterest.com/costabiker/ashlar-slate-stamped-concrete/",
+   "snippet": ""
+  },
+  {
+   "rank": 8,
+   "domain": "youtube.com",
+   "title": "How to use concrete stamps - Ashler Slate (Walttools)",
+   "url": "https://www.youtube.com/watch?v=yHO3HPFv09A",
+   "snippet": "one of the most popular concrete stamp patterns in existence"
+  },
+  {
+   "rank": 9,
+   "domain": "expressions-ltd.com",
+   "title": "Slate Concrete Stamps - Ashler Notched Slate",
+   "url": "https://www.expressions-ltd.com/products/concrete-stamp-ashler-notched-slate",
+   "snippet": "$109-$1,899"
+  },
+  {
+   "rank": 10,
+   "domain": "globmarble.com",
+   "title": "Classic Ashlar Slate Concrete Stamps SM 3001",
+   "url": "https://globmarble.com/concrete-stamp-mold-sm-3001.html",
+   "snippet": "$165.03"
+  }
+ ],
+ "paa": [
+  "What is ashlar slate stamped concrete?",
+  "What is the most popular stamped concrete pattern?",
+  "How much would a 20x20 stamped concrete patio cost?",
+  "What are the downsides of stamped concrete?"
+ ]
+}

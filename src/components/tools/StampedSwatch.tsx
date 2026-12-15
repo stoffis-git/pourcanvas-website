@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import type { Pattern, Texture } from "@/lib/tools/data/stampedColor";
+import type { Texture } from "@/lib/tools/data/stampedColor";
+import type { PatternId } from "@/lib/tools/data/stampedPattern";
 import { hexToRgb, mixHex } from "@/lib/tools/stampedColor";
 
 const W = 480;
@@ -145,7 +146,27 @@ function randomStone(): Geometry {
   return { stones, joint: 7 };
 }
 
-const GEOMETRY: Record<Pattern, () => Geometry> = {
+function basketWeave(): Geometry {
+  const u = 22, stones: string[] = [];
+  for (let j = 0; j * 2 * u < H; j++)
+    for (let i = 0; i * 2 * u < W; i++) {
+      const x = i * 2 * u, y = j * 2 * u;
+      if ((i + j) % 2) {
+        stones.push(rect(x, y, 2 * u, u), rect(x, y + u, 2 * u, u));
+      } else {
+        stones.push(rect(x, y, u, 2 * u), rect(x + u, y, u, 2 * u));
+      }
+    }
+  return { stones, joint: 3.5 };
+}
+
+function largeTile(): Geometry {
+  const t = 76, stones: string[] = [];
+  for (let y = -t / 3; y < H; y += t) for (let x = -t / 4; x < W; x += t) stones.push(rect(x, y, t, t));
+  return { stones, joint: 4.5 };
+}
+
+const GEOMETRY: Record<PatternId, () => Geometry> = {
   "ashlar-slate": ashlar,
   cobblestone,
   "european-fan": fan,
@@ -154,6 +175,8 @@ const GEOMETRY: Record<Pattern, () => Geometry> = {
   "wood-plank": woodPlank,
   "random-stone": randomStone,
   texture: () => ({ stones: [], joint: 0 }),
+  "basket-weave": basketWeave,
+  "large-tile": largeTile,
 };
 
 const MOTTLE: Record<Texture, { freq: number; opacity: number }> = {
@@ -166,7 +189,7 @@ interface Props {
   id: string;
   base: string;
   release: string;
-  pattern: Pattern;
+  pattern: PatternId;
   texture: Texture;
   label: string;
   className?: string;

@@ -1,0 +1,10 @@
+{
+ "pulled": "2026-12-15",
+ "cost_usd_est": 0.012,
+ "queries": 3,
+ "files": [
+  "serp-stamped-concrete-patterns.json",
+  "serp-ashlar-slate-stamped-concrete.json",
+  "serp-wood-stamped-concrete.json"
+ ]
+}

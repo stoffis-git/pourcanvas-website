@@ -1,0 +1,107 @@
+{
+ "endpoint": "/v3/serp/google/organic/live/advanced",
+ "location_code": 2840,
+ "language_code": "en",
+ "depth": 10,
+ "pulled": "2026-12-15",
+ "note": "AI-optimized response subset returned by the DataForSEO MCP (noAiMode=false); image-pack thumbnails and product listings trimmed to titles/URLs/prices.",
+ "keyword": "wood stamped concrete",
+ "task_id": "12150223-2467-0139-0000-1411c078f406",
+ "features": [
+  "images (rank 1)",
+  "people_also_ask",
+  "popular_products",
+  "video",
+  "product_considerations",
+  "related_searches"
+ ],
+ "organic": [
+  {
+   "rank": 1,
+   "domain": "calicoproducts.com",
+   "title": "Wood Plank Concrete Stamps & Sets",
+   "url": "https://calicoproducts.com/product-category/concrete-stamps-accessories/wood-texture-concrete-stamps/",
+   "snippet": "Stamp $110-$1,520"
+  },
+  {
+   "rank": 2,
+   "domain": "brickform.com",
+   "title": "Wood Grain Patterns for Stamped Concrete",
+   "url": "https://www.brickform.com/product-category/wood/",
+   "snippet": "excellent for patios and interior"
+  },
+  {
+   "rank": 3,
+   "domain": "youtube.com",
+   "title": "We STAMPED CONCRETE to look like WOOD",
+   "url": "https://www.youtube.com/watch?v=W2VpmhqKenU",
+   "snippet": ""
+  },
+  {
+   "rank": 4,
+   "domain": "reddit.com",
+   "title": "r/Concrete - Wood plank stamped",
+   "url": "https://www.reddit.com/r/Concrete/comments/15fu94h/wood_plank_stamped/",
+   "snippet": "Use at least 3 sizes ... stagger"
+  },
+  {
+   "rank": 5,
+   "domain": "expressions-ltd.com",
+   "title": "Wood Pattern Stamps and Rollers for Concrete",
+   "url": "https://www.expressions-ltd.com/collections/wood-pattern-stamps-and-rollers-for-concrete",
+   "snippet": "$45-$224"
+  },
+  {
+   "rank": 6,
+   "domain": "pinterest.com",
+   "title": "96 Best Wood Plank Stamped Concrete ideas",
+   "url": "https://www.pinterest.com/calicoconstructionproducts/wood-plank-stamped-concrete/",
+   "snippet": ""
+  },
+  {
+   "rank": 7,
+   "domain": "metropolitanmaterials.com",
+   "title": "8 in Weathered Wood Plank Concrete Stamp",
+   "url": "https://metropolitanmaterials.com/products/8-weathered-wood-plank",
+   "snippet": "$233.60-$1,920"
+  },
+  {
+   "rank": 8,
+   "domain": "reddit.com",
+   "title": "Timber Stamped Concrete",
+   "url": "https://www.reddit.com/r/Concrete/comments/1nnawlj/timber_stamped_concrete/",
+   "snippet": ""
+  },
+  {
+   "rank": 9,
+   "domain": "walttools.com",
+   "title": "Highly Rated Wood Plank Concrete Stamps",
+   "url": "https://walttools.com/product-category/concrete-stamps/wood-and-other-concrete-stamps/",
+   "snippet": ""
+  },
+  {
+   "rank": 10,
+   "domain": "youtube.com",
+   "title": "How to Pour Wooden Stamped Concrete Two Tone Coloring Part 2",
+   "url": "https://www.youtube.com/watch?v=EywfUWOEOyg",
+   "snippet": "504K views"
+  }
+ ],
+ "paa": [
+  "What are the downsides of stamped concrete?",
+  "How much does a 20x20 stamped concrete cost?",
+  "What is the cost of wood stamped concrete?",
+  "What kind of stamped concrete looks like wood?"
+ ],
+ "product_considerations": [
+  "benefits",
+  "installation",
+  "maintenance",
+  "colors",
+  "applications"
+ ],
+ "related_searches": [
+  "Wood stamped concrete patio",
+  "Wood stamped concrete cost"
+ ]
+}

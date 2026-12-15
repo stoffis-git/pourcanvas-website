@@ -87,6 +87,18 @@ import {
   TEXTURE_SHARE,
   type ColorSystem,
 } from "@/lib/tools/data/stampedColor";
+import {
+  BUDGET_SOURCES,
+  DIY_SOURCES,
+  DRIVEWAY_SOURCES,
+  MAINTENANCE_SOURCES,
+  PATTERN_SPECS,
+  POPULARITY_SOURCES,
+  SLIP_SOURCES,
+  STAMPS_PER_JOB,
+  STYLE_FIT,
+  SURFACE_FIT,
+} from "@/lib/tools/data/stampedPattern";
 import { CURRENT_YEAR } from "@/lib/year";
 
 type Row = { label: string; value: string; sources: Source[]; note?: string; pending?: boolean };
@@ -234,6 +246,29 @@ const groups: { title: string; rows: Row[] }[] = [
       { label: "Release vs base contrast rule", value: "Qualitative: darker release over a lighter base; similar shades read subtle, contrasting ones dramatic", sources: CONTRAST_SOURCES },
       { label: "House and trim harmony", value: "Qualitative: complement rather than match, coordinate with trim and landscape; house and trim swatches are illustrative, scoring weights are editorial", sources: HARMONY_SOURCES },
       { label: "Fade and upkeep notes", value: "Qualitative: carbon black dissipation, lightfast iron oxide, lime bloom on dark color, dirt on light color, sealer wear", sources: FADE_SOURCES },
+    ],
+  },
+  {
+    title: "Stamped concrete pattern selector: stamp specs, fit and scoring",
+    rows: [
+      ...PATTERN_SPECS.map((p) => ({
+        label: `${p.label} (${p.stamp})`,
+        value: `Grout lines ${p.grout}; contractor set ${p.toolSet} (${p.tools} tools); price position in a design tier: ${p.labor === "simple" ? "low to typical" : p.labor === "standard" ? "low to high" : "typical to high"}; DIY ${p.diy}`,
+        note: "Labor position and DIY rating are PourCanvas editorial except seamless texture and large slates (Brickform: easiest) and seamless pricing (Concrete Network: most affordable)",
+        sources: p.sources,
+      })),
+      {
+        label: "Pattern fit by home style and surface",
+        value: "Signature +30, good +15, neutral 0, poor −15 points on a base of 40; each fit restates the cited page; poor fits are editorial",
+        sources: [...new Map([...Object.values(STYLE_FIT), ...Object.values(SURFACE_FIT)].flatMap((f) => Object.values(f)).filter((e) => e.source).map((e) => [e.source!.url, e.source!])).values()],
+      },
+      { label: "Slip priority (pool decks always high)", value: "Coarse stone texture +10, medium 0, smooth brick −10; always add grit to the sealer", sources: SLIP_SOURCES },
+      { label: "Budget fit", value: "Basic: seamless +12, standard patterns +4, detailed −8; custom: detailed +8, seamless −4 (editorial); costs use the stamped design tiers above × driveway multiplier × region", sources: BUDGET_SOURCES },
+      { label: "DIY fit", value: "Easy +15, moderate 0, hard −15 (editorial weights)", sources: DIY_SOURCES },
+      { label: "Popularity", value: "Ashlar slate +5: top-selling and most requested pattern", sources: POPULARITY_SOURCES },
+      { label: "Patio maintenance", value: "Cobblestone −5 on patios: deep grooves collect dirt, less stable for furniture", sources: MAINTENANCE_SOURCES },
+      { label: "Driveway notes", value: "Stamped border around a broom-finished center as a cheaper option; avoid very dark colors", sources: DRIVEWAY_SOURCES },
+      { label: "Stamps needed for a job", value: `Slab width in stamps + ${STAMPS_PER_JOB.extra}; sets sized for about ${STAMPS_PER_JOB.setLinearFt} linear ft`, sources: STAMPS_PER_JOB.sources },
     ],
   },
 ];

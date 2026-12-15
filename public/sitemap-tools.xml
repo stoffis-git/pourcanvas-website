@@ -95,6 +95,15 @@
     <image:image><image:loc>https://images.pourcanvas.com/gray-stamped-concrete-charcoal-release-ashlar-slate-closeup.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://pourcanvas.com/tools/stamped-concrete-pattern-selector</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://images.pourcanvas.com/inspiration-stamped-concrete-driveway-ashlar-slate.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/inspiration-stamped-concrete-driveway-cobblestone.jpg</image:loc></image:image>
+    <image:image><image:loc>https://images.pourcanvas.com/inspiration-wood-plank-stamped-walkway.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://pourcanvas.com/tools/stamped-concrete-vs-pavers-cost-calculator</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
