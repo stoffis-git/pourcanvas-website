@@ -17,6 +17,8 @@ describe("stamped-concrete-pattern-selector config", () => {
     expect(cfg.title).toContain(`${PATTERN_SPECS.length} Ranked`);
     expect(cfg.metaDescription).toContain(d.top.spec.label);
     expect(cfg.metaDescription).toContain(total(d.top.total));
+    expect(cfg.metaDescription).toContain(`${d.inputs.area} sq ft`);
+    expect(cfg.intro).toContain(`${d.inputs.area} sq ft`);
     expect(cfg.metaDescription.toLowerCase()).toContain(drive.top.spec.label.toLowerCase());
     expect(cfg.intro).toContain(total(d.top.total));
     expect(cfg.intro).toContain(d.top.spec.label.toLowerCase());

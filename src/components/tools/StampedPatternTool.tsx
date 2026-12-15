@@ -24,6 +24,7 @@ import {
   type RankedPattern,
 } from "@/lib/tools/stampedPattern";
 import { BASE_FAMILIES, RELEASE_FAMILIES } from "@/lib/tools/data/stampedColor";
+import { STAMPS_PER_JOB } from "@/lib/tools/data/stampedPattern";
 import { moneyRange, perSqftRange } from "@/lib/format";
 import { track } from "@/lib/track";
 import { replaceToolParams } from "@/lib/tools/url";
@@ -64,6 +65,9 @@ const opts = <T extends string>(labels: Record<T, string>) => Object.entries(lab
 const range = (r: { low: number; high: number }) => moneyRange({ ...r, typical: r.low });
 const perSqFt = (r: { low: number; high: number }) => perSqftRange({ ...r, typical: r.low });
 
+const priceWord = (i: PatternInputs) => (i.install === "diy" ? "if hired out" : "installed");
+const stampRule = `stamps to span the slab's width + ${STAMPS_PER_JOB.extra}; sets cover about ${STAMPS_PER_JOB.setLinearFt} linear ft; rent for a one-time job (Brickform)`;
+
 export function patternCopyText(r: PatternResult, url: string) {
   const i = r.inputs;
   return [
@@ -71,9 +75,11 @@ export function patternCopyText(r: PatternResult, url: string) {
     `${SURFACE_LABELS[i.surface]}, ${i.area} sq ft | ${STYLE_LABELS[i.style]} home | Slip priority: ${r.slipHigh ? "high" : "normal"} | ${BUDGET_LABELS[i.budget]} | ${INSTALL_LABELS[i.install]} | ${REGION_LABELS[i.region]}`,
     `Best match: ${r.top.spec.label} (${r.top.score}/100) - ${whyTop(r)}`,
     ...r.ranked.slice(0, 5).map(
-      (p) => `${p.rank}. ${p.spec.label}: ${p.score}/100, ${perSqFt(p.perSqFt)}/sq ft installed (${range(p.total)}), ${SLIP_RATING_LABELS[p.slip].toLowerCase()}, DIY ${DIFFICULTY_LABELS[p.spec.diy].toLowerCase()} (${p.spec.tools} tools)`,
+      (p) => `${p.rank}. ${p.spec.label}: ${p.score}/100, ${perSqFt(p.perSqFt)}/sq ft ${priceWord(i)} (${range(p.total)}), ${SLIP_RATING_LABELS[p.slip].toLowerCase()}, DIY ${DIFFICULTY_LABELS[p.spec.diy].toLowerCase()} (${p.spec.tools} tools)`,
     ),
-    "Costs: U.S. stamped concrete design tiers, pro installed; confirm with local quotes.",
+    ...(i.install === "diy" ? [`DIY: ${r.top.spec.stamp} contractor set ${r.top.spec.toolSet}; ${stampRule}.`] : []),
+    `Costs: U.S. stamped concrete design tiers, pro ${priceWord(i)}; confirm with local quotes.`,
+    "Fit score = PourCanvas weighting of sourced fits (see pourcanvas.com/methodology).",
     `Calculated with PourCanvas.com · ${url}`,
   ].join("\n");
 }
@@ -226,9 +232,14 @@ export function StampedPatternTool({ config }: { config: ToolConfig }) {
               {t.spec.label}
             </p>
             <p className="text-sm text-[#faf8f5]/80 mt-2">
-              Fit {t.score}/100 · about {range(t.total)} installed for {inputs.area.toLocaleString("en-US")} sq ft ({perSqFt(t.perSqFt)}/sq ft) · {SLIP_RATING_LABELS[t.slip].toLowerCase()} · DIY {DIFFICULTY_LABELS[t.spec.diy].toLowerCase()}
+              Fit {t.score}/100 · about {range(t.total)} {priceWord(inputs)} for {inputs.area.toLocaleString("en-US")} sq ft ({perSqFt(t.perSqFt)}/sq ft) · {SLIP_RATING_LABELS[t.slip].toLowerCase()} · DIY {DIFFICULTY_LABELS[t.spec.diy].toLowerCase()}
             </p>
             <p className="text-sm text-[#faf8f5]/80 mt-2">Why: {whyTop(r)}.</p>
+            {inputs.install === "diy" && (
+              <p className="text-sm text-[#faf8f5]/80 mt-2" data-testid="diy-kit">
+                DIY kit: {t.spec.toolSet} ({t.spec.stamp}); you need {stampRule}.
+              </p>
+            )}
             <div className="mt-3 text-[#faf8f5]/85" data-testid="why">
               <Notes notes={t.notes} light />
             </div>
@@ -296,7 +307,7 @@ export function StampedPatternTool({ config }: { config: ToolConfig }) {
             </table>
           </div>
           <p className="px-5 py-3 border-t border-border text-xs text-muted-foreground">
-            Pro installed, {BUDGET_LABELS[inputs.budget].split(":")[0].toLowerCase()} design{inputs.surface === "driveway" ? ", driveway slab" : ""}, {REGION_LABELS[inputs.region]}. Tools = recommended contractor stamp set ({t.spec.stamp}: {t.spec.toolSet}; grout lines {t.spec.grout}).
+            {inputs.install === "diy" ? "Prices if hired out" : "Pro installed"}, {BUDGET_LABELS[inputs.budget].split(":")[0].toLowerCase()} design{inputs.surface === "driveway" ? ", driveway slab" : ""}, {REGION_LABELS[inputs.region]}. Tools = recommended contractor stamp set ({t.spec.stamp}: {t.spec.toolSet}; grout lines {t.spec.grout}). Fit score = PourCanvas weighting of sourced fits; <Link to="/methodology" className="underline">see methodology</Link>.
           </p>
         </div>
 

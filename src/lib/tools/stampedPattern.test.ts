@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   AREA_MAX,
   calculatePatterns,
+  maxPoints,
   colorPickerHref,
   PATTERN_DEFAULT_INPUTS as D,
   patternInputsFromParams,
@@ -28,9 +29,12 @@ describe("stamped pattern engine", () => {
 
   it("computes the default top pick by hand", () => {
     const r = at();
-    // ashlar: base 40 + traditional good 15 + patio signature 30 + popular 5 = 90
+    // ashlar: traditional good 12 + patio signature 30 + coarse grip 3 + standard labor 1 + popular 3 = 49 of 66 max
+    const raw = W.style.good + W.surface.signature + W.grip.normal.coarse + W.budget.standard.standard + W.popular;
     expect(r.top.spec.id).toBe("ashlar-slate");
-    expect(r.top.score).toBe(W.base + W.fit.good + W.fit.signature + W.popular);
+    expect(r.top.raw).toBe(raw);
+    expect(maxPoints(D, false)).toBe(W.surface.signature + W.style.signature + W.grip.normal.coarse + W.budget.standard.simple + W.popular);
+    expect(r.top.score).toBe(Math.round((raw / maxPoints(D, false)) * 100));
     expect(r.top.perSqFt).toEqual({ low: STAMPED_TIER.standard.low, high: STAMPED_TIER.standard.high });
     expect(r.top.total).toEqual({ low: 300 * STAMPED_TIER.standard.low, high: 300 * STAMPED_TIER.standard.high });
   });
@@ -40,19 +44,20 @@ describe("stamped pattern engine", () => {
     expect(order({ surface: "driveway" })[0]).toBe("cobblestone");
     expect(order({ style: "farmhouse" })[0]).toBe("wood-plank");
     expect(order({ style: "modern", surface: "driveway" })[0]).toBe("texture");
-    expect(order({ surface: "walkway" })[0]).toBe("herringbone-brick");
+    expect(order({ surface: "walkway" })[0]).toBe("running-bond-brick");
     expect(order({ install: "diy" })).not.toEqual(base);
     expect(order({ budget: "basic" })).not.toEqual(base);
     expect(order({ budget: "custom" })[0]).toBe("wood-plank");
+    expect(order({ style: "farmhouse", surface: "pool-deck" })[0]).toBe("wood-plank");
     expect(order({ slip: "high" })).not.toEqual(base);
   });
 
   it("applies slip, DIY and budget adjustments", () => {
-    expect(find({ slip: "high" }, "random-stone").score - find({}, "random-stone").score).toBe(W.slip.coarse);
-    expect(find({ slip: "high" }, "basket-weave").score - find({}, "basket-weave").score).toBe(W.slip.smooth);
+    expect(find({ slip: "high" }, "random-stone").raw - find({}, "random-stone").raw).toBe(W.grip.high.coarse - W.grip.normal.coarse);
+    expect(find({ slip: "high" }, "basket-weave").raw - find({}, "basket-weave").raw).toBe(W.grip.high.smooth - W.grip.normal.smooth);
     expect(at({ surface: "pool-deck" }).slipHigh).toBe(true);
-    expect(find({ install: "diy" }, "texture").score - find({}, "texture").score).toBe(W.diy.easy);
-    expect(find({ install: "diy" }, "european-fan").score - find({}, "european-fan").score).toBe(W.diy.hard);
+    expect(find({ install: "diy" }, "texture").raw - find({}, "texture").raw).toBe(W.diy.easy);
+    expect(find({ install: "diy" }, "european-fan").raw - find({}, "european-fan").raw).toBe(W.diy.hard);
     expect(find({ budget: "basic" }, "texture").notes.some((n) => /most affordable/.test(n.text))).toBe(true);
   });
 
@@ -69,6 +74,31 @@ describe("stamped pattern engine", () => {
     expect(at({ area: 20 }).top.total.low).toBe(20 * STAMPED_TIER.standard.low);
     expect(at({ area: AREA_MAX }).top.total.high).toBe(AREA_MAX * STAMPED_TIER.standard.high);
     expect(at({ area: 20 }).top.spec.id).toBe(at({ area: AREA_MAX }).top.spec.id);
+  });
+
+  it("never saturates, keeps fair-grip patterns off #1 under high slip and hard patterns off #1 for DIY", () => {
+    const surfaces = ["patio", "driveway", "pool-deck", "walkway", "steps"] as const;
+    const styles = ["modern", "traditional", "farmhouse", "mediterranean", "rustic", "victorian"] as const;
+    let ties = 0;
+    for (const surface of surfaces)
+      for (const style of styles)
+        for (const slip of ["normal", "high"] as const)
+          for (const budget of ["basic", "standard", "custom"] as const)
+            for (const install of ["pro", "diy"] as const) {
+              const r = at({ surface, style, slip, budget, install });
+              expect(r.top.score).toBeLessThan(100);
+              if (r.slipHigh) expect(r.top.slip).not.toBe("fair");
+              if (install === "diy") expect(r.top.spec.diy).not.toBe("hard");
+              if (r.ranked[0].score === r.ranked[1].score) ties++;
+            }
+    expect(ties).toBeLessThanOrEqual(10);
+  });
+
+  it("separates the top two for the defaults and the FAQ scenarios", () => {
+    for (const o of [{}, { surface: "driveway" }, { surface: "pool-deck" }, { style: "farmhouse" }, { style: "modern", surface: "driveway" }, { area: 400 }, { area: 400, budget: "basic" }] as Partial<PatternInputs>[]) {
+      const r = at(o);
+      expect(r.ranked[0].score, JSON.stringify(o)).toBeGreaterThan(r.ranked[1].score);
+    }
   });
 
   it("scores stay within 0-100", () => {

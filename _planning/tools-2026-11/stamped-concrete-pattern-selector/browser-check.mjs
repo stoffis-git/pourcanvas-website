@@ -45,6 +45,11 @@ for (const width of [375, 1280]) {
   ok(`${width}px URL params`, qs.get("s") === "driveway" && qs.get("h") === "modern" && qs.get("d") === "diy" && qs.get("b") === "basic" && qs.get("a") === "640", page.url());
   const why = await page.getByTestId("why").textContent();
   ok(`${width}px DIY note shown`, /tools/.test(why ?? ""), why?.slice(0, 80));
+  const kit = await page.getByTestId("diy-kit").textContent();
+  ok(`${width}px DIY kit + stamp rule`, /width \+ 2/.test(kit ?? "") && /rent/.test(kit ?? ""), kit?.slice(0, 90));
+  const card = await page.getByTestId("primary-result").locator("..").textContent();
+  ok(`${width}px DIY price labelled if hired out`, /if hired out/.test(card ?? "") && !/installed for/.test(card ?? ""));
+  ok(`${width}px fit score note links methodology`, (await page.locator("p", { hasText: "Fit score = PourCanvas weighting of sourced fits" }).locator('a[href="/methodology"]').count()) === 1);
   await page.reload({ waitUntil: "networkidle" });
   ok(
     `${width}px reload restores`,

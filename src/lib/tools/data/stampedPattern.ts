@@ -98,18 +98,21 @@ interface FitEntry {
 const f = (fit: Fit, source?: Source): FitEntry => ({ fit, source });
 const N = f("neutral");
 
-/** What the cited page says about the pattern for this home style. "poor" = PourCanvas editorial (the style's opposite look). */
+/**
+ * What the cited page says about the pattern for this home style. Entries without a source are PourCanvas guidance
+ * (shown as such on the page): "poor" = the style's opposite look, "good" = a fit no publisher states outright.
+ */
 export const STYLE_FIT: Record<Style, Record<PatternId, FitEntry>> = {
   modern: {
-    texture: f("signature", S.cnStyles), "large-tile": f("signature", S.cnPatio), "ashlar-slate": f("good", S.cnPatio), "wood-plank": f("good", S.cnPatterns),
+    texture: f("signature", S.cnStyles), "large-tile": f("good"), "ashlar-slate": f("good", S.cnPatio), "wood-plank": f("good", S.cnPatterns),
     "running-bond-brick": f("good", S.cnPatio), "herringbone-brick": N, "basket-weave": N, "random-stone": N, cobblestone: f("poor"), "european-fan": f("poor"),
   },
   traditional: {
-    "running-bond-brick": f("signature", S.cnStyles), "herringbone-brick": f("signature", S.breen), cobblestone: f("signature", S.cnPatio), "basket-weave": f("good", S.cnPatio),
+    "running-bond-brick": f("signature", S.cnStyles), "herringbone-brick": f("signature", S.breen), cobblestone: f("signature", S.cnPatio), "basket-weave": f("good"),
     "ashlar-slate": f("good", S.cnPatio), "wood-plank": f("good", S.cnPatterns), texture: f("good", S.cnPatio), "large-tile": N, "random-stone": N, "european-fan": N,
   },
   farmhouse: {
-    "wood-plank": f("signature", S.cnPatio), "ashlar-slate": f("good", S.breen), texture: f("good", S.cnPatio), "random-stone": N, "running-bond-brick": N,
+    "wood-plank": f("signature", S.cnPatio), "ashlar-slate": f("good"), texture: f("good", S.cnPatio), "random-stone": N, "running-bond-brick": N,
     "herringbone-brick": N, cobblestone: N, "basket-weave": N, "large-tile": N, "european-fan": f("poor"),
   },
   mediterranean: {
@@ -117,20 +120,20 @@ export const STYLE_FIT: Record<Style, Record<PatternId, FitEntry>> = {
     texture: N, "running-bond-brick": N, "herringbone-brick": N, "basket-weave": N, "wood-plank": f("poor"),
   },
   rustic: {
-    "random-stone": f("signature", S.cnStyles), texture: f("signature", S.cnStyles), "wood-plank": f("signature", S.cnPatio), "ashlar-slate": f("good", S.brickformStamps),
+    "random-stone": f("signature", S.cnStyles), texture: f("signature", S.cnStyles), "wood-plank": f("signature", S.cnPatio), "ashlar-slate": f("good"),
     cobblestone: N, "european-fan": N, "running-bond-brick": N, "herringbone-brick": N, "basket-weave": N, "large-tile": f("poor"),
   },
   victorian: {
-    "herringbone-brick": f("signature", S.lnPatterns), "european-fan": f("signature", S.cnPatio), cobblestone: f("good", S.cnPatio), "running-bond-brick": f("good", S.cnStyles),
-    "basket-weave": f("good", S.cnPatio), "ashlar-slate": f("good", S.cnPatio), "wood-plank": N, texture: N, "random-stone": N, "large-tile": N,
+    "herringbone-brick": f("signature", S.lnPatterns), "european-fan": f("signature", S.cnPatio), cobblestone: f("good"), "running-bond-brick": f("good"),
+    "basket-weave": f("good"), "ashlar-slate": N, "wood-plank": N, texture: N, "random-stone": N, "large-tile": N,
   },
 };
 
-/** What the cited page says about the pattern on this surface. */
+/** What the cited page says about the pattern on this surface; entries without a source are PourCanvas guidance. */
 export const SURFACE_FIT: Record<Surface, Record<PatternId, FitEntry>> = {
   patio: {
     "ashlar-slate": f("signature", S.cnPatterns), "random-stone": f("signature", S.cnPatterns), "wood-plank": f("signature", S.cnPatterns), texture: f("good", S.cnPatio),
-    "large-tile": f("good", S.solomonPatterns), "running-bond-brick": f("good", S.lnPatterns), "herringbone-brick": f("good", S.cnPatio), "basket-weave": f("good", S.cnPatio),
+    "large-tile": f("good"), "running-bond-brick": f("good", S.lnPatterns), "herringbone-brick": f("good", S.cnPatio), "basket-weave": f("good", S.cnPatio),
     cobblestone: f("good", S.cnPatio), "european-fan": f("good", S.cnPatio),
   },
   driveway: {
@@ -143,7 +146,7 @@ export const SURFACE_FIT: Record<Surface, Record<PatternId, FitEntry>> = {
   },
   walkway: {
     "herringbone-brick": f("signature", S.lnPatterns), "random-stone": f("signature", S.breen), "running-bond-brick": f("signature", S.lnPatterns), cobblestone: f("good", S.breen),
-    "ashlar-slate": f("good", S.solomonPatterns), texture: f("good", S.solomonPatterns), "wood-plank": N, "basket-weave": N, "european-fan": N, "large-tile": N,
+    "ashlar-slate": f("good"), texture: f("good", S.solomonPatterns), "wood-plank": N, "basket-weave": N, "european-fan": N, "large-tile": N,
   },
   steps: {
     "ashlar-slate": f("signature", S.breen), cobblestone: f("signature", S.breen), "wood-plank": f("good", S.brickformStamps), texture: f("good", S.brickformStamps),

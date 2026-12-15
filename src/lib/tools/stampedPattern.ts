@@ -54,19 +54,40 @@ export { STYLE_LABELS, SURFACE_LABELS, REGION_LABELS, STAMPED_DESIGN_LABELS };
 
 /* ---------- Editorial weights ---------- */
 
+/**
+ * Points per factor. The fit score shown is raw points ÷ the most points any pattern could get for these inputs × 100,
+ * so 100 means "best on every factor" and scores never saturate. Surface fit weighs a little more than style fit.
+ */
 export const W = {
-  base: 40,
-  fit: { signature: 30, good: 15, neutral: 0, poor: -15 } as Record<Fit, number>,
-  slip: { coarse: 10, medium: 0, smooth: -10 },
+  surface: { signature: 30, good: 15, neutral: 0, poor: -15 } as Record<Fit, number>,
+  style: { signature: 25, good: 12, neutral: 0, poor: -15 } as Record<Fit, number>,
+  /** Grip always counts a little; with high slip priority it counts a lot. */
+  grip: {
+    normal: { coarse: 3, medium: 1, smooth: 0 },
+    high: { coarse: 10, medium: 3, smooth: -30 },
+  } as Record<"normal" | "high", Record<PatternSpec["texture"], number>>,
   budget: {
     basic: { simple: 12, standard: 4, detailed: -8 },
-    standard: { simple: 0, standard: 0, detailed: 0 },
+    standard: { simple: 2, standard: 1, detailed: 0 },
     custom: { simple: -4, standard: 0, detailed: 8 },
   } as Record<StampedDesign, Record<Labor, number>>,
-  diy: { easy: 15, moderate: 0, hard: -15 } as Record<Difficulty, number>,
-  popular: 5,
+  diy: { easy: 15, moderate: 0, hard: -25 } as Record<Difficulty, number>,
+  popular: 3,
   patioDeepJoints: -5,
 };
+
+/** Most raw points any pattern could collect for these inputs (the 100 mark). */
+export function maxPoints(input: Pick<PatternInputs, "budget" | "install">, slipHigh: boolean) {
+  const grip = W.grip[slipHigh ? "high" : "normal"];
+  return (
+    W.surface.signature +
+    W.style.signature +
+    Math.max(...Object.values(grip)) +
+    Math.max(...Object.values(W.budget[input.budget])) +
+    (input.install === "diy" ? W.diy.easy : 0) +
+    W.popular
+  );
+}
 
 /** Share of the design tier's price range a pattern lands in (simple patterns sit low, detailed ones high). */
 export const LABOR_POSITION: Record<Labor, [keyof Range, keyof Range]> = {
@@ -87,10 +108,15 @@ export type SlipRating = "best" | "good" | "fair";
 export const SLIP_RATING_LABELS: Record<SlipRating, string> = { best: "Best grip", good: "Good grip", fair: "Fair grip" };
 const SLIP_RATING: Record<PatternSpec["texture"], SlipRating> = { coarse: "best", medium: "good", smooth: "fair" };
 
+const GRIP_ORDER: Record<SlipRating, number> = { best: 2, good: 1, fair: 0 };
+
 export interface RankedPattern {
   spec: PatternSpec;
   rank: number;
+  /** Fit score 0–100: raw points ÷ maxPoints × 100. */
   score: number;
+  /** Raw points before normalising (ranking key). */
+  raw: number;
   styleFit: Fit;
   surfaceFit: Fit;
   slip: SlipRating;
@@ -128,10 +154,10 @@ function scorePattern(spec: PatternSpec, input: PatternInputs, slipHigh: boolean
   const style = STYLE_FIT[input.style][spec.id];
   const surface = SURFACE_FIT[input.surface][spec.id];
   const notes: Note[] = [];
-  let score = W.base + W.fit[style.fit] + W.fit[surface.fit];
+  let score = W.style[style.fit] + W.surface[surface.fit];
   const styleName = lc(STYLE_LABELS[input.style]).split(" / ")[0];
   const surfaceName = lc(SURFACE_LABELS[input.surface]).split(" / ")[0];
-  const by = (src?: { label: string }) => (src ? ` (${src.label.split(":")[0]})` : "");
+  const by = (src?: { label: string }) => ` (${src ? src.label.split(":")[0] : "PourCanvas guidance"})`;
 
   if (style.fit === "signature") notes.push({ kind: "good", text: `A signature look for ${styleName} homes${by(style.source)}.` });
   else if (style.fit === "good") notes.push({ kind: "good", text: `Fits ${styleName} homes${by(style.source)}.` });
@@ -141,10 +167,10 @@ function scorePattern(spec: PatternSpec, input: PatternInputs, slipHigh: boolean
   else if (surface.fit === "good") notes.push({ kind: "good", text: `Works on a ${surfaceName}${by(surface.source)}.` });
   else notes.push({ kind: "info", text: `Not a usual pick for a ${surfaceName}; no source recommends it there.` });
 
+  score += W.grip[slipHigh ? "high" : "normal"][spec.texture];
   if (slipHigh) {
-    score += W.slip[spec.texture];
     if (spec.texture === "coarse") notes.push({ kind: "good", text: "Deep stone texture grips best when wet; still add a non-slip grit to the sealer." });
-    else if (spec.texture === "smooth") notes.push({ kind: "warn", text: "Smooth brick faces grip least when wet; use a non-slip sealer additive and a light sealer coat." });
+    else if (spec.texture === "smooth") notes.push({ kind: "warn", text: "Smooth brick faces grip least when wet, so brick drops down the list; if you still want it, use a non-slip sealer additive and a light sealer coat." });
     else notes.push({ kind: "info", text: "Medium texture: add a non-slip grit to the sealer for wet, barefoot use." });
     if (spec.id === "random-stone") notes.push({ kind: "info", text: "Pick a deep-textured flagstone stamp: contractors warn some random stone stamps are too flat near pools (Concrete Decor)." });
   }
@@ -165,7 +191,7 @@ function scorePattern(spec: PatternSpec, input: PatternInputs, slipHigh: boolean
 
   if (spec.id === "ashlar-slate") {
     score += W.popular;
-    notes.push({ kind: "info", text: "The most requested pattern: Brickform's top-selling stamp and Patrick Breen's most requested." });
+    notes.push({ kind: "info", text: "The most requested pattern: Ashlar Cut Slate leads Brickform's top sellers, and Patrick Breen calls ashlar slate its most requested." });
   }
   if (spec.id === "cobblestone" && input.surface === "patio") {
     score += W.patioDeepJoints;
@@ -174,12 +200,13 @@ function scorePattern(spec: PatternSpec, input: PatternInputs, slipHigh: boolean
   if (spec.id === "cobblestone" && input.surface === "driveway") notes.push({ kind: "info", text: "Deep grooves collect dirt; seal and sweep the joints." });
   if (input.surface === "driveway" && spec.id === "texture") notes.push({ kind: "info", text: "No grout lines to fill with grit, and it reads clean at driveway scale." });
 
-  return { score: Math.max(0, Math.min(100, score)), styleFit: style.fit, surfaceFit: surface.fit, notes };
+  return { raw: score, styleFit: style.fit, surfaceFit: surface.fit, notes };
 }
 
 export function calculatePatterns(input: PatternInputs): PatternResult {
   const slipHigh = input.slip === "high" || input.surface === "pool-deck";
   const factor = priceFactor(input);
+  const max = maxPoints(input, slipHigh);
   const ranked = PATTERN_SPECS.map((spec, order) => {
     const s = scorePattern(spec, input, slipHigh);
     const perSqFt = perSqFtFor(spec, input.budget, factor);
@@ -188,7 +215,8 @@ export function calculatePatterns(input: PatternInputs): PatternResult {
       r: {
         spec,
         rank: 0,
-        score: s.score,
+        score: Math.max(0, Math.round((s.raw / max) * 100)),
+        raw: s.raw,
         styleFit: s.styleFit,
         surfaceFit: s.surfaceFit,
         slip: SLIP_RATING[spec.texture],
@@ -198,7 +226,8 @@ export function calculatePatterns(input: PatternInputs): PatternResult {
       } as RankedPattern,
     };
   })
-    .sort((p, q) => q.r.score - p.r.score || p.order - q.order)
+    // Ties: higher raw points, then better grip, then the cheaper pattern, then popularity order.
+    .sort((p, q) => q.r.raw - p.r.raw || GRIP_ORDER[q.r.slip] - GRIP_ORDER[p.r.slip] || p.r.perSqFt.low - q.r.perSqFt.low || p.order - q.order)
     .map((x, i) => ({ ...x.r, rank: i + 1 }));
   return { inputs: input, ranked, top: ranked[0], factor, slipHigh };
 }

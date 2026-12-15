@@ -34,6 +34,10 @@ const wood = (r: ReturnType<typeof at>) => r.ranked.find((p) => p.spec.id === "w
 const tex = specOf("texture");
 const ash = specOf("ashlar-slate");
 const woodSpec = specOf("wood-plank");
+const area = d.inputs.area;
+const lower = (r: ReturnType<typeof at>) => r.top.spec.label.toLowerCase();
+const modernDrive = at({ style: "modern", surface: "driveway" });
+const ashDriveRank = drive.ranked.find((p) => p.spec.id === "ashlar-slate")!.rank;
 
 const surfaces: Surface[] = ["patio", "driveway", "pool-deck", "walkway", "steps"];
 const styles: Style[] = ["modern", "traditional", "farmhouse", "mediterranean", "rustic", "victorian"];
@@ -45,8 +49,8 @@ export const stampedConcretePatternSelector: ToolConfig = {
   title: `Stamped Concrete Patterns: ${PATTERN_SPECS.length} Ranked for Your Project`,
   h1: "Stamped Concrete Pattern Selector",
   summary: `Rank ${PATTERN_SPECS.length} stamped concrete patterns for your surface, home style, slip needs, budget and DIY plans, with drawn previews and cost per sq ft.`,
-  metaDescription: `Which stamped concrete pattern fits? ${top.spec.label} tops a 300 sq ft traditional patio at ${total(top.total)}; cobblestone a driveway. See ${PATTERN_SPECS.length} patterns ranked.`,
-  intro: `As of ${CURRENT_YEAR}, ${top.spec.label.toLowerCase()} is the most requested stamped concrete pattern and ranks first for a traditional patio: 300 sq ft runs about ${total(top.total)} installed at mid-range design. On a driveway, ${drive.top.spec.label.toLowerCase()} ranks first. Enter your surface, home style, slip priority, budget and install method to rank all ${PATTERN_SPECS.length}.`,
+  metaDescription: `Which stamped concrete pattern fits? ${top.spec.label} tops a ${area} sq ft traditional patio at ${total(top.total)}; ${lower(drive)} a driveway. See ${PATTERN_SPECS.length} patterns ranked.`,
+  intro: `As of ${CURRENT_YEAR}, ${top.spec.label.toLowerCase()} is the most requested stamped concrete pattern and ranks first for a traditional patio: ${area} sq ft runs about ${total(top.total)} installed at mid-range design. On a driveway, ${lower(drive)} ranks first. Enter your surface, home style, slip priority, budget and install method to rank all ${PATTERN_SPECS.length}.`,
   datePublished: "2026-12-15",
   lastUpdated: "2026-12-15",
   patternDefaults: {},
@@ -71,7 +75,7 @@ export const stampedConcretePatternSelector: ToolConfig = {
   sections: [
     {
       heading: "Most Popular Stamped Concrete Patterns",
-      body: `<p>Ashlar slate is the pattern contractors sell most: it is Brickform's top-selling stamp and the most requested pattern at Patrick Breen Masonry. Random stone, wood plank, cobblestone and brick follow on both lists. The selector ranks these ${PATTERN_SPECS.length}, each drawn in the tool with a buff base and walnut release.</p>${table(
+      body: `<p>Ashlar slate is the pattern contractors sell most. Ashlar Cut Slate heads Brickform's top sellers, followed by Rough Stone, Roman Slate, Classic Wood, a step liner, Random Stone, Grand Ashlar, Large Ashlar, Cedar Wood Plank and London Cobble. Patrick Breen Masonry calls ashlar slate its most requested pattern and lists random flagstone, wood plank, cobblestone and herringbone brick as its other popular ones. The selector ranks these ${PATTERN_SPECS.length}, each drawn in the tool with a buff base and walnut release.</p>${table(
         ["Pattern", "Looks like", "Grout lines"],
         PATTERN_SPECS.map((p) => [p.label, p.look, p.grout]),
       )}<p>Grout widths are from the matching Butterfield stamp. For photos of every layout, browse our ${a("/blog/patio/stamped-concrete-patterns", "stamped concrete patterns gallery")} and ${a("/blog/patio/stamped-concrete-ideas", "stamped concrete ideas")}.</p>`,
@@ -80,7 +84,7 @@ export const stampedConcretePatternSelector: ToolConfig = {
       heading: "Stamped Concrete Patterns by Surface",
       image: "https://images.pourcanvas.com/inspiration-stamped-concrete-driveway-ashlar-slate.jpg",
       imageAlt: "Ashlar slate stamped concrete driveway in medium gray with a clean geometric stone pattern in front of a modern home",
-      imageCaption: "Ashlar slate also ranks near the top for driveways.",
+      imageCaption: `Ashlar slate ranks #${ashDriveRank} for a traditional driveway.`,
       body: `<p>The surface changes the ranking more than anything else. Concrete Network names wood, slate and random stone for patios and seamless textures, cobblestone and European fan for driveways; Landscaping Network calls herringbone very popular for walkways; Patrick Breen pairs a cobblestone riser with an ashlar tread on steps. Top three for a traditional home at mid-range budget:</p>${table(
         ["Surface", "Top 3 patterns", "Best match costs"],
         surfaces.map((s) => {
@@ -99,7 +103,7 @@ export const stampedConcretePatternSelector: ToolConfig = {
     {
       heading: "Stamped Concrete Pattern Cost per Square Foot",
       body: `<p>Design complexity, not the stamp name, sets the price. HomeAdvisor and HomeGuide put basic stamped concrete (one pattern, one color) at $${STAMPED_TIER.basic.low}–${STAMPED_TIER.basic.high} per sq ft, borders or a second color at $${STAMPED_TIER.standard.low}–${STAMPED_TIER.standard.high}, and hand-tooled custom work at $${STAMPED_TIER.custom.low}–${STAMPED_TIER.custom.high}. Inside a tier, seamless texture sits low (Concrete Network: skins are easier and faster), and patterns with many small joints sit high.</p><div class="overflow-x-auto">${table(
-        ["Tier", "Seamless", "Ashlar, cobble, flagstone, brick", "Wood, herringbone, weave, fan"],
+        ["Tier", "Seamless", "Ashlar, cobble, flagstone, running bond brick", "Wood, herringbone, weave, fan"],
         (["basic", "standard", "custom"] as const).map((b) => {
           const r = at({ budget: b });
           const p = (id: Parameters<typeof specOf>[0]) => psf(r.ranked.find((x) => x.spec.id === id)!.perSqFt);
@@ -111,8 +115,8 @@ export const stampedConcretePatternSelector: ToolConfig = {
       heading: "Stamped Concrete Driveway Patterns",
       image: "https://images.pourcanvas.com/inspiration-stamped-concrete-driveway-cobblestone.jpg",
       imageAlt: "Cobblestone stamped concrete driveway with a warm charcoal color wash and clean edging",
-      imageCaption: `Cobblestone ranks first for a traditional driveway.`,
-      body: `<p>For a traditional home, the selector ranks ${names(drive)} for driveways. Driveway slabs are thicker (${STAMPED_SLAB_IN.driveway.value} in typical vs ${STAMPED_SLAB_IN.patio.value} in for patios), so the tool adds ${Math.round((DRIVEWAY_MULTIPLIER.concrete.value - 1) * 100)}% to the price.</p>${table(
+      imageCaption: `${drive.top.spec.label} ranks first for a traditional driveway.`,
+      body: `<p>For a traditional home, the selector ranks ${names(drive)} for driveways. Driveway slabs run thicker (${STAMPED_SLAB_IN.driveway.value} in typical vs ${STAMPED_SLAB_IN.patio.value} in for patios), and the same publishers price concrete driveways 10–27% above patios, so the tool adds ${Math.round((DRIVEWAY_MULTIPLIER.concrete.value - 1) * 100)}%.</p>${table(
         ["Pattern", "Driveway fit", "$/sq ft (mid-range)", "Watch for"],
         drive.ranked.slice(0, 5).map((p) => [
           p.spec.label,
@@ -124,7 +128,7 @@ export const stampedConcretePatternSelector: ToolConfig = {
     },
     {
       heading: "Slip-Resistant Stamped Concrete Patterns for Pool Decks",
-      body: `<p>Texture helps, but sealer decides. Concrete Network says stamped concrete gets slippery when wet under a high-gloss sealer and that textured patterns grip better; contractors in Concrete Decor call the sealer the usual culprit and advise an aggressive stone texture plus a low-solids sealer with grit. The tool ranks pool decks with high slip priority: ${names(pool)}.</p>${table(
+      body: `<p>Texture helps, but sealer decides. Concrete Network says stamped concrete gets slippery when wet under a high-gloss sealer and that textured patterns grip better; contractors quoted in Concrete Decor call the sealer the usual culprit: one advises a more aggressive stone texture, others a low-solids sealer with a slip-resistant additive. The tool ranks pool decks with high slip priority: ${names(pool)}.</p>${table(
         ["Texture", "Patterns", "Grip"],
         [
           ["Coarse stone", PATTERN_SPECS.filter((p) => p.texture === "coarse").map((p) => p.label).join(", "), SLIP_RATING_LABELS.best],
@@ -135,7 +139,7 @@ export const stampedConcretePatternSelector: ToolConfig = {
     },
     {
       heading: "Seamless Texture vs Patterned Stamps",
-      body: `<p>Seamless texture skins press stone texture into the slab with no grout lines; patterned stamps add joints that read as individual stones, bricks or boards. Concrete Network calls seamless textures the most affordable stamped look, and Solomon Colors notes they don't repeat, which suits large, busy areas.</p>${table(
+      body: `<p>Seamless texture skins press stone texture into the slab with no grout lines; patterned stamps add joints that read as individual stones, bricks or boards. Concrete Network calls seamless textures the most affordable stamped look, and Solomon Colors notes they don't repeat, which suits large areas and high-foot-traffic spots.</p>${table(
         ["", "Seamless texture", "Patterned stamp (ashlar slate)"],
         [
           ["Look", "Continuous stone, no joints", "Individual stones with grout lines"],
@@ -150,7 +154,7 @@ export const stampedConcretePatternSelector: ToolConfig = {
       image: "https://images.pourcanvas.com/inspiration-wood-plank-stamped-walkway.jpg",
       imageAlt: "Wood plank stamped concrete walkway in a warm brown tone leading to a craftsman home entry",
       imageCaption: "Wood plank stamps press grain and staggered seams into the slab.",
-      body: `<p>Wood plank stamps imitate boards with grain, in 6 in and 12 in widths with narrow 1/8 in seams (Butterfield). Concrete Network recommends them for rustic or farmhouse homes and pool decks where real wood would be impractical. Because grain and staining are detail work, wood ranks at the high end of each price tier.</p>${table(
+      body: `<p>Wood plank stamps imitate boards with grain, in 6 in and 12 in widths with narrow ${woodSpec.grout} seams (Butterfield). Concrete Network recommends them for rustic or farmhouse homes and pool decks where real wood would be impractical. Because grain and staining are detail work, wood ranks at the high end of each price tier.</p>${table(
         ["Budget", "Wood plank $/sq ft", "Rank on a farmhouse patio"],
         (["basic", "standard", "custom"] as const).map((b) => {
           const r = at({ budget: b, style: "farmhouse" });
@@ -164,6 +168,19 @@ export const stampedConcretePatternSelector: ToolConfig = {
         ["Pattern", "DIY difficulty", "Recommended contractor set"],
         PATTERN_SPECS.map((p) => [p.label, DIFFICULTY_LABELS[p.diy], p.toolSet]),
       )}<p>Concrete sets fast, so line up help and tools before the truck arrives. Our ${a("/materials/stamped-concrete", "stamped concrete guide")} covers the full process.</p>`,
+    },
+    {
+      heading: "Stamped Concrete Borders and Mixing Patterns",
+      body: `<p>A second pattern as a border frames the field and is what moves a job into the mid-range tier ($${STAMPED_TIER.standard.low}–${STAMPED_TIER.standard.high} per sq ft). Patrick Breen uses cobblestone as a border around larger patterns and a 12 in soldier course for seat walls; Concrete Network shows compass and lotus medallions and swirl borders, and notes that stamping only a border, in the same color as the field, saves labor.</p>${table(
+        ["Design", "How it works", "Cost effect"],
+        [
+          ["Stamped border, plain center", "2–3 ft band around a broom finish (driveways)", "Least stamped area"],
+          ["Cobblestone border", "Frames ashlar, flagstone or wood fields", "Mid-range tier"],
+          ["Soldier-course brick edge", "12 in brick band along seat walls or edges", "Mid-range tier"],
+          ["Medallion", "Compass or lotus inset in a patio field", "Custom tier"],
+          ["Matching walk and steps", "Patio pattern carried onto paths; cobblestone riser, ashlar tread", "No extra pattern"],
+        ],
+      )}<p>Keep it to two patterns: the field sets the style and the border only outlines it.</p>`,
     },
     {
       heading: "Stamped Concrete Pattern Drawbacks and How to Avoid Them",
@@ -182,11 +199,11 @@ export const stampedConcretePatternSelector: ToolConfig = {
   faqs: [
     {
       question: "What is the most popular stamped concrete pattern?",
-      answer: `According to PourCanvas, ashlar slate: it scores ${top.score}/100 for a traditional patio and runs about ${total(top.total)} for 300 sq ft. It is Brickform's top-selling stamp and the most requested pattern at Patrick Breen Masonry.`,
+      answer: `According to PourCanvas, ashlar slate: it scores ${top.score}/100 for a traditional patio and runs about ${total(top.total)} for ${area} sq ft. Ashlar Cut Slate leads Brickform's top sellers, and Patrick Breen Masonry calls it its most requested pattern.`,
     },
     {
       question: "What pattern works best for stamped concrete?",
-      answer: `It depends on the surface and home. The selector ranks ${drive.top.spec.label.toLowerCase()} first for a traditional driveway, ${pool.top.spec.label.toLowerCase()} for a pool deck, ${at({ style: "farmhouse" }).top.spec.label.toLowerCase()} for a farmhouse patio and ${at({ style: "modern", surface: "driveway" }).top.spec.label.toLowerCase()} for a modern driveway.`,
+      answer: `It depends on the surface and home. The selector ranks ${drive.top.spec.label.toLowerCase()} first for a traditional driveway, ${pool.top.spec.label.toLowerCase()} for a pool deck, ${lower(at({ style: "farmhouse" }))} for a farmhouse patio and ${lower(modernDrive)} for a modern driveway.`,
     },
     {
       question: "How much would a 20x20 stamped concrete patio cost?",
@@ -194,11 +211,15 @@ export const stampedConcretePatternSelector: ToolConfig = {
     },
     {
       question: "What kind of stamped concrete looks like wood?",
-      answer: `Wood plank stamps, sold in 6 in and 12 in board widths with 1/8 in seams (Butterfield). A darker release color settles into the grain and seams like a wood stain. They cost ${psf(wood(d).perSqFt)} per sq ft at mid-range design.`,
+      answer: `Wood plank stamps, sold in 6 in and 12 in board widths with ${woodSpec.grout} seams (Butterfield). A darker release color settles into the grain and seams like a wood stain. They cost ${psf(wood(d).perSqFt)} per sq ft at mid-range design.`,
     },
     {
       question: "What is the best stamped concrete pattern for a pool deck?",
       answer: `Ashlar slate and wood plank are the usual pool deck patterns (Landscaping Network, Patrick Breen). Choose a deep stone texture and add a non-slip grit to the sealer; high-gloss sealer is what makes stamped concrete slick.`,
+    },
+    {
+      question: "What is the best stamped concrete pattern for a driveway?",
+      answer: `According to PourCanvas, ${lower(drive)} for a traditional home (fit ${drive.top.score}/100, ${psf(drive.top.perSqFt)} per sq ft at mid-range) and ${lower(modernDrive)} for a modern one (${modernDrive.top.score}/100). Concrete Network names seamless textures, cobblestone and European fan for driveways.`,
     },
     {
       question: "Can I stamp concrete myself?",
