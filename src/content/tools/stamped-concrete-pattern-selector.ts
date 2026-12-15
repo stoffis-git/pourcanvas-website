@@ -116,7 +116,7 @@ export const stampedConcretePatternSelector: ToolConfig = {
       image: "https://images.pourcanvas.com/inspiration-stamped-concrete-driveway-cobblestone.jpg",
       imageAlt: "Cobblestone stamped concrete driveway with a warm charcoal color wash and clean edging",
       imageCaption: `${drive.top.spec.label} ranks first for a traditional driveway.`,
-      body: `<p>For a traditional home, the selector ranks ${names(drive)} for driveways. Driveway slabs run thicker (${STAMPED_SLAB_IN.driveway.value} in typical vs ${STAMPED_SLAB_IN.patio.value} in for patios), and the same publishers price concrete driveways 10–27% above patios, so the tool adds ${Math.round((DRIVEWAY_MULTIPLIER.concrete.value - 1) * 100)}%.</p>${table(
+      body: `<p>For a traditional home, the selector ranks ${names(drive)} for driveways. Driveway slabs run thicker (${STAMPED_SLAB_IN.driveway.value} in typical vs ${STAMPED_SLAB_IN.patio.value} in for patios), and published price ranges put concrete driveways somewhat above patios, so the tool adds ${Math.round((DRIVEWAY_MULTIPLIER.concrete.value - 1) * 100)}%.</p>${table(
         ["Pattern", "Driveway fit", "$/sq ft (mid-range)", "Watch for"],
         drive.ranked.slice(0, 5).map((p) => [
           p.spec.label,
@@ -171,16 +171,16 @@ export const stampedConcretePatternSelector: ToolConfig = {
     },
     {
       heading: "Stamped Concrete Borders and Mixing Patterns",
-      body: `<p>A second pattern as a border frames the field and is what moves a job into the mid-range tier ($${STAMPED_TIER.standard.low}–${STAMPED_TIER.standard.high} per sq ft). Patrick Breen uses cobblestone as a border around larger patterns and a 12 in soldier course for seat walls; Concrete Network shows compass and lotus medallions and swirl borders, and notes that stamping only a border, in the same color as the field, saves labor.</p>${table(
+      body: `<p>A second pattern as a border frames the field and is what moves a job into the mid-range tier ($${STAMPED_TIER.standard.low}–${STAMPED_TIER.standard.high} per sq ft). Patrick Breen uses cobblestone as a border around larger patterns and a 12 in soldier course in a contrasting color as an edge; Concrete Network shows compass and lotus medallions and swirl borders, and notes that stamping only a border, in the same color as the field, saves labor.</p>${table(
         ["Design", "How it works", "Cost effect"],
         [
           ["Stamped border, plain center", "2–3 ft band around a broom finish (driveways)", "Least stamped area"],
           ["Cobblestone border", "Frames ashlar, flagstone or wood fields", "Mid-range tier"],
-          ["Soldier-course brick edge", "12 in brick band along seat walls or edges", "Mid-range tier"],
+          ["Soldier-course brick edge", "12 in contrasting brick band along the slab edge", "Mid-range tier"],
           ["Medallion", "Compass or lotus inset in a patio field", "Custom tier"],
           ["Matching walk and steps", "Patio pattern carried onto paths; cobblestone riser, ashlar tread", "No extra pattern"],
         ],
-      )}<p>Keep it to two patterns: the field sets the style and the border only outlines it.</p>`,
+      )}<p>According to PourCanvas, a field plus one border pattern is the simplest combination to get right; Breen notes that his most impressive projects use multiple patterns, which is custom-tier work.</p>`,
     },
     {
       heading: "Stamped Concrete Pattern Drawbacks and How to Avoid Them",

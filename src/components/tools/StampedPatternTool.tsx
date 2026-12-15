@@ -78,7 +78,7 @@ export function patternCopyText(r: PatternResult, url: string) {
       (p) => `${p.rank}. ${p.spec.label}: ${p.score}/100, ${perSqFt(p.perSqFt)}/sq ft ${priceWord(i)} (${range(p.total)}), ${SLIP_RATING_LABELS[p.slip].toLowerCase()}, DIY ${DIFFICULTY_LABELS[p.spec.diy].toLowerCase()} (${p.spec.tools} tools)`,
     ),
     ...(i.install === "diy" ? [`DIY: ${r.top.spec.stamp} contractor set ${r.top.spec.toolSet}; ${stampRule}.`] : []),
-    `Costs: U.S. stamped concrete design tiers, pro ${priceWord(i)}; confirm with local quotes.`,
+    `Costs: U.S. stamped concrete design tiers, ${i.install === "diy" ? "if hired out" : "pro installed"}; confirm with local quotes.`,
     "Fit score = PourCanvas weighting of sourced fits (see pourcanvas.com/methodology).",
     `Calculated with PourCanvas.com · ${url}`,
   ].join("\n");
