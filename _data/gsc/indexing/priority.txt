@@ -1,4 +1,5 @@
 # Requested first, top to bottom (one URL per line). Validated demand, existing page unknown to Google (2026-11-19).
+https://pourcanvas.com/tools/stamped-concrete-pattern-selector
 # 2026-12-14 rank push batch 2 (pavers vs concrete rebuild, overlay guide depth, patio ideas budget):
 https://pourcanvas.com/blog/patio/concrete-patio-vs-pavers
 https://pourcanvas.com/materials/concrete-overlay

@@ -732,7 +732,7 @@ export const walkwayArticles: Article[] = [
       },
       {
         heading: "Herringbone and Geometric Stamps",
-        body: "Herringbone is the most recognized geometric walkway pattern — diagonal interlocking bricks at 45° that create motion and visual interest along the path's length. It's slightly more labor-intensive than running bond ($1–3/sq ft more) because aligning the geometry consistently takes more time. Geometric patterns generally suit formal entries and contemporary homes better than informal garden paths. A herringbone stamp in a buff or warm grey tone is the most Pinterest-friendly concrete walkway pattern — it photographs well and reads as designed from the street.",
+        body: "Herringbone is the most recognized geometric walkway pattern — diagonal interlocking bricks at 45° that create motion and visual interest along the path's length. It's slightly more labor-intensive than running bond ($1–3/sq ft more) because aligning the geometry consistently takes more time. Geometric patterns generally suit formal entries and contemporary homes better than informal garden paths. A herringbone stamp in a buff or warm grey tone is the most Pinterest-friendly concrete walkway pattern — it photographs well and reads as designed from the street. To compare herringbone with ashlar, wood plank and other stamps for a walkway, use the <a href='/tools/stamped-concrete-pattern-selector'>stamped concrete pattern selector</a>.",
         inspirationSlugs: ["herringbone-walkway-concrete", "herringbone-brick-walkway-red"],
       },
       {

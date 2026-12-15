@@ -65,7 +65,7 @@ export const patioArticles: Article[] = [
     sections: [
       {
         heading: "Ashlar Slate: The Modern Default",
-        body: "The ashlar slate pattern mimics cut stone with irregular rectangular blocks. It pairs well with a neutral gray or buff color wash and works in both modern and traditional backyards. Expect to pay $12–18 per sq ft installed. It's one of the most contractor-friendly patterns to stamp consistently, which tends to keep labor quotes competitive.",
+        body: "The ashlar slate pattern mimics cut stone with irregular rectangular blocks. It pairs well with a neutral gray or buff color wash and works in both modern and traditional backyards. Expect to pay $12–18 per sq ft installed. It's one of the most contractor-friendly patterns to stamp consistently, which tends to keep labor quotes competitive. To check whether ashlar or another pattern ranks first for your project, use the <a href='/tools/stamped-concrete-pattern-selector'>stamped concrete pattern selector</a>.",
         inspirationSlugs: ["ashlar-slate-patio-charcoal", "stamped-concrete-patio-grey"],
       },
       {
@@ -1101,7 +1101,7 @@ Natural grey costs nothing extra. For plain concrete patio cost by size, use the
         image: "https://images.pourcanvas.com/stamped-concrete-patterns-six-sample-panels.jpg",
         imageAlt: "Six stamped concrete pattern sample panels: ashlar slate, cobblestone, European fan, herringbone brick, wood plank and random stone",
         imageCaption: "Six common stamped concrete patterns side by side. Top row: ashlar slate, cobblestone, European fan. Bottom row: herringbone brick, wood plank, random stone.",
-        body: `Choosing between stamped concrete patterns is easier when you compare them side by side on the factors that matter most: cost, best application, durability, and maintenance. The table below summarizes the six major pattern families covered in this guide.
+        body: `Choosing between stamped concrete patterns is easier when you compare them side by side on the factors that matter most: cost, best application, durability, and maintenance. The table below summarizes the six major pattern families covered in this guide. For a ranking based on your own surface, home style and budget, try the <a href='/tools/stamped-concrete-pattern-selector'>stamped concrete pattern selector</a>.
 
 <table>
 <tr><th>Pattern</th><th>Cost/sq ft</th><th>Best For</th><th>Durability</th><th>Maintenance</th></tr>
