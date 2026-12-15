@@ -49,7 +49,7 @@ def save(name, dims, rows):
         w = csv.writer(f)
         w.writerow(dims + ["clicks", "impressions", "ctr", "position"])
         for r in rows:
-            w.writerow(r["keys"] + [r["clicks"], r["impressions"], round(r["ctr"], 4), round(r["position"], 2)])
+            w.writerow(r["keys"] + [r["clicks"], r["impressions"], round(r["ctr"], 4), round(r.get("position", 0), 2)])
     print(f"{name}: {len(rows)} rows")
 
 
