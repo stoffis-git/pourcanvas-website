@@ -1539,7 +1539,7 @@ export const drivewayArticles: Article[] = [
 <tr><td>Bluestone texture</td><td>Slate integral color</td><td>Dark Gray Antique Release</td><td>Dark blue-grey slate</td><td>Brickform</td></tr>
 <tr><td>Any pattern, darkest option</td><td>Carbon Black integral color</td><td>Black or Dark Gray release</td><td>Near-solid black</td><td>Brickform</td></tr>
 </table>
-<p>Sources: ${cite(SRC.butterfieldGuide, "Butterfield pattern selection guide")}, ${cite(SRC.brickformBlog, "Brickform color combinations")}. Butterfield's dark releases include Deep Charcoal, Storm Gray, Slate Gray, Smoke and Cape Cod Gray, and it warns not to choose colors from a computer screen (${cite(SRC.butterfieldRelease, "Butterfield Color")}). Ask your contractor for a sample panel. If you go with the Carbon Black integral, read the fading caveat below first.</p>`,
+<p>Sources: ${cite(SRC.butterfieldGuide, "Butterfield pattern selection guide")}, ${cite(SRC.brickformBlog, "Brickform color combinations")}. Butterfield's dark releases include Deep Charcoal, Storm Gray, Slate Gray, Smoke and Cape Cod Gray, and it warns not to choose colors from a computer screen (${cite(SRC.butterfieldRelease, "Butterfield Color")}). Ask your contractor for a sample panel. If you go with the Carbon Black integral, read the fading caveat below first. To compare gray and charcoal pairings side by side, preview them in our <a href="/tools/stamped-concrete-color-picker">stamped concrete colors</a> picker.</p>`,
       },
       {
         heading: "Stamped Patterns That Look Best in Black",

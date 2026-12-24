@@ -156,7 +156,7 @@ export const stampedConcreteColorPicker: ToolConfig = {
       )}<p>For integral color basics, see our ${a("/materials/colored-concrete", "colored concrete guide")}; for whole-patio palettes, our ${a("/blog/patio/patio-color-ideas", "patio color ideas")}.</p>`,
     },
     {
-      heading: "Stamped Concrete Color Combinations That Work",
+      heading: "Best Stamped Concrete Color Combinations",
       image: "https://images.pourcanvas.com/buff-stamped-concrete-patio-walnut-release-ashlar-slate.jpg",
       imageAlt: "Buff stamped concrete patio in an ashlar slate pattern with dark walnut release in the grout lines beside a white farmhouse",
       imageCaption: "Buff base, walnut release: darker in the grout lines.",

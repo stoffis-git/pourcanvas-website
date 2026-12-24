@@ -98,3 +98,14 @@ Data: `_planning/rank-push-2026-12/plan.md` (GSC L28 to 2026-12-01). None of the
 | /materials/concrete-pavers | Title "Concrete Pavers vs Poured Concrete" cannibalized "pavers vs concrete" (59 @43.6) | Concrete Pavers vs Poured Concrete: Cost and Styles | Concrete Pavers: Cost, Styles & Lifespan; contextual "pavers vs concrete" link to the blog |
 | /materials/concrete-overlay | "concrete overlay" 255 @58.2; 938 words, 0 tables | Concrete Overlay: Cost, How It Works, When to Use It | Concrete Overlay (YEAR): Types, Cost per Sq Ft & Lifespan. 11 H2s, 9 tables, figures from data/poolDeck.ts |
 | /blog/patio/concrete-patio-ideas | "concrete patio ideas on a budget" 101 @20.1 | unchanged | Budget tier table (6 tiers × 4 sizes) appended to the budget H2 |
+
+## 2026-12-24: Stamped concrete color picker re-check follow-up (links + anchor only)
+
+Data: `_data/gsc/2026-12-24/api/query_page_last28.csv`. The tool (/tools/stamped-concrete-color-picker, indexed 2026-12-19) outranks /blog/patio/stamped-concrete-patterns on "stamped concrete colors and patterns" (52 vs 75) and "stamped concrete patio colors" (47 vs 70). Titles, meta, H1 and intros unchanged; URLs unchanged. Re-check ~2027-01-21.
+
+| Page | Change |
+|---|---|
+| /blog/patio/stamped-concrete-patterns (FROZEN) | Anchor of the 2026-12-02 tool link changed from "stamped concrete color picker" to "stamped concrete colors and patterns" (sentence reworded, same section) |
+| /blog/patio/patio-color-ideas (FROZEN) | Additive: one sentence linking "stamped concrete color combinations" to the tool in "Stamped Concrete Patio Color Combinations" |
+| /blog/driveway/black-stamped-concrete | Additive: one sentence linking "stamped concrete colors" to the tool in "Base and Release Color Pairings" |
+| /tools/stamped-concrete-color-picker | H2 "Stamped Concrete Color Combinations That Work" → "Best Stamped Concrete Color Combinations" ("best stamped concrete color combinations" 5 impr @14.8, the page's best position) |
