@@ -189,7 +189,7 @@ export const stampedConcreteColorPicker: ToolConfig = {
       body: `<p>Concrete Network puts secondary color at ${pct(SECONDARY_SHARE.low)}–${pct(SECONDARY_SHARE.high)} of the surface: deep grout lines and rough slate take more, smooth textures less. For the preview and the heat estimate, PourCanvas assumes ${pct(TEXTURE_SHARE.coarse)} on coarse stone, ${pct(TEXTURE_SHARE.medium)} on cobble, fan and wood, and ${pct(TEXTURE_SHARE.smooth)} on brick, inside that range.</p>${table(
         ["Pattern", "Where the release ends up"],
         PATTERNS.map((p) => [p.label, p.releaseReads]),
-      )}<p>Browse ${a("/blog/patio/stamped-concrete-patterns", "stamped concrete patterns")} for the layouts.</p>`,
+      )}<p>See how 15 patios look in these ${a("/blog/patio/stamped-concrete-ideas", "stamped concrete patio ideas")}, with a cost for each.</p>`,
     },
     {
       heading: "Stamped Concrete Colors and Heat: Light vs Dark",
@@ -276,6 +276,7 @@ export const stampedConcreteColorPicker: ToolConfig = {
     { label: `Best Concrete Patio Colors for ${CURRENT_YEAR}`, to: "/blog/patio/patio-color-ideas" },
     { label: "Concrete Driveway Color Guide: Every Option Compared", to: "/blog/driveway/concrete-driveway-color-guide" },
     { label: "Stamped Concrete Patterns: 30+ Designs With Photos", to: "/blog/patio/stamped-concrete-patterns" },
+    { label: `15 Stamped Concrete Patio Ideas for ${CURRENT_YEAR}`, to: "/blog/patio/stamped-concrete-ideas" },
     { label: "Black Stamped Concrete: Colors, Patterns and Cost", to: "/blog/driveway/black-stamped-concrete" },
     { label: "Stamped Concrete: Cost, Patterns and When to Use It", to: "/materials/stamped-concrete" },
   ],

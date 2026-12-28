@@ -18,6 +18,7 @@ import {
 } from "@/lib/tools/data/lifetime";
 import { DECK_PRO } from "@/lib/tools/data/poolDeck";
 import { SLABCALC, a, htmlTable, pavingAt } from "../tools/_shared";
+import { stampedConcreteIdeas } from "./stampedConcreteIdeas";
 
 const pavers = perSqftRange(INSTALLED["concrete-paver"]);
 const plain = perSqftRange(INSTALLED["plain-concrete"]);
@@ -50,80 +51,7 @@ const plain1212 = exact(cvpTotal(12, 12, "plain-concrete"));
 const plain1216 = exact(cvpTotal(12, 16, "plain-concrete"));
 
 export const patioArticles: Article[] = [
-  {
-    slug: "stamped-concrete-ideas",
-    pillar: "patio",
-    title: `15 Stamped Concrete Patio Ideas for ${CURRENT_YEAR}`,
-    headline: "15 Stamped Concrete Patio Ideas That Look Expensive",
-    metaDescription:
-      "15 stamped concrete patio ideas with real cost ranges — ashlar slate at $12–18/sq ft to wood plank and cobblestone. Find the pattern that fits your home.",
-    targetKeywords: ["stamped concrete patio ideas", "stamped concrete patterns", "outdoor patio design"],
-    ogImage: "https://images.pourcanvas.com/patio-stamped-concrete-ideas.jpg",
-    publishedAt: "2026-03-31",
-    intro:
-      "Stamped concrete delivers the look of slate, stone, or brick on your patio at $12–18 per sq ft — roughly half the cost of natural materials. These 15 patterns cover every style from modern geometric to traditional cobblestone, with real cost ranges and tips for each. If you're also planning a driveway or front walkway, most of these patterns translate well to both surfaces.",
-    sections: [
-      {
-        heading: "Ashlar Slate: The Modern Default",
-        body: "The ashlar slate pattern mimics cut stone with irregular rectangular blocks. It pairs well with a neutral gray or buff color wash and works in both modern and traditional backyards. Expect to pay $12–18 per sq ft installed. It's one of the most contractor-friendly patterns to stamp consistently, which tends to keep labor quotes competitive. To check whether ashlar or another pattern ranks first for your project, use the <a href='/tools/stamped-concrete-pattern-selector'>stamped concrete pattern selector</a>.",
-        inspirationSlugs: ["ashlar-slate-patio-charcoal", "stamped-concrete-patio-grey"],
-      },
-      {
-        heading: "Herringbone Brick",
-        body: `Classic herringbone brick stamping gives a traditional red-brick feel for less than real brick pavers (${perSqftRange(INSTALLED["clay-brick"])}/sq ft for clay brick pavers vs. $12–18 for stamped). The interlocking diagonal layout also holds up better over time since there are no gaps for weeds or frost heave. A warm buff or sandstone color wash suits craftsman and colonial homes best.`,
-        inspirationSlugs: ["herringbone-brick-patio"],
-      },
-      {
-        heading: "Random Flagstone",
-        body: "Random flagstone stamping is the most popular pattern in North America — and it shows. It fits almost any landscape style: cottage gardens, traditional ranches, contemporary yards. The organic, irregular shapes are forgiving of slight color variations, which makes it easier to patch or extend years down the line without visible seams. On a patio with mature landscaping, flagstone stamping reads as if the slab grew there. Cost is middle-range: $13–17/sq ft depending on color complexity. For front walkways, the same flagstone stamp translates perfectly.",
-        inspirationSlugs: ["flagstone-patio-grey", "flagstone-stamped-patio-buff"],
-      },
-      {
-        heading: "Wood Plank",
-        body: "Stamped wood-plank concrete looks remarkably realistic when executed with multiple color layers. It works especially well around pools where real wood would warp or splinter — and it eliminates the annual refinishing that wood decking requires. The difference between convincing and cheap-looking wood plank comes down to color layering: a base pour color plus hand-applied accent tones in varying shades replicate grain variation. A single pour color stamped with a plank pattern looks like concrete with lines. At $14–18/sq ft, it costs more than basic stamping but less than actual IPE or redwood decking at $20–40/sq ft installed.",
-        inspirationSlugs: ["patio-wood-plank-concrete", "wood-plank-stamped-walkway"],
-      },
-      {
-        heading: "Cobblestone Border",
-        body: "Rather than stamping the entire patio, a cobblestone stamp border with a smooth-finished interior frames the space cleanly and saves significant cost. On a 400 sq ft patio, stamping only the 18-inch border band rather than the full surface can reduce the stamping premium by 40–60%. The border runs roughly $8–12 per linear foot versus $12–18/sq ft for full coverage. The border approach also holds up better over time — the full field stays easy to patch, while the decorative perimeter provides all the visual interest.",
-        inspirationSlugs: ["cobblestone-stamped-patio", "cobblestone-driveway-border"],
-      },
-      {
-        heading: "Terracotta and Travertine",
-        body: "Two color directions that consistently photograph well: terracotta-toned stamping suits Mediterranean, Spanish Colonial, and ranch-style homes — the warm, orange-earthen tones complement stucco, adobe, and tile roof exteriors. Travertine-look stamping (warm ivory or buff tones with a slight veined texture) is the most popular pool-adjacent choice because it reflects heat better than charcoal or grey, stays cool underfoot in direct sun, and pairs with virtually every pool coping and tile style. Both finishes run $12–18/sq ft; travertine stamps tend to sit at the higher end because the texture detail requires more precise stamping technique.",
-        inspirationSlugs: ["terracotta-stamped-patio", "pool-deck-travertine"],
-      },
-      {
-        heading: "Sealing: The Step Most Homeowners Skip",
-        body: "Every stamped concrete patio requires resealing every 2–3 years to maintain color depth and protect the surface from UV fading, staining, and freeze-thaw damage. A film-forming acrylic or polyurethane sealer ($1–3/sq ft professionally applied) enhances the color wash and gives the surface its wet-look or satin finish. Without sealing maintenance, stamped concrete fades to a dull, washed-out version of itself within 3–5 years. Budget $300–600 per application for professional resealing on a 300 sq ft patio — and include this in your long-term ownership calculation when comparing stamped concrete to plain concrete. Driveway and walkway stamped surfaces follow the same sealing schedule.",
-      },
-      {
-        heading: "Hiring the Right Contractor",
-        body: "Stamped concrete is one of the most skill-dependent concrete applications. The stamps must be pressed during a precise window — too early and the surface is too wet; too late and the concrete is too stiff to accept the pattern. A crew that works efficiently and in sync is what separates a crisp, well-defined stamp from a blurry one. Ask every contractor for photos of completed stamped patio projects — not driveways, not plain slabs. Look for consistent pattern depth, clean color wash application without blotching, and sharp detail at the edges and around steps. References from past customers who had stamped work done 3–5 years ago (so you can ask about long-term performance) are more valuable than recent project photos alone.",
-      },
-      {
-        heading: "Stamped Concrete Lifespan and Resale Value",
-        body: "A properly installed stamped concrete patio lasts 25–40 years. The surface value declines if sealing is neglected — faded, chalky stamped concrete reads as deferred maintenance rather than an upgrade. For resale, a well-maintained stamped patio typically adds $5,000–15,000 to perceived property value depending on size and quality, according to most real estate agent guidance. The caveat: an outdated color choice (heavy earth tones with excessive color release that were popular in the early 2000s) can actually work against you with buyers who associate them with aging finishes. Neutral contemporary tones — charcoal, medium grey, warm buff — have the longest visual shelf life and the broadest buyer appeal. If you're planning a new stamped patio with resale in mind within 10 years, choose a tone on the neutral side of the color spectrum. The same logic applies to stamped driveways and walkways.",
-        inspirationSlugs: ["stamped-concrete-patio-grey"],
-      },
-    ],
-    relatedSlugs: ["concrete-patio-cost", "patio-color-ideas"],
-    relatedMaterials: ["stamped-concrete"],
-    faqs: [
-      {
-        question: "What stamped concrete patterns look most like real stone?",
-        answer: "Ashlar slate and random flagstone are the closest approximations. Ashlar replicates cut stone with geometric rectangular blocks; random flagstone mimics irregular natural stone with organic shapes. Both look convincing from normal viewing distances when multi-layer color is applied — a single pour color without accent tones gives away the stamp.",
-      },
-      {
-        question: "How much does stamped concrete cost per square foot in 2026?",
-        answer: "Stamped concrete costs $12–18 per sq ft installed in 2026. The range reflects pattern complexity and regional labor — cobblestone and intricate multi-stamp designs sit at the high end; simpler patterns like running bond brick are closer to $12–14. Plain broom-finish concrete runs $6–10/sq ft for comparison.",
-      },
-      {
-        question: "Which stamped concrete pattern works best for small patios?",
-        answer: "Large-scale patterns — ashlar slate, wide wood planks, or large flagstone — make small spaces read as bigger. Small, busy patterns like cobblestone or fine brick chop up the surface and emphasize limited square footage. Running the pattern diagonally at 45 degrees to the house also expands the perceived size without changing the material.",
-      },
-    ],
-  },
+  stampedConcreteIdeas,
   {
     slug: "concrete-patio-cost",
     pillar: "patio",

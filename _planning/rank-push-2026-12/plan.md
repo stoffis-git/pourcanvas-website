@@ -86,3 +86,24 @@ All recommendations accepted:
 4. Concrete driveway cost: slabcalc hand-off link only.
 5. Homepage (FROZEN) edits for row 1 are approved; log them in frozen-changes.md.
 6. Hard-coded "2026" in titles is replaced with the year constant.
+
+## Re-check 2026-12-28 (GSC, last 28 days, web, bot queries excluded)
+
+Pulled 2026-12-28 (`_data/gsc/2026-12-28/`), compared with the 2026-12-01 pull. The latest days are incomplete and the period includes Christmas.
+
+| Cluster | Then: impressions @ position | Now | Read |
+|---|---|---|---|
+| 1 Paver calculator | 570 @23.5 | 484 @27.9 | Worse, see below |
+| 2 Stamped vs pavers | 745 @63.1 | 609 @61.1 | Tool 91.1 → 62.2 as the redirect takes effect |
+| 3 Pavers vs concrete | 355 @53.5 | 458 @55.3 | Blog 56.7 → 52.4; flat overall |
+| 4 Overlay / resurfacing | 733 @54.6 | 3,259 @40.7 | `/materials/concrete-overlay` 54.2 → 40.7 |
+| 5 Patio ideas on a budget | 134 @17.4 | 707 @13.8 | Better |
+| 6 Stamped patio ideas | 113 @24.6 | 721 @11.5 | Better before the image pass (ideas page 26.8 → 14.8) |
+| 7 Paver patio / install cost | 399 @49.8 | 805 @40.6 | Better |
+| 8 Concrete driveway cost | 1,511 @34.8 | 2,979 @22.3 | Best mover, 2 clicks |
+
+Clusters 1–7 have 0 web clicks in this period.
+
+**Paver calculator.** The homepage ranked 6–10 for these queries in late November and has since faded; `/tools` held 8–10 until the week of Dec 14 and shows no impressions in the week of Dec 21; `/tools/paver-calculator` is stuck at 47–49. The timing matches the Dec 2 consolidation, but the cause is unproven and volumes are small. Needs a decision before the March–May season.
+
+**Ideas page image pass (row 6), 2026-12-28.** `/blog/patio/stamped-concrete-ideas` promised 15 ideas and showed 7. Now 15 numbered ideas with one photo each (15 new ChatGPT images, prompts in `master-pin-tracker.csv`), a pattern × cost/grip/DIY table, a color × heat table, all prices from the tool data, unsourced figures removed (resale value, border price per linear foot, wood decking prices). All page text incl. title, meta, alt texts and captions, plus the new link sentence on the color picker, written by Kimi K3.1 Pro via `/unwatermarked-copy`; the wording lives in `src/content/articles/stamped-concrete-ideas.json` and is not edited by hand. Blind AI-likeness scores by round: 6.0/5.5, 5.5/6.0, 6.0/5.5, 5.0/5.4, 5.5/4.7 (goal 4.0 missed; user approved publishing around 5), then four fact fixes. Not a FROZEN page. Baseline since Nov 30: web 1 click / 2,233 impressions, images 19 / 3,535; "stamped concrete patio ideas" 334 @9.6. Re-check late January.

@@ -107,6 +107,16 @@ def plate_line(ai_prompt):
             f"camera position, not from rotating the car.") if m else ""
 
 
+def stamped_line(ai_prompt):
+    """Keep stamped concrete from rendering as loose pavers; appended after Gemini so it can't be dropped (2026-12-28)."""
+    return ("\nStamped concrete, not pavers: one continuous poured slab with a clean formed edge about 4 inches thick. Joints are "
+            "shallow rounded grooves pressed into the slab, concrete-colored or darker from release powder, never open gaps, sand "
+            "or loose units, and no stepped or toothed outer edge. The base color runs continuously across neighboring stones "
+            "with only soft mottling, and the faces carry the pressed stone, brick or wood texture. A few thin straight saw-cut "
+            "control joints cross the slab.\nThe garden is lived-in but maintained: a mown lawn and beds kept off the slab, "
+            "natural variation without weeds or overgrowth covering the patio edge.") if "stamped" in ai_prompt.lower() else ""
+
+
 def cmd_prompts(filenames):
     rows, fields = load()
     client = genai.Client(api_key=os.environ["GOOGLE_API_KEY"])
@@ -116,7 +126,7 @@ def cmd_prompts(filenames):
         src = r["ai_prompt"] + f" {LANDSCAPE if landscape(r) else PORTRAIT} {KEEP}"
         prompt, label = build(client, src)
         tail = "\nAspect ratio: 3:2 landscape." if landscape(r) else "\nAspect ratio: 3:4 portrait."
-        r.update(final_prompt=prompt + camera_line(r["ai_prompt"]) + plate_line(r["ai_prompt"]) + tail, prompt_variation=label, generator="chatgpt", image_generated="pending")
+        r.update(final_prompt=prompt + camera_line(r["ai_prompt"]) + stamped_line(r["ai_prompt"]) + plate_line(r["ai_prompt"]) + tail, prompt_variation=label, generator="chatgpt", image_generated="pending")
         subjects[Path(fn).stem] = r["final_prompt"]
         print(f"{fn}: {label}")
     og.save_csv(og.CSV_PATH, rows, fields)

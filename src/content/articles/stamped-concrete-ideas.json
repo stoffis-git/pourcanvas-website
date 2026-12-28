@@ -1,0 +1,247 @@
+{
+  "title": "15 Stamped Concrete Patio Ideas for {{YEAR}}: Costs & Styles",
+  "headline": "15 Stamped Concrete Patio Ideas for Your Backyard",
+  "metaDescription": "Find a stamped concrete patio look among 15 illustrated ideas, with {{YEAR}} installed prices from {{basic}} per sq ft for one pattern and one color.",
+  "intro": "<p>Among these stamped concrete patio ideas, ashlar slate suits most houses and seamless slate fits a plain modern look. In {{YEAR}}, a stamped concrete patio in the US with two colors or an added border costs {{midrange}} per sq ft installed, or {{midrange300}} for 300 sq ft. One pattern in one color costs {{basic}}. <a href='/tools/stamped-concrete-pattern-selector'>Find your pattern</a>.</p>",
+  "picks": {
+    "heading": "A few common backyard situations",
+    "headers": [
+      "How you will use the space",
+      "Look at",
+      "Why"
+    ],
+    "rows": [
+      [
+        "Dining chairs move often",
+        "Seamless slate",
+        "Shallow, joint-free texture eases placement"
+      ],
+      [
+        "A separate fire pit seating area",
+        "Circular stone rings",
+        "The rings mark the seating area"
+      ],
+      [
+        "Barefoot on sunny afternoons",
+        "Cream or buff concrete",
+        "Both reflect more sunlight than dark colors"
+      ],
+      [
+        "Decoration only at the edge",
+        "Cobblestone border",
+        "A plain concrete center"
+      ],
+      [
+        "Steps between door and patio",
+        "Stamped steps",
+        "Stone-textured tops with rounded cobble faces"
+      ]
+    ]
+  },
+  "ideas": [
+    {
+      "id": "ashlar-slate",
+      "heading": "Ashlar slate for an easy all-around fit",
+      "priceLine": "Installed: {{cost:ashlar-slate}} per sq ft, two colors or a border",
+      "body": "<p>Ashlar slate is a dependable first choice because its squares and rectangles suit most house exteriors. The staggered layout also disguises a control joint, a planned cut that gives concrete a place to crack. Following a stone line makes the cut less noticeable.</p>",
+      "imageAlt": "Gray ashlar slate concrete patio beside a white two-story house",
+      "imageCaption": "Charcoal lines outline the gray squares and rectangles."
+    },
+    {
+      "id": "herringbone",
+      "heading": "Herringbone brick where the detail stays visible",
+      "priceLine": "Installed: {{cost:herringbone-brick}} per sq ft, two colors or a border",
+      "body": "<p>Herringbone brick takes extra hand detailing, and a big dining set hides much of the zigzag. Keep it for a small seating area or the clear space outside your back door, where the work stays visible.</p>",
+      "imageAlt": "Brick-red herringbone concrete patio outside a red brick colonial house",
+      "imageCaption": "Gray lines and a straight edge frame the diagonal bricks."
+    },
+    {
+      "id": "flagstone",
+      "heading": "Random flagstone for a garden patio",
+      "priceLine": "Installed: {{cost:random-stone}} per sq ft, two colors or a border",
+      "body": "<p>Random flagstone follows a curved garden edge naturally. Its irregular joints can complicate furniture placement, and texture pressed too deep can make chair and table legs rock. It suits a garden sitting area better than the main outdoor dining spot.</p>",
+      "imageAlt": "Buff and tan flagstone-look concrete curving beside a cottage garden",
+      "imageCaption": "Irregular buff and tan shapes meet a curved lawn edge."
+    },
+    {
+      "id": "wood-plank",
+      "heading": "Wood plank concrete without deck repairs",
+      "priceLine": "Installed: {{cost:wood-plank}} per sq ft, two colors or a border",
+      "body": "<p>Wood plank concrete gives you the deck look without loose boards, popped fasteners, rot, or splinters. A second shade, called release color, catches in the grain and low spots and gives the boards depth. Compare both colors on a sample before approving the work.</p>",
+      "imageAlt": "Weathered brown-gray wood plank concrete patio outside a white farmhouse",
+      "imageCaption": "Wood grain and knots texture the brown-gray concrete boards."
+    },
+    {
+      "id": "cobblestone-border",
+      "heading": "A cobblestone border around plain concrete",
+      "priceLine": "Installed: {{bandTotal}} total for a 20 x 20 ft patio with a stamped cobblestone edge",
+      "body": "<p>On a 20 x 20 ft patio, a cobblestone band 18 inches wide covers {{bandArea}} sq ft. The remaining 289 sq ft of brushed concrete costs {{plain}} per sq ft; the border costs {{midrange}} per sq ft. Stamping all 400 sq ft in two colors totals {{full400}}. A patio stamped in one pattern and one color totals {{basic400}} and can be the cheaper patterned option.</p>",
+      "imageAlt": "Light gray brushed concrete patio with a charcoal cobblestone border",
+      "imageCaption": "Charcoal cobblestones frame the pale brushed concrete corner."
+    },
+    {
+      "id": "terracotta",
+      "heading": "Terracotta tile for a warm stucco exterior",
+      "priceLine": "Installed: {{midrange}} per sq ft, two colors or a border",
+      "body": "<p>Terracotta-colored concrete squares fit a white stucco house with a clay roof and arched doorway. White mineral deposits can leave a haze that shows more clearly on red concrete than on natural gray.</p>",
+      "imageAlt": "Terracotta-colored concrete tile patio beside white stucco and an arched doorway",
+      "imageCaption": "Orange-red squares and sandy lines beside white stucco."
+    },
+    {
+      "id": "travertine",
+      "heading": "Ivory travertine for a pale, cooler patio",
+      "priceLine": "Installed: {{midrange}} per sq ft, two colors or a border",
+      "body": "<p>An ivory and cream travertine-look stamp gives you the palest surface here. A new cream surface reflects {{reflect:cream}} of sunlight, while charcoal reflects {{reflect:charcoal}}, so cream should be easier on bare feet in full sun.</p>",
+      "imageAlt": "Ivory and beige travertine-look concrete beside a cream stucco house",
+      "imageCaption": "Ivory and beige rectangles with thin tan lines."
+    },
+    {
+      "id": "seamless-slate",
+      "heading": "Seamless slate for a simple modern patio",
+      "priceLine": "Installed: {{seamlessBasic}} per sq ft for one color; {{cost:texture}} per sq ft for two colors",
+      "body": "<p>Seamless slate adds shallow stone texture without outlines around individual stones. When every square foot is stamped, its one-color version is the cheapest option here and suits a modern look. You give up ashlar slate's dark outlines and mixed stone sizes. Without those details, a large slab can look plain.</p>",
+      "imageAlt": "Gray seamless slate concrete outside a flat-roof cedar-clad house",
+      "imageCaption": "Two straight saw cuts cross the joint-free gray texture."
+    },
+    {
+      "id": "slate-tile-grid",
+      "heading": "Large slate tile with a precise square grid",
+      "priceLine": "Installed: {{cost:large-tile}} per sq ft, two colors or a border",
+      "body": "<p>Large slate tiles look crisp when the grid runs square to the house. The first row sets every later row, so a slight drift at the start can leave the whole patio looking crooked.</p>",
+      "imageAlt": "Gray-beige slate-look concrete squares beside wide sliding glass doors",
+      "imageCaption": "Gray-beige squares meet at right angles beside the house."
+    },
+    {
+      "id": "running-bond",
+      "heading": "Running bond brick for calm, traditional rows",
+      "priceLine": "Installed: {{cost:running-bond-brick}} per sq ft, two colors or a border",
+      "body": "<p>Running bond staggers brick-shaped rectangles in parallel rows, a calmer look than herringbone beside a traditional house. Brick stamps have the weakest wet grip of these patterns, so avoid them beside a pool. The <a href='/tools/pool-deck-finish-selector'>pool deck finish selector</a> compares other surfaces.</p>",
+      "imageAlt": "Reddish-brown running bond concrete beside a white house and picket gate",
+      "imageCaption": "Staggered reddish-brown rows and a white picket gate."
+    },
+    {
+      "id": "european-fan",
+      "heading": "European fan for a small sitting area",
+      "priceLine": "Installed: {{cost:european-fan}} per sq ft, two colors or a border",
+      "body": "<p>European fan arranges curved rectangular cobbles in overlapping arcs. A small patio lets you take in several arcs from the door. On a large dining patio, chairs and table legs break them up.</p>",
+      "imageAlt": "Gray fan-patterned concrete curves past an ivy-covered cottage and an iron bistro set",
+      "imageCaption": "Overlapping warm gray arcs around a round iron table."
+    },
+    {
+      "id": "basket-weave",
+      "heading": "Basket weave brick with room for full blocks",
+      "priceLine": "Installed: {{cost:basket-weave}} per sq ft, two colors or a border",
+      "body": "<p>Basket weave turns pairs of bricks in alternating directions, building square blocks across the patio. Before the pour, the installer has to choose a starting point and border width so whole blocks meet the slab edges.</p>",
+      "imageAlt": "Tan-brown basket weave concrete beside a clay pot and brick chimney",
+      "imageCaption": "Alternating brick pairs form tan-brown woven squares."
+    },
+    {
+      "id": "fire-pit-circle",
+      "heading": "A circular fire pit patio with hand-shaped rings",
+      "priceLine": "Installed: {{custom}} per sq ft; {{circleTotal}} total for a circle 16 ft across",
+      "body": "<p>Stone rings mark out a separate seating area for the fire pit and its chairs. If you want a round patio without a fire pit, this <a href='/inspiration/circle-patio-pattern'>circular patio</a> shows another layout. Straight-row stamps cannot follow the curves used here, so the installer shapes each ring joint by hand. Choose this layout when the fire pit will be the main gathering spot.</p>",
+      "imageAlt": "Round buff and brown concrete patio with stone rings and an unlit fire pit",
+      "imageCaption": "Buff and brown rings circle an unlit stone fire pit."
+    },
+    {
+      "id": "two-tone-border",
+      "heading": "A two-tone border that finishes plain ashlar",
+      "priceLine": "Installed: {{midrange}} per sq ft, two colors or a border",
+      "body": "<p>A dark band finishes plain ashlar without adding a second pattern. New charcoal reflects {{reflect:charcoal}} of sunlight, while light gray reflects {{reflect:light-gray}}. In full afternoon sun, a lighter border will be cooler under bare feet.</p>",
+      "imageAlt": "Light gray ashlar concrete patio with a smooth charcoal border",
+      "imageCaption": "A smooth charcoal band edges the light gray ashlar."
+    },
+    {
+      "id": "stamped-steps",
+      "heading": "Stamped concrete steps planned as their own job",
+      "priceLine": "Installed: steps quoted separately from the patio",
+      "body": "<p>For two or more steps, plan a separate pour so the crew can form and finish the flight on its own. Narrow step tops call for a flexible texture tool because regular patio stamps can be too stiff to fit them easily. South Jersey contractor Patrick Breen Masonry recommends rounded, textured front edges for safer footing. These <a href='/inspiration/stamped-concrete-steps-entry'>stamped entry steps</a> show another mix of textures on the tops and vertical faces.</p>",
+      "imageAlt": "Three wide concrete steps with tan textured tops and cobblestone faces",
+      "imageCaption": "Tan textured step tops above rounded cobblestone faces."
+    }
+  ],
+  "patternTable": {
+    "headers": [
+      "Pattern",
+      "Installed price per sq ft, two colors or a border",
+      "300 sq ft, two colors or a border",
+      "Wet grip",
+      "DIY difficulty"
+    ],
+    "patterns": {
+      "ashlar-slate": "Ashlar slate",
+      "random-stone": "Random flagstone",
+      "wood-plank": "Wood plank",
+      "cobblestone": "Cobblestone",
+      "herringbone-brick": "Herringbone brick",
+      "running-bond-brick": "Running bond brick",
+      "texture": "Seamless slate texture",
+      "european-fan": "European fan",
+      "large-tile": "Large slate tile",
+      "basket-weave": "Basket weave brick"
+    },
+    "grip": {
+      "best": "Best",
+      "good": "Good",
+      "fair": "Fair"
+    },
+    "diy": {
+      "easy": "Easy",
+      "moderate": "Moderate",
+      "hard": "Hard"
+    }
+  },
+  "colorTable": {
+    "headers": [
+      "Base color",
+      "Sunlight reflected",
+      "Full-sun heat above the white reference"
+    ],
+    "colors": {
+      "cream": "Cream",
+      "terra-cotta": "Terracotta",
+      "buff": "Buff",
+      "light-gray": "Light gray",
+      "tan": "Tan",
+      "medium-gray": "Medium gray",
+      "brick-red": "Brick red",
+      "brown": "Brown",
+      "charcoal": "Charcoal"
+    }
+  },
+  "sections": [
+    {
+      "id": "prices",
+      "heading": "Stamped concrete patio cost by pattern",
+      "body": "<p>Installed prices are {{basic}} per sq ft for one pattern and one color, {{midrange}} with two colors or a border, and {{custom}} for details shaped by hand, multiple patterns, or three or more colors. We combine national figures from HomeAdvisor, HomeGuide, Fixr, LawnStarter, and Concrete Network for these rounded {{YEAR}} planning ranges.</p>{{patternTable}}<p>The DIY rating compares one stamp with another, not the work of pouring and finishing the slab.</p>"
+    },
+    {
+      "id": "color-heat",
+      "heading": "Concrete color and heat in full sun",
+      "body": "<p>The base color is the patio's main shade. Compare it and the darker release color against your siding with the <a href='/tools/stamped-concrete-color-picker'>color picker</a>; these <a href='/blog/patio/patio-color-ideas'>patio color ideas</a> offer more combinations.</p><p>The color measurements come from Lawrence Berkeley National Laboratory and Solomon Colors. The heat estimates compare each color with a white base that reflects {{reflectWhite}}. Every 10-point drop in reflected sunlight adds about {{degPer10}} to the estimated peak surface temperature in full sun.</p>{{colorTable}}"
+    },
+    {
+      "id": "care-quote",
+      "heading": "Care for the slab and check the contractor's quote",
+      "body": "<p>Clean and reseal the slab every {{resealFreeze}} years where winters freeze and thaw, or every {{resealMild}} years in mild climates. Sealer is the clear coat protecting the surface. Reseal when water stops beading, the color fades, or the shine disappears. Professional cleaning and resealing costs {{resealPsf}} per sq ft, or {{reseal300}} for 300 sq ft.</p><p>Heavy or built-up coats can trap moisture, leaving a white or flaking finish. During the first winter, keep de-icing chemicals off even a slab poured the previous spring.</p><p>Roots, freezing and thawing, and shifting ground can crack the slab, and repairs are hard to hide. HomeGuide estimates a lifespan of {{lifespan}} years, while Angi, HomeAdvisor, and Fixr put it at about 25.</p><p>Check the contractor's portfolio, samples, and references; visit work that is three to five years old if possible. Ask for a joint layout with the quote. For a slab four inches thick, control joints should be 8 to 12 feet apart and follow pattern lines where possible.</p>"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are stamped concrete patios slippery when wet?",
+      "answer": "<p>Wet stamped concrete can be slippery, especially with high-gloss sealer. Coarse stone textures improve footing. A non-slip additive in or on the sealer reduces slipping, but no additive makes the slab slip-proof.</p>"
+    },
+    {
+      "question": "What is a good stamped concrete pattern for a small patio?",
+      "answer": "<p>Seamless slate suits a small patio because it adds texture without crowding the slab with joint lines. Herringbone and cobblestone offer more detail. These <a href='/blog/patio/stamped-concrete-patterns'>stamped concrete patterns</a> show more layouts.</p>"
+    },
+    {
+      "question": "Is stamped concrete cheaper than pavers?",
+      "answer": "<p>The entry rate is identical for both: one-color stamped work costs {{basic}} per sq ft, while installed concrete pavers cost {{concretePaver}}. Pavers reach a higher maximum, and two-color stamping starts above the paver minimum. Damaged pavers can be replaced individually, while slab cracks are hard to hide. The <a href='/tools/stamped-concrete-vs-pavers-cost-calculator'>cost calculator</a> includes upkeep in its 10- and 20-year totals.</p>"
+    },
+    {
+      "question": "How long does stamped concrete color last?",
+      "answer": "<p>Solomon Colors says its color mixed through the concrete will not fade, while color added to the surface can last for decades with care. For a different shade later, the surface can be recolored.</p>"
+    }
+  ]
+}
