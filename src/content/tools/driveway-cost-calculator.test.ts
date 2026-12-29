@@ -421,7 +421,7 @@ describe("QA r3", () => {
 
 describe("long-drive tokens (FAQ)", () => {
   it("match the engine for a 12 x 1,000 ft drive (freeze-thaw, national, DIY, 20 years)", () => {
-    const inputs = { ...DRIVE_DEFAULT_INPUTS, length: 1000, width: 12, years: 20 };
+    const inputs = { ...DRIVE_DEFAULT_INPUTS, length: 1000, width: 12, years: 20 as const };
     const r = calculateDriveway(inputs);
     const pro = calculateDriveway({ ...inputs, upkeep: "pro" });
     expect(DRIVEWAY_TOKENS.longArea).toBe("12,000");
