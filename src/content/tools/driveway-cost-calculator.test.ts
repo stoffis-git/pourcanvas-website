@@ -504,5 +504,10 @@ describe("QA round 2 (display)", () => {
   it("uses the target pages' real titles as Related Guides anchors where a content config holds them", () => {
     const g = drivewayCostCalculator.relatedGuides.find((x) => x.to === "/blog/driveway/concrete-driveway-vs-asphalt")!;
     expect(g.label).toBe("Concrete vs Asphalt Driveway: Which Is Right for You?");
+    // The guide sentence keeps the copy-key anchors.
+    expect(drivewayCostCalculator.guideSentence!.map((x) => x.label)).toEqual([
+      copyJson.relatedGuides["/blog/driveway/concrete-driveway-vs-asphalt"],
+      copyJson.relatedGuides["/blog/driveway/concrete-driveway-cost"],
+    ]);
   });
 });

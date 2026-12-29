@@ -169,6 +169,8 @@ export interface ToolConfig {
   faqs: FAQ[];
   relatedTools: string[];
   relatedGuides: { label: string; to: string }[];
+  /** Anchors of the "For the full background" sentence when they differ from relatedGuides[0..1] (default: those two). */
+  guideSentence?: { label: string; to: string }[];
   nextStep?: { slug: string; label: string };
   /** Small cross-link under "Last updated", e.g. to hand count intent to the paver calculator. */
   topLink?: { lead: string; to: string; label: string };

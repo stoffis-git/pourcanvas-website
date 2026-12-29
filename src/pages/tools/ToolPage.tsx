@@ -28,7 +28,7 @@ const ToolPage = () => {
 
   const url = `/tools/${tool.slug}`;
   const related = tool.relatedTools.map((s) => toolsBySlug.get(s)).filter((t): t is NonNullable<typeof t> => !!t);
-  const [g1, g2] = tool.relatedGuides;
+  const [g1, g2] = tool.guideSentence ?? tool.relatedGuides;
   const ads = adBreaks(tool.sections.map((s) => s.body));
 
   return (

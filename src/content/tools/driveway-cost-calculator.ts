@@ -489,6 +489,8 @@ export function buildDrivewayTool(copy: DrivewayCopy): ToolConfig {
     // Guide §2.9: anchors are the target pages' real titles where a content config holds them; the copy label
     // is the fallback (the /guides pillar page keeps its title in its page component, not in a config).
     relatedGuides: RELATED_GUIDE_PATHS.map((to) => ({ label: GUIDE_TITLES[to] ?? fs(copy.relatedGuides[to]), to })),
+    // The in-sentence anchors keep the copy labels (titles such as "…Which Is Right for You?" break the sentence).
+    guideSentence: RELATED_GUIDE_PATHS.slice(0, 2).map((to) => ({ label: fs(copy.relatedGuides[to]), to })),
     expectedDefaultResult: moneyRange(d.byId[d.cheapestUpfront].upfront),
     keywords: [
       "driveway cost calculator",
