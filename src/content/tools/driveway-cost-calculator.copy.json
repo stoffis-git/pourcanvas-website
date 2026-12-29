@@ -1,0 +1,389 @@
+{
+  "title": "title",
+  "h1": "h1",
+  "summary": "summary",
+  "metaDescription": "metaDescription",
+  "intro": "intro",
+  "tips": [
+    "tips.0"
+  ],
+  "sections": {
+    "perSqft": {
+      "heading": "sections.perSqft.heading",
+      "body": "sections.perSqft.body"
+    },
+    "bySize": {
+      "heading": "sections.bySize.heading",
+      "body": "sections.bySize.body"
+    },
+    "cheapest": {
+      "heading": "sections.cheapest.heading",
+      "body": "sections.cheapest.body"
+    },
+    "asphaltVsConcrete": {
+      "heading": "sections.asphaltVsConcrete.heading",
+      "body": "sections.asphaltVsConcrete.body"
+    },
+    "byClimate": {
+      "heading": "sections.byClimate.heading",
+      "body": "sections.byClimate.body"
+    },
+    "upkeep": {
+      "heading": "sections.upkeep.heading",
+      "body": "sections.upkeep.body"
+    },
+    "byRegion": {
+      "heading": "sections.byRegion.heading",
+      "body": "sections.byRegion.body"
+    },
+    "alternatives": {
+      "heading": "sections.alternatives.heading",
+      "body": "sections.alternatives.body"
+    },
+    "costFactors": {
+      "heading": "sections.costFactors.heading",
+      "body": "sections.costFactors.body"
+    },
+    "diy": {
+      "heading": "sections.diy.heading",
+      "body": "sections.diy.body"
+    }
+  },
+  "tables": {
+    "perSqft": {
+      "headers": [
+        "tables.perSqft.headers.0",
+        "tables.perSqft.headers.1",
+        "tables.perSqft.headers.2",
+        "tables.perSqft.headers.3"
+      ]
+    },
+    "bySize": {
+      "firstHeader": "tables.bySize.firstHeader",
+      "sizeHeader": "tables.bySize.sizeHeader"
+    },
+    "horizons": {
+      "headers": [
+        "tables.horizons.headers.0",
+        "tables.horizons.headers.1",
+        "tables.horizons.headers.2",
+        "tables.horizons.headers.3",
+        "tables.horizons.headers.4"
+      ]
+    },
+    "asphaltVsConcrete": {
+      "headers": [
+        "tables.asphaltVsConcrete.headers.0",
+        "tables.asphaltVsConcrete.headers.1",
+        "tables.asphaltVsConcrete.headers.2",
+        "tables.asphaltVsConcrete.headers.3",
+        "tables.asphaltVsConcrete.headers.4"
+      ],
+      "rowLabel": "tables.asphaltVsConcrete.rowLabel"
+    },
+    "byClimate": {
+      "headers": [
+        "tables.byClimate.headers.0",
+        "tables.byClimate.headers.1",
+        "tables.byClimate.headers.2",
+        "tables.byClimate.headers.3"
+      ]
+    },
+    "upkeep": {
+      "headers": [
+        "tables.upkeep.headers.0",
+        "tables.upkeep.headers.1",
+        "tables.upkeep.headers.2",
+        "tables.upkeep.headers.3"
+      ],
+      "every": "tables.upkeep.every",
+      "once": "tables.upkeep.once"
+    },
+    "byRegion": {
+      "headers": [
+        "tables.byRegion.headers.0",
+        "tables.byRegion.headers.1",
+        "tables.byRegion.headers.2",
+        "tables.byRegion.headers.3",
+        "tables.byRegion.headers.4",
+        "tables.byRegion.headers.5"
+      ]
+    },
+    "alternatives": {
+      "headers": [
+        "tables.alternatives.headers.0",
+        "tables.alternatives.headers.1",
+        "tables.alternatives.headers.2",
+        "tables.alternatives.headers.3",
+        "tables.alternatives.headers.4"
+      ]
+    },
+    "costFactors": {
+      "headers": [
+        "tables.costFactors.headers.0",
+        "tables.costFactors.headers.1"
+      ],
+      "rows": {
+        "removeAsphalt": "tables.costFactors.rows.removeAsphalt",
+        "removeConcrete": "tables.costFactors.rows.removeConcrete",
+        "thickerSlab": "tables.costFactors.rows.thickerSlab",
+        "paverBase": "tables.costFactors.rows.paverBase",
+        "region": "tables.costFactors.rows.region"
+      }
+    },
+    "diy": {
+      "headers": [
+        "tables.diy.headers.0",
+        "tables.diy.headers.1",
+        "tables.diy.headers.2"
+      ],
+      "rows": {
+        "gravel": [
+          "tables.diy.rows.gravel.0",
+          "tables.diy.rows.gravel.1"
+        ],
+        "grid-pavers": [
+          "tables.diy.rows.grid-pavers.0",
+          "tables.diy.rows.grid-pavers.1"
+        ],
+        "tar-and-chip": [
+          "tables.diy.rows.tar-and-chip.0",
+          "tables.diy.rows.tar-and-chip.1"
+        ],
+        "asphalt": [
+          "tables.diy.rows.asphalt.0",
+          "tables.diy.rows.asphalt.1"
+        ],
+        "plain-concrete": [
+          "tables.diy.rows.plain-concrete.0",
+          "tables.diy.rows.plain-concrete.1"
+        ],
+        "exposed-aggregate": [
+          "tables.diy.rows.exposed-aggregate.0",
+          "tables.diy.rows.exposed-aggregate.1"
+        ],
+        "stamped-concrete": [
+          "tables.diy.rows.stamped-concrete.0",
+          "tables.diy.rows.stamped-concrete.1"
+        ],
+        "concrete-pavers": [
+          "tables.diy.rows.concrete-pavers.0",
+          "tables.diy.rows.concrete-pavers.1"
+        ],
+        "permeable-pavers": [
+          "tables.diy.rows.permeable-pavers.0",
+          "tables.diy.rows.permeable-pavers.1"
+        ]
+      }
+    }
+  },
+  "faqs": [
+    {
+      "question": "faqs.0.question",
+      "answer": "faqs.0.answer"
+    }
+  ],
+  "relatedGuides": {
+    "/blog/driveway/concrete-driveway-vs-asphalt": "relatedGuides./blog/driveway/concrete-driveway-vs-asphalt",
+    "/blog/driveway/concrete-driveway-cost": "relatedGuides./blog/driveway/concrete-driveway-cost",
+    "/guides/concrete-driveway": "relatedGuides./guides/concrete-driveway",
+    "/blog/driveway/stamped-concrete-driveway-cost": "relatedGuides./blog/driveway/stamped-concrete-driveway-cost",
+    "/blog/driveway/driveway-resurfacing": "relatedGuides./blog/driveway/driveway-resurfacing",
+    "/materials/concrete-pavers": "relatedGuides./materials/concrete-pavers",
+    "/materials/exposed-aggregate": "relatedGuides./materials/exposed-aggregate"
+  },
+  "ui": {
+    "projectHeading": "ui.projectHeading",
+    "units": {
+      "imperial": "ui.units.imperial",
+      "metric": "ui.units.metric"
+    },
+    "inputs": {
+      "length": "ui.inputs.length",
+      "width": "ui.inputs.width",
+      "climate": "ui.inputs.climate",
+      "region": "ui.inputs.region",
+      "years": "ui.inputs.years"
+    },
+    "climateOptions": {
+      "freeze-thaw": "ui.climateOptions.freeze-thaw",
+      "hot": "ui.climateOptions.hot",
+      "mild": "ui.climateOptions.mild"
+    },
+    "climateHints": {
+      "freeze-thaw": "ui.climateHints.freeze-thaw",
+      "hot": "ui.climateHints.hot",
+      "mild": "ui.climateHints.mild"
+    },
+    "regionOptions": {
+      "national": "ui.regionOptions.national",
+      "northeast": "ui.regionOptions.northeast",
+      "pacific": "ui.regionOptions.pacific",
+      "midwest": "ui.regionOptions.midwest",
+      "south": "ui.regionOptions.south",
+      "mountain": "ui.regionOptions.mountain"
+    },
+    "yearsOption": "ui.yearsOption",
+    "calculate": "ui.calculate",
+    "materials": {
+      "gravel": {
+        "label": "ui.materials.gravel.label",
+        "name": "ui.materials.gravel.name",
+        "note": "ui.materials.gravel.note"
+      },
+      "grid-pavers": {
+        "label": "ui.materials.grid-pavers.label",
+        "name": "ui.materials.grid-pavers.name",
+        "note": "ui.materials.grid-pavers.note"
+      },
+      "tar-and-chip": {
+        "label": "ui.materials.tar-and-chip.label",
+        "name": "ui.materials.tar-and-chip.name",
+        "note": "ui.materials.tar-and-chip.note"
+      },
+      "asphalt": {
+        "label": "ui.materials.asphalt.label",
+        "name": "ui.materials.asphalt.name",
+        "note": "ui.materials.asphalt.note"
+      },
+      "plain-concrete": {
+        "label": "ui.materials.plain-concrete.label",
+        "name": "ui.materials.plain-concrete.name",
+        "note": "ui.materials.plain-concrete.note"
+      },
+      "exposed-aggregate": {
+        "label": "ui.materials.exposed-aggregate.label",
+        "name": "ui.materials.exposed-aggregate.name",
+        "note": "ui.materials.exposed-aggregate.note"
+      },
+      "stamped-concrete": {
+        "label": "ui.materials.stamped-concrete.label",
+        "name": "ui.materials.stamped-concrete.name",
+        "note": "ui.materials.stamped-concrete.note"
+      },
+      "concrete-pavers": {
+        "label": "ui.materials.concrete-pavers.label",
+        "name": "ui.materials.concrete-pavers.name",
+        "note": "ui.materials.concrete-pavers.note"
+      },
+      "permeable-pavers": {
+        "label": "ui.materials.permeable-pavers.label",
+        "name": "ui.materials.permeable-pavers.name",
+        "note": "ui.materials.permeable-pavers.note"
+      }
+    },
+    "events": {
+      "gravelTopUp": "ui.events.gravelTopUp",
+      "gravelRegrade": "ui.events.gravelRegrade",
+      "gridTopUp": "ui.events.gridTopUp",
+      "tarChipReseal": "ui.events.tarChipReseal",
+      "sealcoat": "ui.events.sealcoat",
+      "crackFill": "ui.events.crackFill",
+      "overlay": "ui.events.overlay",
+      "concreteSeal": "ui.events.concreteSeal",
+      "stampedReseal": "ui.events.stampedReseal",
+      "crackRepair": "ui.events.crackRepair",
+      "resand": "ui.events.resand",
+      "relevel": "ui.events.relevel",
+      "permeableClean": "ui.events.permeableClean",
+      "replace": "ui.events.replace"
+    },
+    "result": {
+      "eyebrow": "ui.result.eyebrow",
+      "cheapestHorizon": "ui.result.cheapestHorizon",
+      "cheapestUpfront": "ui.result.cheapestUpfront",
+      "sameWinner": "ui.result.sameWinner",
+      "cheapestPaved": "ui.result.cheapestPaved",
+      "empty": "ui.result.empty"
+    },
+    "verdict": {
+      "heading": "ui.verdict.heading",
+      "same": "ui.verdict.same",
+      "flip": "ui.verdict.flip",
+      "flipNoCross": "ui.verdict.flipNoCross",
+      "pavedSame": "ui.verdict.pavedSame",
+      "pavedFlip": "ui.verdict.pavedFlip",
+      "empty": "ui.verdict.empty"
+    },
+    "compareTable": {
+      "heading": "ui.compareTable.heading",
+      "material": "ui.compareTable.material",
+      "perSqft": "ui.compareTable.perSqft",
+      "upfront": "ui.compareTable.upfront",
+      "lifetime": "ui.compareTable.lifetime",
+      "life": "ui.compareTable.life"
+    },
+    "lifeYears": "ui.lifeYears",
+    "lifeOngoing": "ui.lifeOngoing",
+    "chart": {
+      "heading": "ui.chart.heading",
+      "upfront": "ui.chart.upfront",
+      "upkeep": "ui.chart.upkeep",
+      "replace": "ui.chart.replace",
+      "note": "ui.chart.note"
+    },
+    "running": {
+      "heading": "ui.running.heading",
+      "material": "ui.running.material",
+      "install": "ui.running.install",
+      "year": "ui.running.year"
+    },
+    "breakdown": {
+      "heading": "ui.breakdown.heading",
+      "every": "ui.breakdown.every",
+      "once": "ui.breakdown.once",
+      "replace": "ui.breakdown.replace",
+      "none": "ui.breakdown.none"
+    },
+    "cta": "ui.cta",
+    "slabcalcNote": "ui.slabcalcNote",
+    "dataBasis": "ui.dataBasis",
+    "copyText": {
+      "header": "ui.copyText.header",
+      "project": "ui.copyText.project",
+      "line": "ui.copyText.line",
+      "cheapest": "ui.copyText.cheapest",
+      "paved": "ui.copyText.paved",
+      "footer": "ui.copyText.footer"
+    }
+  },
+  "widget": {
+    "heading": "widget.heading",
+    "length": "widget.length",
+    "width": "widget.width",
+    "submit": "widget.submit",
+    "teaser": "widget.teaser",
+    "handoff": "widget.handoff"
+  },
+  "methodology": {
+    "title": "methodology.title",
+    "rows": {
+      "installedGravel": "methodology.rows.installedGravel",
+      "installedTarChip": "methodology.rows.installedTarChip",
+      "installedGrid": "methodology.rows.installedGrid",
+      "installedAsphalt": "methodology.rows.installedAsphalt",
+      "installedPermeable": "methodology.rows.installedPermeable",
+      "lifeRange": "methodology.rows.lifeRange",
+      "lifeClimate": "methodology.rows.lifeClimate",
+      "sealcoatCost": "methodology.rows.sealcoatCost",
+      "sealcoatYears": "methodology.rows.sealcoatYears",
+      "crackFillJob": "methodology.rows.crackFillJob",
+      "crackFillYears": "methodology.rows.crackFillYears",
+      "overlayCost": "methodology.rows.overlayCost",
+      "overlayYear": "methodology.rows.overlayYear",
+      "asphaltRemoval": "methodology.rows.asphaltRemoval",
+      "gravelTopUpCost": "methodology.rows.gravelTopUpCost",
+      "gravelTopUpYears": "methodology.rows.gravelTopUpYears",
+      "gravelRegradeJob": "methodology.rows.gravelRegradeJob",
+      "gravelRegradeYears": "methodology.rows.gravelRegradeYears",
+      "tarChipResealCost": "methodology.rows.tarChipResealCost",
+      "tarChipResealYears": "methodology.rows.tarChipResealYears",
+      "concreteSealCost": "methodology.rows.concreteSealCost",
+      "concreteSealYears": "methodology.rows.concreteSealYears",
+      "permeableCleanCost": "methodology.rows.permeableCleanCost",
+      "permeableCleanYears": "methodology.rows.permeableCleanYears",
+      "gridTopUpCost": "methodology.rows.gridTopUpCost",
+      "gridTopUpYears": "methodology.rows.gridTopUpYears"
+    }
+  }
+}

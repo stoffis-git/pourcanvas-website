@@ -3,6 +3,7 @@ import { DRIVEWAY_MULTIPLIER, INSTALLED, REMOVAL_PER_SQFT, type CompareMaterial,
 import { perSqftRange, moneyRange, num } from "@/lib/format";
 import { CURRENT_YEAR } from "@/lib/year";
 import { SLABCALC } from "@/content/tools/_shared";
+import { widgetForSlug } from "@/content/tools/widgetForSlug";
 
 /** Black integral color = plain concrete + about $2–4/sq ft pigment premium (verified, see methodology). */
 const BLACK_PER_SQFT = { low: INSTALLED["plain-concrete"].low + 2, typical: INSTALLED["plain-concrete"].typical + 3, high: INSTALLED["plain-concrete"].high + 4 };
@@ -787,6 +788,7 @@ export const drivewayArticles: Article[] = [
   {
     slug: "concrete-driveway-vs-asphalt",
     pillar: "driveway",
+    toolWidget: widgetForSlug("concrete-driveway-vs-asphalt", "driveway"),
     title: "Concrete vs Asphalt Driveway: Which Is Right for You?",
     headline: "Concrete vs Asphalt Driveway: An Honest Comparison",
     metaDescription:

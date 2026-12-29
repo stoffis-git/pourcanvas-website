@@ -9,6 +9,7 @@ import { moneyRange, num } from "@/lib/format";
 import { track } from "@/lib/track";
 import type { ToolWidgetRef } from "@/content/types";
 import { FinishWidget } from "./FinishWidget";
+import { DrivewayWidget } from "./DrivewayWidget";
 
 const inputCls =
   "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring";
@@ -16,6 +17,7 @@ const inputCls =
 /** Compact tool block for content pages: 2–3 inputs, one teaser result, same-tab hand-off to the full tool. */
 export function LeanWidget({ widget, source }: { widget: ToolWidgetRef; source: string }) {
   if (widget.variant === "finish") return <FinishWidget widget={widget} source={source} />;
+  if (widget.variant === "driveway") return <DrivewayWidget widget={widget} source={source} />;
   return <PavingWidget widget={widget} source={source} />;
 }
 
