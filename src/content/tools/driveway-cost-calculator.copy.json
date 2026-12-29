@@ -22,7 +22,7 @@
     },
     "cheapest": {
       "heading": "Cheapest driveway material over time",
-      "body": "<p>At the default size, tar and chip totals {{cheapLifetimeTotal}} over 20 years versus {{total20:gravel}} for DIY gravel. Treat that as a close call because the spot-repair allowance is a PourCanvas planning value; local quotes could reverse it.</p>\n{{table:horizons}}\n<p>DIY gravel can take the lead on long drives in freeze-thaw climates. At a fixed size, longer horizons can favor tar and chip as gravel upkeep accumulates. Hiring out regrading and top-ups makes tar and chip the cheapest at every size, climate and horizon.</p>\n<p>Grid pavers are unranked because their upkeep and lifespan evidence is manufacturer-only.</p>"
+      "body": "<p>At the default size, tar and chip totals {{cheapLifetimeTotal}} over 20 years versus {{total20:gravel}} for DIY gravel. Treat that as a close call because the spot-repair allowance and gravel refresh price are PourCanvas planning values; the refresh cost exceeds the gap, so local quotes could reverse it.</p>\n{{table:horizons}}\n<p>DIY gravel can take the lead on long drives in freeze-thaw climates. Longer horizons can favor tar and chip as gravel refreshes accumulate, but their price is a PourCanvas planning value; for a driveway of the default size, the 30-year totals are nearly tied in hot and mild climates alike. Hiring out regrading and top-ups makes tar and chip the cheapest at every size, climate and horizon.</p>\n<p>Grid pavers are unranked because their upkeep and lifespan evidence is manufacturer-only.</p>"
     },
     "asphaltVsConcrete": {
       "heading": "Asphalt vs concrete driveway cost",
@@ -210,7 +210,7 @@
     },
     {
       "question": "Is resurfacing a driveway worth it?",
-      "answer": "Resurfacing can be worth it when the existing asphalt base is sound and you want to extend its service without a full rebuild. At the default size, one overlay costs {{overlayJob}}, in addition to routine maintenance. Base reconstruction is separate work and changes the price beyond that allowance."
+      "answer": "Resurfacing can be worth it when the existing asphalt base is sound and you want to extend its service without a full rebuild. At the default size, one overlay costs {{overlayJob}}, with routine sealcoating and crack filling skipped that year. Base reconstruction is separate work and changes the price beyond that allowance."
     },
     {
       "question": "Are permeable pavers worth the cost compared with regular concrete?",
@@ -456,7 +456,7 @@
       "gravelTopUpYears": "Gravel top-up interval in years",
       "gravelRegradeJob": "Gravel regrading cost per job",
       "gravelRegradeYears": "Gravel regrading interval in years",
-      "gravelRefreshYears": "Full gravel refresh interval in years",
+      "gravelRefreshYears": "Gravel refresh interval and price per sq ft",
       "tarChipResealCost": "Tar and chip resurfacing price per sq ft",
       "tarChipResealYears": "Tar and chip resurfacing frequency in years",
       "tarChipRepairCost": "Tar and chip spot repair rate",
