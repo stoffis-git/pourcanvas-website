@@ -62,7 +62,7 @@ export const paverDrivewayCostCalculator: ToolConfig = {
     },
     {
       heading: "Pavers vs. Asphalt Driveway",
-      body: `<p>Asphalt is usually the lowest-cost hard surface to install, but it needs resealing every few years and softens in hot weather. Pavers cost more to install and last much longer with less upkeep; individual units can be replaced instead of patching. Asphalt also offers almost no design choice, while pavers come in many colors, shapes and patterns. Our ${a("/blog/driveway/concrete-driveway-vs-asphalt", "concrete vs asphalt driveway comparison")} covers lifespan and upkeep, and the ${a("/blog/driveway/driveway-border-ideas", "driveway border ideas")} show how a paver band can dress up an existing driveway for less.</p>`,
+      body: `<p>Asphalt is usually the lowest-cost hard surface to install, but it needs resealing every few years and softens in hot weather. Pavers cost more to install and last much longer with less upkeep; individual units can be replaced instead of patching. Asphalt also offers almost no design choice, while pavers come in many colors, shapes and patterns. To compare the installed and long-term costs of asphalt and pavers for your climate, use the ${a("/tools/driveway-cost-calculator", "driveway ownership cost calculator")}. Our ${a("/blog/driveway/concrete-driveway-vs-asphalt", "concrete vs asphalt driveway comparison")} covers lifespan and upkeep, and the ${a("/blog/driveway/driveway-border-ideas", "driveway border ideas")} show how a paver band can dress up an existing driveway for less.</p>`,
     },
     {
       heading: "Brick and Premium Paver Driveway Cost",
