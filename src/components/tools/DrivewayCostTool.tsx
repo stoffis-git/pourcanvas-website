@@ -13,12 +13,11 @@ import {
   driveParamsFromInputs,
   type DriveInputs,
 } from "@/lib/tools/driveway";
-import { money } from "@/lib/format";
 import { track } from "@/lib/track";
 import { replaceToolParams } from "@/lib/tools/url";
 import { NumberInput } from "./NumberInput";
 import type { ToolConfig } from "@/content/types";
-import { drivewayCopy, driveUi, driveCopyText, driveMoneyRange as moneyRange, FT_PER_M, SQFT_PER_M2, paverHandoffHref } from "@/content/tools/driveway-cost-calculator";
+import { drivewayCopy, driveUi, driveCopyText, driveMoneyRange as moneyRange, driveMoney, FT_PER_M, SQFT_PER_M2, paverHandoffHref } from "@/content/tools/driveway-cost-calculator";
 
 const selectCls =
   "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring";
@@ -241,14 +240,14 @@ export function DrivewayCostTool({ config }: { config: ToolConfig }) {
                 <li key={m.id} className="text-xs">
                   <div className="flex justify-between gap-2 mb-1">
                     <span className="text-foreground">{c.materials[m.id].label}</span>
-                    <span className="text-foreground font-medium whitespace-nowrap">{money(m.lifetime.typical)}</span>
+                    <span className="text-foreground font-medium whitespace-nowrap">{driveMoney(m.lifetime.typical)}</span>
                   </div>
                   <div className="flex h-2.5 gap-[2px]" style={{ width: `${Math.max(2, (m.lifetime.typical / maxLifetime) * 100)}%` }}>
                     {parts.map((v, i) =>
                       v > 0 ? (
                         <span
                           key={i}
-                          title={`${[c.chart.upfront, c.chart.upkeep, c.chart.replace][i]}: ${money(v)}`}
+                          title={`${[c.chart.upfront, c.chart.upkeep, c.chart.replace][i]}: ${driveMoney(v)}`}
                           className={`h-full ${i === 0 ? "rounded-l" : ""} ${i === parts.length - 1 || parts.slice(i + 1).every((x) => x <= 0) ? "rounded-r" : ""}`}
                           style={{ flexGrow: v, flexBasis: 0, background: SEG[i] }}
                         />
@@ -284,7 +283,7 @@ export function DrivewayCostTool({ config }: { config: ToolConfig }) {
                       const best = Math.min(...r.rows.map((x) => x.cumulative[y]));
                       return (
                         <td key={y} className={`px-3 py-2 text-right whitespace-nowrap ${m.cumulative[y] === best ? "font-semibold" : ""}`}>
-                          {money(m.cumulative[y])}
+                          {driveMoney(m.cumulative[y])}
                         </td>
                       );
                     })}

@@ -9,6 +9,8 @@ import {
   DRIVE_HORIZONS,
   DRIVE_MATERIALS,
   driveInputsFromParams,
+  DRIVE_MAX_AREA_SQFT,
+  schedule,
   driveParamsFromInputs,
   materialSpecs,
   type DriveInputs,
@@ -28,6 +30,7 @@ import {
   CONCRETE_SEAL_YEARS,
   DRIVE_LIFE,
   EXPOSED_SEAL_YEARS,
+  GRAVEL_REFRESH_PER_SQFT,
   GRAVEL_REGRADE,
   GRAVEL_REGRADE_YEARS,
   GRAVEL_TOPUP_PER_SQFT,
@@ -80,8 +83,13 @@ describe("lifetime cost", () => {
   it("adds asphalt sealcoats, crack fills and one overlay over 20 freeze-thaw years (hand check)", () => {
     const a = run().byId.asphalt;
     const L = DRIVE_LIFE.asphalt["freeze-thaw"].value;
-    // Upkeep falls strictly inside the life cycle (years < L).
-    const inside = (every: number) => Math.floor((Math.min(20, L - 1)) / every);
+    // Upkeep falls strictly inside the life cycle (years < L) and not in the overlay year (the overlay does its work).
+    const O = ASPHALT_OVERLAY_YEAR["freeze-thaw"].value;
+    const inside = (every: number) => {
+      let n = 0;
+      for (let y = every; y < Math.min(20, L); y += every) if (y !== O) n++;
+      return n;
+    };
     const expected =
       DRIVE_INSTALLED.asphalt.typical * 600 +
       inside(ASPHALT_SEALCOAT_YEARS["freeze-thaw"].value) * ASPHALT_SEALCOAT_PER_SQFT.typical * 600 +
@@ -159,8 +167,9 @@ describe("lifetime cost", () => {
     const hot = run({ climate: "hot", years: 30 }).byId["tar-and-chip"];
     expect(hot.life).toBeNull();
     expect(TARCHIP_RESEAL_YEARS.hot.value).toBe(10);
-    // Re-chips dated 10, 20 (30 is the horizon's end); repairs 5..25.
-    expect(hot.lifetime.typical).toBeCloseTo(hot.upfront.typical + 2 * TARCHIP_RESEAL_PER_SQFT.typical * 600 + 5 * TARCHIP_REPAIR_PER_SQFT.typical * 600, 6);
+    // Re-chips dated 10, 20 (30 is the horizon's end); repairs 5, 15, 25 (none in a re-chip year).
+    expect(hot.events.find((e) => e.key === "chipRepair")!.years).toEqual([5, 15, 25]);
+    expect(hot.lifetime.typical).toBeCloseTo(hot.upfront.typical + 2 * TARCHIP_RESEAL_PER_SQFT.typical * 600 + 3 * TARCHIP_REPAIR_PER_SQFT.typical * 600, 6);
   });
 
   it("applies one horizon rule to every event type: an event dated N counts only in horizons longer than N", () => {
@@ -357,5 +366,42 @@ describe("crossing", () => {
       for (let t = y; t <= 30; t++) expect(b.cumulative[t]).toBeLessThanOrEqual(a.cumulative[t]);
       if (y > 1) expect(b.cumulative[y - 1]).toBeGreaterThan(a.cumulative[y - 1]);
     }
+  });
+});
+
+describe("QA round 2", () => {
+  it("marks the gravel refresh price as a planning value (install price as proxy), so it counts in pendingCost", () => {
+    expect(GRAVEL_REFRESH_PER_SQFT.status).toBe("pending");
+    expect([GRAVEL_REFRESH_PER_SQFT.low, GRAVEL_REFRESH_PER_SQFT.typical, GRAVEL_REFRESH_PER_SQFT.high]).toEqual([DRIVE_INSTALLED.gravel.low, DRIVE_INSTALLED.gravel.typical, DRIVE_INSTALLED.gravel.high]);
+    const spec = materialSpecs("freeze-thaw").find((s) => s.id === "gravel")!;
+    const refresh = schedule(spec, 600, 1).filter((d) => d.key === "replace");
+    expect(refresh.length).toBeGreaterThan(0);
+    for (const d of refresh) {
+      expect(d.pending).toBe(true);
+      expect(d.cost.typical).toBe(DRIVE_INSTALLED.gravel.typical * 600);
+    }
+    const g = run({ years: 30 }).byId.gravel;
+    const refreshCost = g.events.find((e) => e.key === "replace")!.total.typical;
+    expect(g.pendingCost).toBeGreaterThanOrEqual(refreshCost);
+  });
+
+  it("skips a tar-and-chip spot repair in a re-chip year and asphalt crack filling and sealcoat in an overlay year", () => {
+    for (const climate of DRIVE_CLIMATES) {
+      const r = run({ climate, years: 30 });
+      const t = r.byId["tar-and-chip"];
+      const rechip = t.events.find((e) => e.key === "tarChipReseal")?.years ?? [];
+      for (const y of t.events.find((e) => e.key === "chipRepair")!.years) expect(rechip).not.toContain(y);
+      const a = r.byId.asphalt;
+      const overlay = a.events.find((e) => e.key === "overlay")!.years;
+      for (const k of ["sealcoat", "crackFill"]) for (const y of a.events.find((e) => e.key === k)!.years) expect(overlay).not.toContain(y);
+    }
+  });
+
+  it("caps the priced area and drops URL sides whose area exceeds the cap", () => {
+    expect(run({ length: 2000, width: 2000 }).area).toBe(DRIVE_MAX_AREA_SQFT);
+    const p = driveInputsFromParams(new URLSearchParams("l=2000&w=2000"));
+    expect([p.length, p.width]).toEqual([DRIVE_DEFAULT_INPUTS.length, DRIVE_DEFAULT_INPUTS.width]);
+    const ok = driveInputsFromParams(new URLSearchParams("l=1000&w=12"));
+    expect([ok.length, ok.width]).toEqual([1000, 12]);
   });
 });

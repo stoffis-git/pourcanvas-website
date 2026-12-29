@@ -31,6 +31,7 @@ import {
   DRIVE_LIFE,
   DRIVE_LIFE_RANGE,
   EXPOSED_SEAL_YEARS,
+  GRAVEL_REFRESH_PER_SQFT,
   GRAVEL_REGRADE,
   GRAVEL_REGRADE_YEARS,
   GRAVEL_TOPUP_PER_SQFT,
@@ -61,6 +62,8 @@ export const DRIVE_EXISTING: ExistingSurface[] = ["none", "asphalt", "concrete"]
 export const DRIVE_REGIONS = Object.keys(REGION_MULTIPLIER) as Region[];
 /** Longest side accepted from the URL, ft. */
 export const DRIVE_MAX_SIDE_FT = 2000;
+/** Largest area priced (about 1.1 acres, e.g. 25 x 2,000 ft); larger inputs are clamped to it. */
+export const DRIVE_MAX_AREA_SQFT = 50000;
 export const DRIVE_HORIZONS = [10, 20, 30] as const;
 export type DriveHorizon = (typeof DRIVE_HORIZONS)[number];
 /** Longest horizon covered by the year-by-year running total. */
@@ -122,6 +125,8 @@ interface EventSpec {
   jobCap?: Range;
   /** True when the job's cost or interval is a planning value (status pending); a binding pending jobCap also counts. */
   pending?: boolean;
+  /** Skipped in a year in which one of these events falls (that bigger job does this one's work). */
+  skipWith?: EventKey[];
 }
 
 export interface MaterialSpec {
@@ -133,6 +138,10 @@ export interface MaterialSpec {
   life: number | null;
   /** True when the climate life (rebuild timing) is a planning value. */
   lifePending?: boolean;
+  /** Price per sq ft of a rebuild when it differs from perSqft in kind (gravel refresh); defaults to perSqft. */
+  rebuildPerSqft?: Range;
+  /** True when the rebuild price is a planning value. */
+  rebuildPending?: boolean;
   removalPerSqft: Range | null;
   events: EventSpec[];
 }
@@ -237,6 +246,8 @@ export function materialSpecs(climate: DriveClimate, upkeep: UpkeepMode = "diy")
       perSqft: DRIVE_INSTALLED.gravel,
       life: life("gravel"),
       lifePending: lifePending("gravel"),
+      rebuildPerSqft: GRAVEL_REFRESH_PER_SQFT,
+      rebuildPending: pend(GRAVEL_REFRESH_PER_SQFT),
       removalPerSqft: null,
       events: [
         { key: "gravelRegrade", every: GRAVEL_REGRADE_YEARS[climate].value, perJob: regrade.perJob, perSqft: regrade.perSqft, jobCap: regrade.jobCap, pending: pend(GRAVEL_REGRADE_YEARS[climate], regrade.perJob, regrade.perSqft) },
@@ -261,7 +272,7 @@ export function materialSpecs(climate: DriveClimate, upkeep: UpkeepMode = "diy")
       removalPerSqft: null,
       events: [
         ...(rechip ? [{ key: "tarChipReseal" as const, every: rechip, perSqft: TARCHIP_RESEAL_PER_SQFT, pending: pend(TARCHIP_RESEAL_YEARS[climate], TARCHIP_RESEAL_PER_SQFT) }] : []),
-        { key: "chipRepair", every: TARCHIP_REPAIR_YEARS, perSqft: TARCHIP_REPAIR_PER_SQFT, pending: pend(TARCHIP_REPAIR_PER_SQFT) },
+        { key: "chipRepair", every: TARCHIP_REPAIR_YEARS, perSqft: TARCHIP_REPAIR_PER_SQFT, pending: pend(TARCHIP_REPAIR_PER_SQFT), skipWith: ["tarChipReseal"] },
       ],
     },
     {
@@ -272,8 +283,8 @@ export function materialSpecs(climate: DriveClimate, upkeep: UpkeepMode = "diy")
       lifePending: lifePending("asphalt"),
       removalPerSqft: ASPHALT_REMOVAL_PER_SQFT,
       events: [
-        { key: "sealcoat", every: ASPHALT_SEALCOAT_YEARS[climate].value, perSqft: ASPHALT_SEALCOAT_PER_SQFT, pending: pend(ASPHALT_SEALCOAT_YEARS[climate], ASPHALT_SEALCOAT_PER_SQFT) },
-        { key: "crackFill", every: ASPHALT_CRACKFILL_YEARS[climate].value, perJob: ASPHALT_CRACKFILL_JOB, pending: pend(ASPHALT_CRACKFILL_YEARS[climate], ASPHALT_CRACKFILL_JOB) },
+        { key: "sealcoat", every: ASPHALT_SEALCOAT_YEARS[climate].value, perSqft: ASPHALT_SEALCOAT_PER_SQFT, pending: pend(ASPHALT_SEALCOAT_YEARS[climate], ASPHALT_SEALCOAT_PER_SQFT), skipWith: ["overlay"] },
+        { key: "crackFill", every: ASPHALT_CRACKFILL_YEARS[climate].value, perJob: ASPHALT_CRACKFILL_JOB, pending: pend(ASPHALT_CRACKFILL_YEARS[climate], ASPHALT_CRACKFILL_JOB), skipWith: ["overlay"] },
         { key: "overlay", atYear: ASPHALT_OVERLAY_YEAR[climate].value, perSqft: ASPHALT_OVERLAY_PER_SQFT, pending: pend(ASPHALT_OVERLAY_YEAR[climate], ASPHALT_OVERLAY_PER_SQFT) },
       ],
     },
@@ -348,8 +359,9 @@ interface Dated {
  * counts only in horizons longer than N; a horizon of N years never pays for work due at its very end.
  * A surface installed in year 0 with life L is rebuilt (removal + new install) in year L, which starts the
  * next cycle (rebuilds at L, 2L, ...). Recurring upkeep falls every `every` years from the start of a cycle;
- * a job due in a rebuild year is skipped (the rebuild replaces it). Once-per-life events (asphalt overlay)
- * fall at their year inside each cycle.
+ * a job due in a rebuild year is skipped (the rebuild replaces it), and so is a job due in the year of a bigger
+ * job that does its work (skipWith: no spot repair in a re-chip year, no crack filling or sealcoat in an overlay
+ * year). Once-per-life events (asphalt overlay) fall at their year inside each cycle.
  */
 export function schedule(spec: MaterialSpec, area: number, region: number): Dated[] {
   if (area <= 0) return [];
@@ -362,11 +374,12 @@ export function schedule(spec: MaterialSpec, area: number, region: number): Date
     quote(e.perJob ? mapRange(e.perJob, (n) => round(n * region)) : cap(mapRange(e.perSqft ?? ZERO, (n) => round(n * area * (e.share ?? 1) * region)), e.jobCap));
   // A ceiling that binds on the typical value makes the job rest on it (the jobCap is a planning value).
   const pendingJob = (e: EventSpec) => !!e.pending || (!!e.jobCap && !e.perJob && round((e.perSqft?.typical ?? 0) * area * region) > round(e.jobCap.typical * region));
-  const install = installCost(spec, area, region);
+  const install = spec.rebuildPerSqft ? installCost({ ...spec, perSqft: spec.rebuildPerSqft }, area, region) : installCost(spec, area, region);
   const removal = spec.removalPerSqft ? mapRange(spec.removalPerSqft, (n) => round(n * area * region)) : ZERO;
   let start = 0;
   while (start < DRIVE_MAX_YEARS) {
     const end = spec.life === null ? Infinity : start + spec.life;
+    const cycle = out.length;
     for (const e of spec.events) {
       if (e.every) {
         for (let y = start + e.every; y < end && y <= DRIVE_MAX_YEARS; y += e.every) out.push({ key: e.key, year: y, cost: job(e), every: e.every, pending: pendingJob(e) });
@@ -375,8 +388,12 @@ export function schedule(spec: MaterialSpec, area: number, region: number): Date
         if (y < end && y <= DRIVE_MAX_YEARS) out.push({ key: e.key, year: y, cost: job(e), every: null, pending: pendingJob(e) });
       }
     }
+    // Drop jobs that fall in the year of a bigger job that does their work (skipWith), within this cycle.
+    const jobs = out.splice(cycle);
+    const skip = (d: Dated) => !!spec.events.find((e) => e.key === d.key)?.skipWith?.some((k) => jobs.some((o) => o.key === k && o.year === d.year));
+    out.push(...jobs.filter((d) => !skip(d)));
     if (end === Infinity || end > DRIVE_MAX_YEARS) break;
-    out.push({ key: "replace", year: end, cost: quote(addRange(install, removal)), every: spec.life, pending: !!spec.lifePending });
+    out.push({ key: "replace", year: end, cost: quote(addRange(install, removal)), every: spec.life, pending: !!spec.lifePending || !!spec.rebuildPending });
     start = end;
   }
   return out.sort((a, b) => a.year - b.year);
@@ -451,7 +468,7 @@ export function crossing(a: MaterialResult, b: MaterialResult, horizon: number =
 
 export function calculateDriveway(raw: DriveInputs): DriveResult {
   const input = { ...DRIVE_DEFAULT_INPUTS, ...raw, length: Math.max(0, raw.length || 0), width: Math.max(0, raw.width || 0) };
-  const area = round(input.length * input.width, 1);
+  const area = Math.min(round(input.length * input.width, 1), DRIVE_MAX_AREA_SQFT);
   const region = ((DRIVE_REGIONS as string[]).includes(input.region) ? REGION_MULTIPLIER[input.region] : REGION_MULTIPLIER.national).value;
   const tearOut = input.existing === "asphalt" || input.existing === "concrete" ? mapRange(TEAR_OUT_PER_SQFT[input.existing], (n) => round(n * area * region)) : ZERO;
   const all = materialSpecs(input.climate, input.upkeep)
@@ -504,6 +521,11 @@ export function driveInputsFromParams(params: URLSearchParams, defaults: DriveIn
     const raw = get(k);
     const n = Number(raw);
     if (raw !== null && raw !== "" && Number.isFinite(n) && n > 0 && n <= DRIVE_MAX_SIDE_FT) out[k] = n;
+  }
+  // A pair of sides whose area exceeds the cap falls back to the defaults, like any other bad value.
+  if (out.length * out.width > DRIVE_MAX_AREA_SQFT) {
+    out.length = defaults.length;
+    out.width = defaults.width;
   }
   const cl = get("climate");
   if (cl && ALLOWED.climate.includes(cl)) out.climate = cl as DriveClimate;

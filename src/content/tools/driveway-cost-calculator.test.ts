@@ -20,7 +20,7 @@ import {
 } from "./driveway-cost-calculator";
 import { capitalizeAtSentenceStart, fillTokens, isPlaceholderCopy, SECTION_IDS, templateTokensFor, walkStrings, type DrivewayCopy } from "./drivewayCopy";
 import { calculateDriveway, DRIVE_DEFAULT_INPUTS } from "@/lib/tools/driveway";
-import { money, moneyRange } from "@/lib/format";
+import { money, moneyRange, roundCost } from "@/lib/format";
 import { SLABCALC } from "./_shared";
 
 const copy = copyJson as DrivewayCopy;
@@ -427,9 +427,9 @@ describe("long-drive tokens (FAQ)", () => {
     expect(DRIVEWAY_TOKENS.longArea).toBe("12,000");
     for (const m of ["gravel", "tar-and-chip", "asphalt", "plain-concrete"] as const) {
       expect(DRIVEWAY_TOKENS[`longUpfront:${m}`]).toBe(moneyRange(r.byId[m].upfront));
-      expect(DRIVEWAY_TOKENS[`longTotal20:${m}`]).toBe(money(r.byId[m].cumulative[20]));
+      expect(DRIVEWAY_TOKENS[`longTotal20:${m}`]).toBe(money(roundCost(r.byId[m].cumulative[20])));
     }
-    expect(DRIVEWAY_TOKENS["longTotal20pro:gravel"]).toBe(money(pro.byId.gravel.cumulative[20]));
+    expect(DRIVEWAY_TOKENS["longTotal20pro:gravel"]).toBe(money(roundCost(pro.byId.gravel.cumulative[20])));
   });
 });
 
@@ -478,5 +478,31 @@ describe.skipIf(placeholder)("writer copy rules (skipped while the copy file hol
     expect(t.tips.length).toBe(5);
     expect(copy.ui.copyText.footer).toContain("Calculated with PourCanvas.com");
     expect(`${copy.title} ${copy.metaDescription} ${copy.intro}`).not.toMatch(/\b20(1\d|2[0-6])\b/);
+  });
+});
+
+describe("QA round 2 (display)", () => {
+  const dollars = (s: string) => [...s.matchAll(/\$([\d,]+)(?![\d.,]*–)/g)].map((m) => Number(m[1].replace(/,/g, "")));
+  it("rounds every single money figure like the ranges (roundCost), also with a region factor and tear-out", () => {
+    const inputs = { ...DRIVE_DEFAULT_INPUTS, length: 100, width: 12, climate: "hot" as const, region: "northeast" as const, years: 10 as const, upkeep: "pro" as const, existing: "concrete" as const };
+    const r = calculateDriveway(inputs);
+    const ui = driveUi(r, inputs);
+    const figures = [ui.primary, ui.paved, ui.verdict, ui.secondary].flatMap(dollars);
+    expect(figures.length).toBeGreaterThan(0);
+    for (const n of figures) expect(roundCost(n)).toBe(n);
+  });
+
+  it("shows the published lifespan range in the comparison table in every climate", () => {
+    for (const climate of ["freeze-thaw", "hot", "mild"] as const) {
+      const r = calculateDriveway({ ...DRIVE_DEFAULT_INPUTS, climate });
+      const ui = driveUi(r, { ...DRIVE_DEFAULT_INPUTS, climate });
+      const t = r.byId["tar-and-chip"];
+      expect(ui.lifeText(t)).toContain(`${t.lifeRange.low}–${t.lifeRange.high}`);
+    }
+  });
+
+  it("uses the target pages' real titles as Related Guides anchors where a content config holds them", () => {
+    const g = drivewayCostCalculator.relatedGuides.find((x) => x.to === "/blog/driveway/concrete-driveway-vs-asphalt")!;
+    expect(g.label).toBe("Concrete vs Asphalt Driveway: Which Is Right for You?");
   });
 });

@@ -44,7 +44,8 @@ left out of every verdict (`VERDICT_EXCLUDED`: manufacturer-only upkeep and life
   17,100 at the default), which no lifecycle source does (AsphaPro's 20-year chip seal total counts two
   installs, not three). Running total index y = cost of owning the driveway for y years. Tested in
   `driveway.test.ts` ("applies one horizon rule to every event type").
-- Gravel: refresh at the install price every 10 years; regrade DIY flat per pass or pro per sq ft per
+- Gravel: refresh every 10 years, priced at the install price as a proxy (GRAVEL_REFRESH_PER_SQFT, pending:
+  only the interval is sourced; the refresh counts in pendingCost, QA round 2 M1); regrade DIY flat per pass or pro per sq ft per
   pass with a ceiling of $1,000–4,000 per pass (typical 2,000; CalculatedHome's larger-drive contractor
   figure, Hunker: higher over 300 ft; no source prices regrading per sq ft or per linear ft for drives of
   several thousand sq ft, so the ceiling is a planning value; it binds from about 1,800–2,000 sq ft);
@@ -87,14 +88,23 @@ winner's total, or below the planning-value (pending) cost inside either of the 
 alone could flip the order. Pending cost = jobs whose cost or interval is pending, rebuilds with a pending
 climate life, and hired regrades where the pending ceiling binds. Then ui.result.close, ui.verdict.close,
 widget.teaserClose (and the paved variants) replace the normal templates. Default: tar and chip 6,210 vs
-gravel 6,360, gap 150 < 5% (310) and < tar and chip's pending spot repairs (360): close. Paved default:
-concrete 8,010 vs asphalt 9,900: not close.
+gravel 6,360, gap 150 < 5% (310) and < the pending cost (gravel refresh 1,200; tar and chip spot repairs 360):
+close. Paved default: concrete 8,010 vs asphalt 9,450: not close. (Displayed: 6,200 / 6,350 / 8,000 / 9,450.)
+
+QA round 2 engine rules: no tar-and-chip spot repair in a re-chip year and no asphalt sealcoat or crack fill
+in an overlay year (EventSpec.skipWith); priced area capped at DRIVE_MAX_AREA_SQFT = 50,000 (URL sides whose
+area exceeds it fall back to the defaults).
 
 ## Display rules
 - Upkeep table: interval per climate (freeze-thaw / hot / mild columns; a dash where the job does not exist),
   a rebuild row for surfaces rebuilt within 30 years, cost per job at the default size.
 - One rounding rule for per-job costs (engine `schedule`, roundCost: $10 / $50 / $100 steps) for upkeep jobs
   and rebuilds; upkeep table, breakdown (count × job = total, exact) and running totals share the figure.
+- Every displayed total (headline, verdict, running totals, tables, tokens, widget) uses the same roundCost
+  (driveMoney); a gap is the difference of the two displayed totals (driveGap).
+- Comparison-table lifespan column: always the published range (ui.lifeYears with lifeRange), every climate.
+- Related Guides anchors: target pages' real titles from content configs (articles, materials); the /guides
+  pillar page falls back to its copy key.
 - Breakdown: singular templates (everySingle, replaceSingle) when a job falls in exactly one year; restart
   note (restart / restartOne, tokens restartYears / restartYear) when a rebuild falls between two jobs of a
   recurring schedule.

@@ -5,7 +5,7 @@
  */
 import type { ToolConfig } from "../types";
 import { CURRENT_YEAR } from "@/lib/year";
-import { money, moneyRange as sharedMoneyRange, num, perSqftRange as sharedPerSqftRange } from "@/lib/format";
+import { money, moneyRange as sharedMoneyRange, num, perSqftRange as sharedPerSqftRange, roundCost } from "@/lib/format";
 import {
   calculateDriveway,
   crossing,
@@ -57,6 +57,7 @@ import {
   DRIVE_LIFE_RANGE,
   EXPOSED_SEAL_YEARS,
   GRADING_JOB,
+  GRAVEL_REFRESH_PER_SQFT,
   GRAVEL_REGRADE,
   GRAVEL_REGRADE_YEARS,
   GRAVEL_TOPUP_PER_SQFT,
@@ -74,6 +75,9 @@ import {
 } from "@/lib/tools/data/driveway";
 import { SLABCALC, htmlTable } from "./_shared";
 import copyJson from "./driveway-cost-calculator.copy.json";
+import { drivewayArticles } from "../articles/driveway";
+import { concretePagersPage } from "../materials/concrete-pavers";
+import { exposedAggregatePage } from "../materials/exposed-aggregate";
 import {
   COST_FACTOR_IDS,
   copyShapeErrors,
@@ -91,6 +95,11 @@ import {
 } from "./drivewayCopy";
 
 export const SLUG = "driveway-cost-calculator";
+/** Real page titles of the related guides, from their content configs (path -> title). */
+const GUIDE_TITLES: Record<string, string> = Object.fromEntries([
+  ...drivewayArticles.map((a) => [`/blog/driveway/${a.slug}`, a.title]),
+  ...[concretePagersPage, exposedAggregatePage].map((p) => [`/materials/${p.slug}`, p.title]),
+]);
 export const FT_PER_M = 3.28084;
 export const SQFT_PER_M2 = FT_PER_M * FT_PER_M;
 
@@ -106,6 +115,13 @@ export const collapseRange = (s: string) => {
 /** Money range for this tool (equal ends collapse); also used by the tool component. */
 export const driveMoneyRange = (r: Range) => collapseRange(sharedMoneyRange(r));
 const moneyRange = driveMoneyRange;
+/**
+ * One display rounding rule for every single money figure (totals, running totals, headline, verdict): the same
+ * quote-like rounding as the ranges (roundCost), whatever the region factor or tear-out.
+ */
+export const driveMoney = (n: number) => money(roundCost(n));
+/** A gap between two totals: the difference of the two displayed (rounded) totals, so the figures add up on screen. */
+export const driveGap = (a: number, b: number) => money(Math.abs(roundCost(a) - roundCost(b)));
 /** 0.3 -> "0.30", 1000 -> "1,000"; whole numbers stay whole. */
 const centsNum = (n: number) => {
   const c = Math.round(n * 100) / 100;
@@ -158,16 +174,16 @@ const RAW_TOKENS: Record<string, string> = {
     DRIVE_MATERIALS.flatMap((m) => [
       [`psf:${m}`, perSqftRange(d.byId[m].perSqft)],
       [`upfront:${m}`, moneyRange(d.byId[m].upfront)],
-      [`total10:${m}`, money(d.byId[m].cumulative[10])],
-      [`total20:${m}`, money(d.byId[m].cumulative[20])],
-      [`total30:${m}`, money(d.byId[m].cumulative[30])],
+      [`total10:${m}`, driveMoney(d.byId[m].cumulative[10])],
+      [`total20:${m}`, driveMoney(d.byId[m].cumulative[20])],
+      [`total30:${m}`, driveMoney(d.byId[m].cumulative[30])],
       [`life:${m}`, span(DRIVE_LIFE_RANGE[m])],
-      ...DRIVE_CLIMATES.filter((c) => c !== DRIVE_DEFAULT_INPUTS.climate).map((c) => [`total20${CLIMATE_TOKEN[c]}:${m}`, money(climateRuns[c].byId[m].cumulative[20])]),
+      ...DRIVE_CLIMATES.filter((c) => c !== DRIVE_DEFAULT_INPUTS.climate).map((c) => [`total20${CLIMATE_TOKEN[c]}:${m}`, driveMoney(climateRuns[c].byId[m].cumulative[20])]),
       [`base:${m}`, inch(DRIVE_BUILD_SPECS[m].base)],
       [`thickness:${m}`, DRIVE_BUILD_SPECS[m].surface ?? "—"],
     ]),
   ),
-  ...Object.fromEntries(DRIVE_HORIZONS.flatMap((h) => [[`total${h}pro:gravel`, money(proRun.byId.gravel.cumulative[h])]])),
+  ...Object.fromEntries(DRIVE_HORIZONS.flatMap((h) => [[`total${h}pro:gravel`, driveMoney(proRun.byId.gravel.cumulative[h])]])),
   defaultSize: sizeText(DRIVE_DEFAULT_INPUTS.width, DRIVE_DEFAULT_INPUTS.length),
   longSize: sizeText(LONG_DRIVE.width, LONG_DRIVE.length),
   paverInches: "2⅜",
@@ -181,10 +197,10 @@ const RAW_TOKENS: Record<string, string> = {
   ...Object.fromEntries(
     DRIVE_MATERIALS.flatMap((m) => [
       [`longUpfront:${m}`, moneyRange(longRun.byId[m].upfront)],
-      [`longTotal20:${m}`, money(longRun.byId[m].cumulative[20])],
+      [`longTotal20:${m}`, driveMoney(longRun.byId[m].cumulative[20])],
     ]),
   ),
-  "longTotal20pro:gravel": money(longProRun.byId.gravel.cumulative[20]),
+  "longTotal20pro:gravel": driveMoney(longProRun.byId.gravel.cumulative[20]),
   ...Object.fromEntries(
     DRIVE_CLIMATES.flatMap((c) => {
       const k = CLIMATE_TOKEN[c];
@@ -237,7 +253,7 @@ const RAW_TOKENS: Record<string, string> = {
   gravelRefreshYears: String(DRIVE_LIFE.gravel["freeze-thaw"].value),
   tarChipResealPsf: cents(TARCHIP_RESEAL_PER_SQFT),
   tarChipResealJob: moneyRange(mul(TARCHIP_RESEAL_PER_SQFT, d.area)),
-  tarChipRepairJob: money(TARCHIP_REPAIR_PER_SQFT.typical * d.area),
+  tarChipRepairJob: driveMoney(TARCHIP_REPAIR_PER_SQFT.typical * d.area),
   tarChipRepairYears: String(TARCHIP_REPAIR_YEARS),
   permeableCleanJob: moneyRange(PERMEABLE_CLEAN_JOB),
   gridTopUpYears: String(GRID_TOPUP_YEARS["freeze-thaw"].value),
@@ -254,10 +270,10 @@ const RAW_TOKENS: Record<string, string> = {
   drivewayExtraPavers: pct(DRIVEWAY_MULTIPLIER.pavers.value),
   ...Object.fromEntries(REGIONS.map((rg) => [`region:${rg}`, factor(REGION_MULTIPLIER[rg].value)])),
   cheapUpfrontTotal: moneyRange(d.byId[d.cheapestUpfront].upfront),
-  cheapLifetimeTotal: money(d.byId[d.cheapestLifetime].lifetime.typical),
+  cheapLifetimeTotal: driveMoney(d.byId[d.cheapestLifetime].lifetime.typical),
   defaultCrossYear: d.crossYear === null ? "—" : String(d.crossYear),
   defaultPavedCrossYear: d.pavedCrossYear === null ? "—" : String(d.pavedCrossYear),
-  cheapLifetime30Total: money(d30.byId[d30.cheapestLifetime].lifetime.typical),
+  cheapLifetime30Total: driveMoney(d30.byId[d30.cheapestLifetime].lifetime.typical),
 };
 
 /** Static tokens for the copy; entries without data ("—": no build spec, no re-chip in freeze-thaw) are left out. */
@@ -327,7 +343,7 @@ function tables(copy: DrivewayCopy): Record<string, string> {
         DRIVE_MATERIALS.map((m) => [label(m), ...SIZES.map(([w, l]) => moneyRange(at({ length: l, width: w }).byId[m].upfront))]),
       ),
     ),
-    horizons: scroll(htmlTable(t.horizons.headers.map(fs), d.rows.map((r) => [label(r.id), moneyRange(r.upfront), ...DRIVE_HORIZONS.map((h) => money(r.cumulative[h]))]))),
+    horizons: scroll(htmlTable(t.horizons.headers.map(fs), d.rows.map((r) => [label(r.id), moneyRange(r.upfront), ...DRIVE_HORIZONS.map((h) => driveMoney(r.cumulative[h]))]))),
     asphaltVsConcrete: scroll(
       htmlTable(
         t.asphaltVsConcrete.headers.map(fs),
@@ -338,16 +354,16 @@ function tables(copy: DrivewayCopy): Record<string, string> {
             const p = r.byId["plain-concrete"].cumulative[h];
             return [
               tf(t.asphaltVsConcrete.rowLabel, "tables.asphaltVsConcrete.rowLabel", { climate: copy.ui.climateInline[c], years: String(h) }),
-              money(a),
-              money(p),
+              driveMoney(a),
+              driveMoney(p),
               label(a <= p ? "asphalt" : "plain-concrete"),
-              money(Math.abs(a - p)),
+              driveGap(a, p),
             ];
           }),
         ),
       ),
     ),
-    byClimate: scroll(htmlTable(t.byClimate.headers.map(fs), DRIVE_MATERIALS.map((m) => [label(m), ...DRIVE_CLIMATES.map((c) => money(climateRuns[c].byId[m].cumulative[20]))]))),
+    byClimate: scroll(htmlTable(t.byClimate.headers.map(fs), DRIVE_MATERIALS.map((m) => [label(m), ...DRIVE_CLIMATES.map((c) => driveMoney(climateRuns[c].byId[m].cumulative[20]))]))),
     upkeep: scroll(
       htmlTable(
         t.upkeep.headers.map(fs),
@@ -378,7 +394,7 @@ function tables(copy: DrivewayCopy): Record<string, string> {
       htmlTable(
         t.alternatives.headers.map(fs),
         [
-          ...(["gravel", "tar-and-chip", "grid-pavers", "permeable-pavers"] as const).map((m) => [label(m), perSqftRange(d.byId[m].perSqft), moneyRange(d.byId[m].upfront), money(d.byId[m].cumulative[20]), span(DRIVE_LIFE_RANGE[m])]),
+          ...(["gravel", "tar-and-chip", "grid-pavers", "permeable-pavers"] as const).map((m) => [label(m), perSqftRange(d.byId[m].perSqft), moneyRange(d.byId[m].upfront), driveMoney(d.byId[m].cumulative[20]), span(DRIVE_LIFE_RANGE[m])]),
           [fs(t.alternatives.millingsLabel), perSqftRange(MILLINGS_PER_SQFT), moneyRange(mul(MILLINGS_PER_SQFT, d.area)), "—", "—"],
         ],
       ),
@@ -470,7 +486,9 @@ export function buildDrivewayTool(copy: DrivewayCopy): ToolConfig {
     }),
     faqs: copy.faqs.map((f) => ({ question: fs(f.question), answer: fs(f.answer) })),
     relatedTools: RELATED_TOOLS,
-    relatedGuides: RELATED_GUIDE_PATHS.map((to) => ({ label: fs(copy.relatedGuides[to]), to })),
+    // Guide §2.9: anchors are the target pages' real titles where a content config holds them; the copy label
+    // is the fallback (the /guides pillar page keeps its title in its page component, not in a config).
+    relatedGuides: RELATED_GUIDE_PATHS.map((to) => ({ label: GUIDE_TITLES[to] ?? fs(copy.relatedGuides[to]), to })),
     expectedDefaultResult: moneyRange(d.byId[d.cheapestUpfront].upfront),
     keywords: [
       "driveway cost calculator",
@@ -533,29 +551,30 @@ export function driveUi(r: DriveResult, inputs: DriveInputs, metric = false, cop
   if (r.area <= 0) verdict = u.verdict.empty;
   else {
     const first = r.closeCall
-      ? rt("ui.verdict.close", u.verdict.close, { name: name(life.id), runnerUp: name(r.runnerUp), upfrontName: name(up.id), years, gap: money(r.gap), upkeep: u.upkeepInline[inputs.upkeep] })
+      ? rt("ui.verdict.close", u.verdict.close, { name: name(life.id), runnerUp: name(r.runnerUp), upfrontName: name(up.id), years, gap: driveGap(r.byId[r.runnerUp].lifetime.typical, life.lifetime.typical), upkeep: u.upkeepInline[inputs.upkeep] })
       : same
-      ? rt("ui.verdict.same", u.verdict.same, { name: name(life.id), years, runnerUp: name(second(r.rows, life.id).id), gap: money(second(r.rows, life.id).lifetime.typical - life.lifetime.typical) })
+      ? rt("ui.verdict.same", u.verdict.same, { name: name(life.id), years, runnerUp: name(second(r.rows, life.id).id), gap: driveGap(second(r.rows, life.id).lifetime.typical, life.lifetime.typical) })
       : r.crossYear !== null
-        ? rt("ui.verdict.flip", u.verdict.flip, { upfrontName: name(up.id), horizonName: name(life.id), years, crossYear: String(r.crossYear), gap: money(up.lifetime.typical - life.lifetime.typical) })
-        : rt("ui.verdict.flipNoCross", u.verdict.flipNoCross, { upfrontName: name(up.id), horizonName: name(life.id), years, gap: money(up.lifetime.typical - life.lifetime.typical) });
+        ? rt("ui.verdict.flip", u.verdict.flip, { upfrontName: name(up.id), horizonName: name(life.id), years, crossYear: String(r.crossYear), gap: driveGap(up.lifetime.typical, life.lifetime.typical) })
+        : rt("ui.verdict.flipNoCross", u.verdict.flipNoCross, { upfrontName: name(up.id), horizonName: name(life.id), years, gap: driveGap(up.lifetime.typical, life.lifetime.typical) });
     const pavedRunner = second(paved, pavedLife.id);
     const pavedLine = r.pavedCloseCall
-      ? rt("ui.verdict.pavedClose", u.verdict.pavedClose, { name: name(pavedLife.id), runnerUp: name(r.pavedRunnerUp), upfrontName: name(pavedUp.id), years, gap: money(r.pavedGap) })
+      ? rt("ui.verdict.pavedClose", u.verdict.pavedClose, { name: name(pavedLife.id), runnerUp: name(r.pavedRunnerUp), upfrontName: name(pavedUp.id), years, gap: driveGap(r.byId[r.pavedRunnerUp].lifetime.typical, pavedLife.lifetime.typical) })
       : r.cheapestPavedUpfront === r.cheapestPaved
-        ? rt("ui.verdict.pavedSame", u.verdict.pavedSame, { name: name(pavedLife.id), years, runnerUp: name(pavedRunner.id), gap: money(pavedRunner.lifetime.typical - pavedLife.lifetime.typical) })
+        ? rt("ui.verdict.pavedSame", u.verdict.pavedSame, { name: name(pavedLife.id), years, runnerUp: name(pavedRunner.id), gap: driveGap(pavedRunner.lifetime.typical, pavedLife.lifetime.typical) })
         : rt("ui.verdict.pavedFlip", u.verdict.pavedFlip, {
             upfrontName: name(pavedUp.id),
             horizonName: name(pavedLife.id),
             years,
             crossYear: r.pavedCrossYear === null ? "—" : String(r.pavedCrossYear),
-            gap: money(pavedUp.lifetime.typical - pavedLife.lifetime.typical),
+            gap: driveGap(pavedUp.lifetime.typical, pavedLife.lifetime.typical),
           });
     verdict = `${first} ${pavedLine}`;
   }
 
   const rate = (p: Range) => (metric ? `${perSqftRange(mul(p, SQFT_PER_M2))}/m²` : `${perSqftRange(p)}/sq ft`);
-  const lifeText = (m: MaterialResult) => (m.life === null ? u.lifeOngoing : rt("ui.lifeYears", u.lifeYears, { life: span(m.lifeRange) }));
+  // The lifespan column always shows the published range (also when the model renews instead of rebuilding).
+  const lifeText = (m: MaterialResult) => rt("ui.lifeYears", u.lifeYears, { life: span(m.lifeRange) });
   const note = (m: MaterialResult) => rt(`ui.materials.${m.id}.note`, u.materials[m.id].note, { life: m.life === null ? "—" : String(m.life), lifeRange: span(m.lifeRange) });
   const eventLines = (m: MaterialResult) => {
     const lines = m.events
@@ -589,14 +608,14 @@ export function driveUi(r: DriveResult, inputs: DriveInputs, metric = false, cop
   return {
     eyebrow: rt("ui.result.eyebrow", u.result.eyebrow, { area, unit }),
     primary: r.closeCall && r.area > 0
-      ? rt("ui.result.close", u.result.close, { name: name(life.id), runnerUp: name(r.runnerUp), years, upfront: moneyRange(life.upfront), lifetime: money(life.lifetime.typical), gap: money(r.gap), upkeep: u.upkeepInline[inputs.upkeep] })
+      ? rt("ui.result.close", u.result.close, { name: name(life.id), runnerUp: name(r.runnerUp), years, upfront: moneyRange(life.upfront), lifetime: driveMoney(life.lifetime.typical), gap: driveGap(r.byId[r.runnerUp].lifetime.typical, life.lifetime.typical), upkeep: u.upkeepInline[inputs.upkeep] })
       : same
-      ? rt("ui.result.sameWinner", u.result.sameWinner, { name: name(life.id), years, upfront: moneyRange(life.upfront), lifetime: money(life.lifetime.typical) })
-      : rt("ui.result.cheapestHorizon", u.result.cheapestHorizon, { name: name(life.id), years, lifetime: money(life.lifetime.typical) }),
+      ? rt("ui.result.sameWinner", u.result.sameWinner, { name: name(life.id), years, upfront: moneyRange(life.upfront), lifetime: driveMoney(life.lifetime.typical) })
+      : rt("ui.result.cheapestHorizon", u.result.cheapestHorizon, { name: name(life.id), years, lifetime: driveMoney(life.lifetime.typical) }),
     secondary: same ? "" : rt("ui.result.cheapestUpfront", u.result.cheapestUpfront, { name: name(up.id), upfront: moneyRange(up.upfront) }),
     paved: r.pavedCloseCall && r.area > 0
-      ? rt("ui.result.pavedClose", u.result.pavedClose, { name: name(pavedLife.id), runnerUp: name(r.pavedRunnerUp), years, upfront: moneyRange(pavedLife.upfront), lifetime: money(pavedLife.lifetime.typical), gap: money(r.pavedGap) })
-      : rt("ui.result.cheapestPaved", u.result.cheapestPaved, { name: name(pavedLife.id), years, upfront: moneyRange(pavedLife.upfront), lifetime: money(pavedLife.lifetime.typical) }),
+      ? rt("ui.result.pavedClose", u.result.pavedClose, { name: name(pavedLife.id), runnerUp: name(r.pavedRunnerUp), years, upfront: moneyRange(pavedLife.upfront), lifetime: driveMoney(pavedLife.lifetime.typical), gap: driveGap(r.byId[r.pavedRunnerUp].lifetime.typical, pavedLife.lifetime.typical) })
+      : rt("ui.result.cheapestPaved", u.result.cheapestPaved, { name: name(pavedLife.id), years, upfront: moneyRange(pavedLife.upfront), lifetime: driveMoney(pavedLife.lifetime.typical) }),
     tearOut: inputs.existing === "none" ? "" : rt("ui.result.tearOut", u.result.tearOut, { existing: u.existingInline[inputs.existing], cost: moneyRange(up.tearOut) }),
     verdict,
     lifetimeHeader: rt("ui.compareTable.lifetime", u.compareTable.lifetime, { years }),
@@ -639,7 +658,7 @@ export function widgetTeaser(inputs: { length: number; width: number }, copy: Dr
   const u = copy.ui.materials;
   const close = r.closeCall && r.area > 0;
   return rt(close ? "widget.teaserClose" : "widget.teaser", close ? copy.widget.teaserClose : copy.widget.teaser, {
-    ...(close ? { runnerUp: u[r.runnerUp].name, gap: money(r.gap) } : {}),
+    ...(close ? { runnerUp: u[r.runnerUp].name, gap: driveGap(r.byId[r.runnerUp].lifetime.typical, r.byId[r.cheapestLifetime].lifetime.typical) } : {}),
     size: sizeText(inputs.width, inputs.length),
     upkeep: copy.ui.upkeepInline[DRIVE_DEFAULT_INPUTS.upkeep],
     length: String(inputs.length),
@@ -648,7 +667,7 @@ export function widgetTeaser(inputs: { length: number; width: number }, copy: Dr
     upfront: moneyRange(r.byId[r.cheapestUpfront].upfront),
     horizonName: u[r.cheapestLifetime].name,
     years: String(r.years),
-    lifetime: money(r.byId[r.cheapestLifetime].lifetime.typical),
+    lifetime: driveMoney(r.byId[r.cheapestLifetime].lifetime.typical),
     climate: copy.ui.climateInline[DRIVE_DEFAULT_INPUTS.climate],
   });
 }
@@ -749,7 +768,12 @@ export function drivewayMethodology(copy: DrivewayCopy = drivewayCopy): { title:
       copy,
     ),
     gravelRegradeYears: climateVal(copy, GRAVEL_REGRADE_YEARS, yrs),
-    gravelRefreshYears: climateVal(copy, DRIVE_LIFE.gravel, yrs),
+    // Interval (sourced) plus the refresh price, flagged as a planning value (install price as proxy).
+    gravelRefreshYears: (() => {
+      const years = climateVal(copy, DRIVE_LIFE.gravel, yrs);
+      const cost = rangeVal(copy, GRAVEL_REFRESH_PER_SQFT, "$", " / sq ft");
+      return { value: `${years.value}; ${cost.value}`, sources: uniq([...years.sources, ...cost.sources]), pending: years.pending || cost.pending };
+    })(),
     tarChipResealCost: rangeVal(copy, TARCHIP_RESEAL_PER_SQFT, "$", " / sq ft"),
     tarChipResealYears: climateVal(copy, TARCHIP_RESEAL_YEARS, yrs),
     tarChipRepairCost: rangeVal(copy, TARCHIP_REPAIR_PER_SQFT, "$", ` / sq ft ${copy.methodology.units.perVisit}, ${u.every(TARCHIP_REPAIR_YEARS)}`),

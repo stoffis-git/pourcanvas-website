@@ -108,6 +108,17 @@ export const DRIVE_INSTALLED: Record<"gravel" | "tar-and-chip" | "asphalt" | "pe
   },
 };
 
+/**
+ * Cost of one full gravel refresh (new surface stone every DRIVE_LIFE.gravel years), per sq ft, national.
+ * The sources back only the refresh interval, not its price: the install price is used as a proxy, so the
+ * value is a planning value (status pending) and enters the close-call rule (MaterialResult.pendingCost).
+ */
+export const GRAVEL_REFRESH_PER_SQFT: SourcedRange = {
+  low: DRIVE_INSTALLED.gravel.low, typical: DRIVE_INSTALLED.gravel.typical, high: DRIVE_INSTALLED.gravel.high, status: "pending",
+  sources: [],
+  note: "Planning value: no source prices a full gravel refresh. The install price ($1–3 per sq ft) is used as a proxy; the interval (DRIVE_LIFE.gravel) is sourced.",
+};
+
 /** Published lifespan range per surface, years (shown as the range; the model uses DRIVE_LIFE). */
 export const DRIVE_LIFE_RANGE: Record<DriveMaterial, SourcedRange> = {
   gravel: { low: 10, typical: 15, high: 100, status: "verified", sources: [S.hdGravelLife, S.lsGravel], note: "House Digest: 10–15 years; RemodelCostCalc: a full refresh every 8–12 years; LawnStarter: up to 100 years with maintenance (the base, not the surface stone). The model refreshes the stone at the install price every 10 years." },
@@ -200,7 +211,7 @@ export const ASPHALT_SEALCOAT_YEARS: Record<DriveClimate, SourcedValue> = {
 /** One crack-filling visit on asphalt. */
 export const ASPHALT_CRACKFILL_JOB: SourcedRange = {
   low: 50, typical: 150, high: 300, status: "verified",
-  sources: [S.honestResurfacing, S.asphaproResurfacing],
+  sources: [S.honestResurfacing, S.usecalcproAvc, S.asphaproResurfacing],
   note: "The Honest Reviewers: $1–4 per linear ft (about 50–75 ft of cracks per visit); UseCalcPro: crack filling $100–400, $250 in its lifecycle example. AsphaPro's $25–100 is a years 2–3 crack-fill and inspection line in its timeline, not a per-visit price.",
 };
 export const ASPHALT_CRACKFILL_YEARS: Record<DriveClimate, SourcedValue> = {

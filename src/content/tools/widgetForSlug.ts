@@ -1,7 +1,12 @@
 import type { Pillar, ToolWidgetRef } from "../types";
 import type { FinishId } from "@/lib/tools/data/finish";
 import type { Surface } from "@/lib/tools/finish";
-import { drivewayCopy } from "./driveway-cost-calculator";
+// The copy JSON directly (not driveway-cost-calculator.ts): that config reads article titles, and the driveway
+// articles import this file, so going through it would create an import cycle.
+import drivewayCopyJson from "./driveway-cost-calculator.copy.json";
+import type { DrivewayCopy } from "./drivewayCopy";
+
+const drivewayCopy = drivewayCopyJson as DrivewayCopy;
 
 const SURFACE_LABEL: Record<Surface, string> = { patio: "patio", driveway: "driveway", walkway: "walkway", "pool-deck": "pool deck" };
 
