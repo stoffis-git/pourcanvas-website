@@ -29,7 +29,8 @@ import {
   DRIVE_INSTALLED,
   DRIVE_LIFE,
   DRIVE_LIFE_RANGE,
-  GRAVEL_REGRADE_JOB,
+  EXPOSED_SEAL_YEARS,
+  GRAVEL_REGRADE,
   GRAVEL_REGRADE_YEARS,
   GRAVEL_TOPUP_PER_SQFT,
   GRAVEL_TOPUP_YEARS,
@@ -38,15 +39,27 @@ import {
   PERMEABLE_CLEAN_JOB,
   PERMEABLE_CLEAN_YEARS,
   TARCHIP_RESEAL_PER_SQFT,
+  TARCHIP_REPAIR_PER_SQFT,
+  TARCHIP_REPAIR_YEARS,
   TARCHIP_RESEAL_YEARS,
+  UNIT_REMOVAL_PER_SQFT,
+  VERDICT_EXCLUDED,
   type DriveClimate,
   type DriveMaterial,
+  type UpkeepMode,
   DRIVE_MATERIALS,
 } from "./data/driveway";
 
-export { DRIVE_MATERIALS, type DriveClimate, type DriveMaterial };
+export { DRIVE_MATERIALS, type DriveClimate, type DriveMaterial, type UpkeepMode };
 
 export const DRIVE_CLIMATES: DriveClimate[] = ["freeze-thaw", "hot", "mild"];
+export const DRIVE_UPKEEP_MODES: UpkeepMode[] = ["diy", "pro"];
+/** Surface torn out before the new driveway goes in (applies to every material alike). */
+export type ExistingSurface = "none" | "asphalt" | "concrete";
+export const DRIVE_EXISTING: ExistingSurface[] = ["none", "asphalt", "concrete"];
+export const DRIVE_REGIONS = Object.keys(REGION_MULTIPLIER) as Region[];
+/** Longest side accepted from the URL, ft. */
+export const DRIVE_MAX_SIDE_FT = 2000;
 export const DRIVE_HORIZONS = [10, 20, 30] as const;
 export type DriveHorizon = (typeof DRIVE_HORIZONS)[number];
 /** Longest horizon covered by the year-by-year running total. */
@@ -58,6 +71,9 @@ export interface DriveInputs {
   climate: DriveClimate;
   region: Region;
   years: DriveHorizon;
+  /** Who does the recurring gravel work (the only upkeep with sourced DIY and pro price levels). */
+  upkeep: UpkeepMode;
+  existing: ExistingSurface;
 }
 
 /** 20 × 30 ft = 600 sq ft: the two-car worked example used by 3 of the 5 top calculator competitors. */
@@ -67,6 +83,8 @@ export const DRIVE_DEFAULT_INPUTS: DriveInputs = {
   climate: "freeze-thaw",
   region: "national",
   years: 20,
+  upkeep: "diy",
+  existing: "none",
 };
 
 /** Loose stone (gravel, gravel-filled grids), chip seal (tar and chip) and hard paved surfaces. */
@@ -78,6 +96,7 @@ export type EventKey =
   | "gravelRegrade"
   | "gridTopUp"
   | "tarChipReseal"
+  | "chipRepair"
   | "sealcoat"
   | "crackFill"
   | "overlay"
@@ -105,7 +124,7 @@ export interface MaterialSpec {
   surface: Surface;
   /** Installed $/sq ft for a driveway, national (before the region factor). */
   perSqft: Range;
-  /** Years of service before full replacement in this climate; null = kept indefinitely by topping up. */
+  /** Years of service before the surface is rebuilt in this climate; null = never rebuilt (re-chipped instead). */
   life: number | null;
   removalPerSqft: Range | null;
   events: EventSpec[];
@@ -123,7 +142,9 @@ export interface MaterialResult {
   id: DriveMaterial;
   surface: Surface;
   perSqft: Range;
+  /** Install plus tear-out of the existing surface. */
   upfront: Range;
+  tearOut: Range;
   upkeep: Range;
   replacements: number;
   lifetime: Range;
@@ -132,19 +153,21 @@ export interface MaterialResult {
   events: EventResult[];
   life: number | null;
   lifeRange: Range;
+  /** False for surfaces left out of the verdict (VERDICT_EXCLUDED). */
+  ranked: boolean;
 }
 
 export interface DriveResult {
   area: number;
   years: DriveHorizon;
-  /** Sorted by typical lifetime cost over the chosen horizon, cheapest first. */
+  /** All surfaces: ranked ones sorted by typical lifetime cost over the horizon (cheapest first), then unranked ones. */
   rows: MaterialResult[];
   byId: Record<DriveMaterial, MaterialResult>;
   cheapestUpfront: DriveMaterial;
   cheapestLifetime: DriveMaterial;
   cheapestPavedUpfront: DriveMaterial;
   cheapestPaved: DriveMaterial;
-  /** Cheapest typical total for each horizon. */
+  /** Cheapest typical total for each horizon (ranked surfaces only, like every winner field). */
   byHorizon: Record<DriveHorizon, DriveMaterial>;
   cheapestPavedByHorizon: Record<DriveHorizon, DriveMaterial>;
   /** First year the horizon winner's running total drops to or below the upfront winner's, or null. */
@@ -163,10 +186,11 @@ const concrete = DRIVEWAY_MULTIPLIER.concrete.value;
 const pavers = DRIVEWAY_MULTIPLIER.pavers.value;
 
 /** Every surface's cost model in one climate. Reuses the patio-tool data for concrete and pavers. */
-export function materialSpecs(climate: DriveClimate): MaterialSpec[] {
+export function materialSpecs(climate: DriveClimate, upkeep: UpkeepMode = "diy"): MaterialSpec[] {
   const c2 = two(climate);
   const life = (m: DriveMaterial) => DRIVE_LIFE[m][climate].value || null;
-  const concreteUpkeep = (seal: EventSpec): EventSpec[] => [seal, { key: "crackRepair", every: STAMPED_CRACK_REPAIR_YEARS[c2].value, perJob: STAMPED_CRACK_REPAIR_JOB }];
+  const regrade = GRAVEL_REGRADE[upkeep];
+  const rechip = TARCHIP_RESEAL_YEARS[climate].value;
   const paverUpkeep: EventSpec[] = [
     { key: "resand", every: PAVER_RESAND_YEARS[c2].value, perSqft: PAVER_RESAND_PER_SQFT },
     { key: "relevel", every: PAVER_RELEVEL_YEARS.value, perSqft: PAVER_RELEVEL_PER_SQFT, share: PAVER_RELEVEL_SHARE[c2].value },
@@ -176,11 +200,11 @@ export function materialSpecs(climate: DriveClimate): MaterialSpec[] {
       id: "gravel",
       surface: "loose",
       perSqft: DRIVE_INSTALLED.gravel,
-      life: null,
+      life: life("gravel"),
       removalPerSqft: null,
       events: [
-        { key: "gravelRegrade", every: GRAVEL_REGRADE_YEARS[climate].value, perJob: GRAVEL_REGRADE_JOB },
-        { key: "gravelTopUp", every: GRAVEL_TOPUP_YEARS[climate].value, perSqft: GRAVEL_TOPUP_PER_SQFT },
+        { key: "gravelRegrade", every: GRAVEL_REGRADE_YEARS[climate].value, perJob: regrade.perJob, perSqft: regrade.perSqft },
+        { key: "gravelTopUp", every: GRAVEL_TOPUP_YEARS[climate].value, perSqft: GRAVEL_TOPUP_PER_SQFT[upkeep] },
       ],
     },
     {
@@ -188,7 +212,7 @@ export function materialSpecs(climate: DriveClimate): MaterialSpec[] {
       surface: "loose",
       perSqft: DRIVE_INSTALLED["grid-pavers"],
       life: life("grid-pavers"),
-      removalPerSqft: null,
+      removalPerSqft: UNIT_REMOVAL_PER_SQFT,
       events: [{ key: "gridTopUp", every: GRID_TOPUP_YEARS[climate].value, perSqft: GRID_TOPUP_PER_SQFT }],
     },
     {
@@ -197,7 +221,10 @@ export function materialSpecs(climate: DriveClimate): MaterialSpec[] {
       perSqft: DRIVE_INSTALLED["tar-and-chip"],
       life: life("tar-and-chip"),
       removalPerSqft: null,
-      events: [{ key: "tarChipReseal", every: TARCHIP_RESEAL_YEARS[climate].value, perSqft: TARCHIP_RESEAL_PER_SQFT }],
+      events: [
+        ...(rechip ? [{ key: "tarChipReseal" as const, every: rechip, perSqft: TARCHIP_RESEAL_PER_SQFT }] : []),
+        { key: "chipRepair", every: TARCHIP_REPAIR_YEARS, perSqft: TARCHIP_REPAIR_PER_SQFT },
+      ],
     },
     {
       id: "asphalt",
@@ -217,7 +244,7 @@ export function materialSpecs(climate: DriveClimate): MaterialSpec[] {
       perSqft: mapRange(INSTALLED["plain-concrete"], (n) => n * concrete),
       life: life("plain-concrete"),
       removalPerSqft: REMOVAL_PER_SQFT.concrete,
-      events: concreteUpkeep({ key: "concreteSeal", every: CONCRETE_SEAL_YEARS[climate].value, perSqft: CONCRETE_SEAL_PER_SQFT }),
+      events: [{ key: "concreteSeal", every: CONCRETE_SEAL_YEARS[climate].value, perSqft: CONCRETE_SEAL_PER_SQFT }],
     },
     {
       id: "exposed-aggregate",
@@ -225,7 +252,7 @@ export function materialSpecs(climate: DriveClimate): MaterialSpec[] {
       perSqft: mapRange(INSTALLED["exposed-aggregate"], (n) => n * concrete),
       life: life("exposed-aggregate"),
       removalPerSqft: REMOVAL_PER_SQFT.concrete,
-      events: concreteUpkeep({ key: "concreteSeal", every: CONCRETE_SEAL_YEARS[climate].value, perSqft: CONCRETE_SEAL_PER_SQFT }),
+      events: [{ key: "concreteSeal", every: EXPOSED_SEAL_YEARS[climate].value, perSqft: CONCRETE_SEAL_PER_SQFT }],
     },
     {
       id: "stamped-concrete",
@@ -233,14 +260,17 @@ export function materialSpecs(climate: DriveClimate): MaterialSpec[] {
       perSqft: mapRange(STAMPED_TIER.standard, (n) => n * concrete),
       life: life("stamped-concrete"),
       removalPerSqft: REMOVAL_PER_SQFT.concrete,
-      events: concreteUpkeep({ key: "stampedReseal", every: STAMPED_RESEAL_YEARS[c2].value, perSqft: STAMPED_RESEAL_PER_SQFT }),
+      events: [
+        { key: "stampedReseal", every: STAMPED_RESEAL_YEARS[c2].value, perSqft: STAMPED_RESEAL_PER_SQFT },
+        { key: "crackRepair", every: STAMPED_CRACK_REPAIR_YEARS[c2].value, perJob: STAMPED_CRACK_REPAIR_JOB },
+      ],
     },
     {
       id: "concrete-pavers",
       surface: "paved",
       perSqft: mapRange(INSTALLED["concrete-paver"], (n) => n * pavers),
       life: life("concrete-pavers"),
-      removalPerSqft: null,
+      removalPerSqft: UNIT_REMOVAL_PER_SQFT,
       events: paverUpkeep,
     },
     {
@@ -248,7 +278,7 @@ export function materialSpecs(climate: DriveClimate): MaterialSpec[] {
       surface: "paved",
       perSqft: DRIVE_INSTALLED["permeable-pavers"],
       life: life("permeable-pavers"),
-      removalPerSqft: null,
+      removalPerSqft: UNIT_REMOVAL_PER_SQFT,
       events: [
         { key: "permeableClean", every: PERMEABLE_CLEAN_YEARS[climate].value, perJob: PERMEABLE_CLEAN_JOB },
         { key: "relevel", every: PAVER_RELEVEL_YEARS.value, perSqft: PAVER_RELEVEL_PER_SQFT, share: PAVER_RELEVEL_SHARE[c2].value },
@@ -268,9 +298,9 @@ interface Dated {
 }
 
 /**
- * Lifecycle schedule up to DRIVE_MAX_YEARS. A surface with life L serves years 1..L and is replaced
- * (removal + new install) in year L + 1; upkeep inside a life cycle stops before the cycle ends, and
- * once-per-life events (asphalt overlay) fall at their year inside each cycle.
+ * Lifecycle schedule up to DRIVE_MAX_YEARS. A surface with life L serves years 1..L and is rebuilt
+ * (removal + new install) in year L + 1, which starts the next cycle; upkeep inside a cycle stops before
+ * the cycle ends, and once-per-life events (asphalt overlay) fall at their year inside each cycle.
  */
 export function schedule(spec: MaterialSpec, area: number, region: number): Dated[] {
   if (area <= 0) return [];
@@ -292,14 +322,14 @@ export function schedule(spec: MaterialSpec, area: number, region: number): Date
     }
     if (end === Infinity || end + 1 > DRIVE_MAX_YEARS) break;
     out.push({ key: "replace", year: end + 1, cost: addRange(install, removal), every: spec.life });
-    start = end;
+    start = end + 1;
   }
   return out.sort((a, b) => a.year - b.year);
 }
 
-function materialResult(spec: MaterialSpec, area: number, years: number, region: number): MaterialResult {
+function materialResult(spec: MaterialSpec, area: number, years: number, region: number, tearOut: Range): MaterialResult {
   const perSqft = mapRange(spec.perSqft, (n) => round(n * region, 2));
-  const upfront = installCost(spec, area, region);
+  const upfront = addRange(installCost(spec, area, region), tearOut);
   const all = schedule(spec, area, region);
   const inHorizon = all.filter((d) => d.year <= years);
   const keys = [...new Set(all.map((d) => d.key)), ...spec.events.map((e) => e.key)];
@@ -325,6 +355,7 @@ function materialResult(spec: MaterialSpec, area: number, years: number, region:
     surface: spec.surface,
     perSqft,
     upfront,
+    tearOut,
     upkeep: addRange(upkeep, ZERO),
     replacements: inHorizon.filter((d) => d.key === "replace").length,
     lifetime: addRange(addRange(upfront, upkeep), replace),
@@ -332,8 +363,15 @@ function materialResult(spec: MaterialSpec, area: number, years: number, region:
     events,
     life: spec.life,
     lifeRange: DRIVE_LIFE_RANGE[spec.id],
+    ranked: !(spec.id in VERDICT_EXCLUDED),
   };
 }
+
+/** Tear-out of the existing surface, per sq ft (national, before the region factor). */
+export const TEAR_OUT_PER_SQFT: Record<Exclude<ExistingSurface, "none">, Range> = {
+  asphalt: ASPHALT_REMOVAL_PER_SQFT,
+  concrete: REMOVAL_PER_SQFT.concrete,
+};
 
 const minBy = <T>(xs: T[], f: (x: T) => number): T => xs.reduce((best, x) => (f(x) < f(best) ? x : best));
 
@@ -348,12 +386,15 @@ export function crossing(a: MaterialResult, b: MaterialResult, horizon: number =
 }
 
 export function calculateDriveway(raw: DriveInputs): DriveResult {
-  const input = { ...raw, length: Math.max(0, raw.length || 0), width: Math.max(0, raw.width || 0) };
+  const input = { ...DRIVE_DEFAULT_INPUTS, ...raw, length: Math.max(0, raw.length || 0), width: Math.max(0, raw.width || 0) };
   const area = round(input.length * input.width, 1);
-  const region = REGION_MULTIPLIER[input.region].value;
-  const rowsAt = (years: number) => materialSpecs(input.climate).map((s) => materialResult(s, area, years, region));
-  const rows = rowsAt(input.years).sort((a, b) => a.lifetime.typical - b.lifetime.typical || a.upfront.typical - b.upfront.typical);
-  const byId = Object.fromEntries(rows.map((r) => [r.id, r])) as Record<DriveMaterial, MaterialResult>;
+  const region = ((DRIVE_REGIONS as string[]).includes(input.region) ? REGION_MULTIPLIER[input.region] : REGION_MULTIPLIER.national).value;
+  const tearOut = input.existing === "asphalt" || input.existing === "concrete" ? mapRange(TEAR_OUT_PER_SQFT[input.existing], (n) => round(n * area * region)) : ZERO;
+  const all = materialSpecs(input.climate, input.upkeep)
+    .map((s) => materialResult(s, area, input.years, region, tearOut))
+    .sort((a, b) => a.lifetime.typical - b.lifetime.typical || a.upfront.typical - b.upfront.typical);
+  const byId = Object.fromEntries(all.map((r) => [r.id, r])) as Record<DriveMaterial, MaterialResult>;
+  const rows = all.filter((r) => r.ranked);
   const paved = rows.filter((r) => r.surface === "paved");
   const winner = (rs: MaterialResult[], years: number) => minBy(rs, (r) => (years === 0 ? r.upfront.typical : r.cumulative[years])).id;
   const byHorizon = Object.fromEntries(DRIVE_HORIZONS.map((h) => [h, winner(rows, h)])) as Record<DriveHorizon, DriveMaterial>;
@@ -365,7 +406,8 @@ export function calculateDriveway(raw: DriveInputs): DriveResult {
   return {
     area,
     years: input.years,
-    rows,
+    // Ranked surfaces first (cheapest first), unranked ones after them.
+    rows: [...rows, ...all.filter((r) => !r.ranked)],
     byId,
     cheapestUpfront,
     cheapestLifetime,
@@ -380,7 +422,9 @@ export function calculateDriveway(raw: DriveInputs): DriveResult {
 
 /* ---------- URL params ---------- */
 
-const PARAM_KEYS: Record<keyof DriveInputs, string> = { length: "l", width: "w", climate: "cl", region: "rg", years: "y" };
+const PARAM_KEYS: Record<keyof DriveInputs, string> = { length: "l", width: "w", climate: "cl", region: "rg", years: "y", upkeep: "u", existing: "ex" };
+/** Own-key allow-lists (never `in`, which also matches prototype keys such as toString). */
+const ALLOWED = { climate: DRIVE_CLIMATES as string[], region: DRIVE_REGIONS as string[], upkeep: DRIVE_UPKEEP_MODES as string[], existing: DRIVE_EXISTING as string[] };
 export const DRIVE_PARAM_KEYS = Object.values(PARAM_KEYS);
 
 export function driveInputsFromParams(params: URLSearchParams, defaults: DriveInputs = DRIVE_DEFAULT_INPUTS): DriveInputs {
@@ -389,12 +433,16 @@ export function driveInputsFromParams(params: URLSearchParams, defaults: DriveIn
   for (const k of ["length", "width"] as const) {
     const raw = get(k);
     const n = Number(raw);
-    if (raw !== null && raw !== "" && Number.isFinite(n) && n > 0 && n <= 2000) out[k] = n;
+    if (raw !== null && raw !== "" && Number.isFinite(n) && n > 0 && n <= DRIVE_MAX_SIDE_FT) out[k] = n;
   }
   const cl = get("climate");
-  if (cl && (DRIVE_CLIMATES as string[]).includes(cl)) out.climate = cl as DriveClimate;
+  if (cl && ALLOWED.climate.includes(cl)) out.climate = cl as DriveClimate;
   const rg = get("region");
-  if (rg && rg in REGION_MULTIPLIER) out.region = rg as Region;
+  if (rg && ALLOWED.region.includes(rg)) out.region = rg as Region;
+  const u = get("upkeep");
+  if (u && ALLOWED.upkeep.includes(u)) out.upkeep = u as UpkeepMode;
+  const ex = get("existing");
+  if (ex && ALLOWED.existing.includes(ex)) out.existing = ex as ExistingSurface;
   const y = Number(get("years"));
   if ((DRIVE_HORIZONS as readonly number[]).includes(y)) out.years = y as DriveHorizon;
   return out;

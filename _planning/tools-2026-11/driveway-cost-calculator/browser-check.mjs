@@ -17,13 +17,25 @@ for (const width of [375, 1280]) {
   page.on("response", (r) => r.status() >= 400 && !r.url().includes("umami") && !r.url().includes("googlesyndication") && errors.push(`HTTP ${r.status()} ${r.url()}`));
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(url, { waitUntil: "networkidle" });
-  const rows = () => page.getByTestId("compare").locator("tbody tr").evaluateAll((trs) => trs.map((t) => [t.dataset.material, ...[...t.querySelectorAll("td")].slice(-2).map((td) => td.textContent)]));
+  const rows = () => page.getByTestId("compare").locator("tbody tr").evaluateAll((trs) => trs.map((t) => [t.dataset.material, ...[...t.querySelectorAll("td")].slice(2, 4).map((td) => td.textContent)]));
   const before = await rows();
   ok(`${width}px 9 materials compared`, before.length === 9, `${before.length}`);
   ok(`${width}px default: cheapest over 20 yrs first`, before[0][0] === "tar-and-chip", before[0].join(" "));
   const gravel = before.find((r) => r[0] === "gravel");
   ok(`${width}px default gravel upfront`, gravel?.[1] === "$600–1,800", gravel?.join(" "));
   ok(`${width}px URL bare on load`, new URL(page.url()).search === "", page.url());
+  ok(`${width}px grid pavers last, marked not ranked`, before[8][0] === "grid-pavers" && (await page.getByTestId("not-ranked").count()) === 1, before[8].join(" "));
+  await page.selectOption("#drive-upkeep", "pro");
+  await page.waitForTimeout(200);
+  const pro = await rows();
+  ok(`${width}px hired-out upkeep raises gravel only`, pro.find((r) => r[0] === "gravel")[2] !== gravel[2] && pro.find((r) => r[0] === "asphalt")[2] === before.find((r) => r[0] === "asphalt")[2], pro.find((r) => r[0] === "gravel").join(" "));
+  await page.selectOption("#drive-upkeep", "diy");
+  await page.selectOption("#drive-existing", "asphalt");
+  await page.waitForTimeout(200);
+  const torn = await rows();
+  ok(`${width}px tear-out adds to upfront and shows a line`, torn.find((r) => r[0] === "gravel")[1] !== gravel[1] && (await page.getByTestId("tear-out").count()) === 1 && new URL(page.url()).searchParams.get("ex") === "asphalt", torn.find((r) => r[0] === "gravel").join(" "));
+  await page.selectOption("#drive-existing", "none");
+  await page.waitForTimeout(200);
 
   await page.fill("#drive-length", "50");
   await page.fill("#drive-width", "12");
@@ -57,6 +69,9 @@ for (const width of [375, 1280]) {
 
   await page.goto(`${url}?l=-3&w=abc&cl=arctic&y=15`, { waitUntil: "networkidle" });
   ok(`${width}px invalid params fall back`, JSON.stringify(await rows()) === JSON.stringify(before) && (await page.inputValue("#drive-length")) === "30");
+  await page.goto(`${url}?rg=toString&cl=__proto__&u=constructor&ex=valueOf`, { waitUntil: "networkidle" });
+  const proto = await rows();
+  ok(`${width}px prototype-key params fall back (no NaN)`, JSON.stringify(proto) === JSON.stringify(before) && !(await page.getByTestId("compare").textContent()).includes("NaN"), proto[0].join(" "));
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   const culprits = await page.evaluate(() =>

@@ -4,13 +4,15 @@ import {
   calculateDriveway,
   DRIVE_CLIMATES,
   DRIVE_DEFAULT_INPUTS,
+  DRIVE_EXISTING,
   DRIVE_HORIZONS,
+  DRIVE_REGIONS,
+  DRIVE_UPKEEP_MODES,
   DRIVE_PARAM_KEYS,
   driveInputsFromParams,
   driveParamsFromInputs,
   type DriveInputs,
 } from "@/lib/tools/driveway";
-import { REGION_MULTIPLIER, type Region } from "@/lib/tools/data/paving";
 import { money, moneyRange } from "@/lib/format";
 import { track } from "@/lib/track";
 import { replaceToolParams } from "@/lib/tools/url";
@@ -127,7 +129,7 @@ export function DrivewayCostTool({ config }: { config: ToolConfig }) {
             <Select id="drive-climate" value={inputs.climate} onChange={(v) => set({ climate: v })} options={DRIVE_CLIMATES.map((cl) => [cl, c.climateOptions[cl]])} />
           </Field>
           <Field label={c.inputs.region} htmlFor="drive-region">
-            <Select id="drive-region" value={inputs.region} onChange={(v) => set({ region: v })} options={(Object.keys(REGION_MULTIPLIER) as Region[]).map((rg) => [rg, c.regionOptions[rg]])} />
+            <Select id="drive-region" value={inputs.region} onChange={(v) => set({ region: v })} options={DRIVE_REGIONS.map((rg) => [rg, c.regionOptions[rg]])} />
           </Field>
           <Field label={c.inputs.years} htmlFor="drive-years">
             <Select
@@ -137,7 +139,14 @@ export function DrivewayCostTool({ config }: { config: ToolConfig }) {
               options={DRIVE_HORIZONS.map((y) => [String(y) as `${DriveInputs["years"]}`, ui.yearsOption(y)])}
             />
           </Field>
+          <Field label={c.inputs.existing} htmlFor="drive-existing">
+            <Select id="drive-existing" value={inputs.existing} onChange={(v) => set({ existing: v })} options={DRIVE_EXISTING.map((e) => [e, c.existingOptions[e]])} />
+          </Field>
+          <Field label={c.inputs.upkeep} htmlFor="drive-upkeep">
+            <Select id="drive-upkeep" value={inputs.upkeep} onChange={(v) => set({ upkeep: v })} options={DRIVE_UPKEEP_MODES.map((m) => [m, c.upkeepOptions[m]])} />
+          </Field>
         </div>
+        <p className="text-xs text-muted-foreground">{c.upkeepHint}</p>
         <p className="text-xs text-muted-foreground">{c.climateHints[inputs.climate]}</p>
         <button
           type="button"
@@ -169,6 +178,7 @@ export function DrivewayCostTool({ config }: { config: ToolConfig }) {
               </p>
               {ui.secondary && <p className="text-sm text-[#faf8f5]/80 mt-2">{ui.secondary}</p>}
               <p className="text-sm text-[#faf8f5]/80 mt-1">{ui.paved}</p>
+              {ui.tearOut && <p className="text-xs text-[#faf8f5]/60 mt-2" data-testid="tear-out">{ui.tearOut}</p>}
             </>
           ) : (
             <p className="text-lg mt-2">{c.result.empty}</p>
@@ -190,6 +200,7 @@ export function DrivewayCostTool({ config }: { config: ToolConfig }) {
                   <th className="px-3 py-2 text-right font-medium hidden sm:table-cell">{c.compareTable.perSqft}</th>
                   <th className="px-3 py-2 text-right font-medium">{c.compareTable.upfront}</th>
                   <th className="px-4 py-2 text-right font-medium">{ui.lifetimeHeader}</th>
+                  <th className="px-4 py-2 text-right font-medium hidden sm:table-cell">{c.compareTable.life}</th>
                 </tr>
               </thead>
               <tbody>
@@ -197,11 +208,13 @@ export function DrivewayCostTool({ config }: { config: ToolConfig }) {
                   <tr key={m.id} data-material={m.id} className={`border-t border-border ${m.id === r.cheapestLifetime ? "bg-primary/10" : ""}`}>
                     <td className="px-4 py-2.5">
                       <span className="font-medium text-foreground">{c.materials[m.id].label}</span>
-                      <span className="block text-xs text-muted-foreground">{ui.lifeText(m)}</span>
+                      <span className="block text-xs text-muted-foreground sm:hidden">{ui.lifeText(m)}</span>
+                      {!m.ranked && <span className="block text-xs text-muted-foreground" data-testid="not-ranked">{c.compareTable.notRanked}</span>}
                     </td>
                     <td className="px-3 py-2.5 text-right text-muted-foreground whitespace-nowrap hidden sm:table-cell">{ui.rate(m.perSqft)}</td>
                     <td className="px-3 py-2.5 text-right whitespace-nowrap">{moneyRange(m.upfront)}</td>
                     <td className="px-4 py-2.5 text-right font-medium whitespace-nowrap">{moneyRange(m.lifetime)}</td>
+                    <td className="px-4 py-2.5 text-right text-muted-foreground whitespace-nowrap hidden sm:table-cell">{ui.lifeText(m)}</td>
                   </tr>
                 ))}
               </tbody>

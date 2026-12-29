@@ -6,12 +6,13 @@ import {
   drivewayCostCalculator,
   drivewayMethodology,
   DRIVEWAY_TOKENS,
+  paverHandoffHref,
   uiPreview,
   validateDrivewayCopy,
   widgetPreview,
   widgetTeaser,
 } from "./driveway-cost-calculator";
-import { isPlaceholderCopy, templateTokensFor, walkStrings, type DrivewayCopy } from "./drivewayCopy";
+import { isPlaceholderCopy, SECTION_IDS, templateTokensFor, walkStrings, type DrivewayCopy } from "./drivewayCopy";
 import { calculateDriveway, DRIVE_DEFAULT_INPUTS } from "@/lib/tools/driveway";
 import { moneyRange } from "@/lib/format";
 import { SLABCALC } from "./_shared";
@@ -88,8 +89,17 @@ describe("copy file contract", () => {
     expect(drivewayCostCalculator.expectedDefaultResult).toBe(moneyRange(r.byId[r.cheapestUpfront].upfront));
     expect(DRIVEWAY_TOKENS.cheapUpfrontTotal).toBe(drivewayCostCalculator.expectedDefaultResult);
     expect(DRIVEWAY_TOKENS["upfront:asphalt"]).toBe(moneyRange(r.byId.asphalt.upfront));
-    expect(drivewayCostCalculator.sections).toHaveLength(10);
+    expect(drivewayCostCalculator.sections).toHaveLength(SECTION_IDS.length);
     for (const s of drivewayCostCalculator.sections) expect(s.body).toContain("<table>");
+  });
+});
+
+describe("hand-off and widget", () => {
+  it("clamps long drives to the paver tool's 1,000 ft cap so they are not dropped", () => {
+    const href = paverHandoffHref({ ...DRIVE_DEFAULT_INPUTS, length: 1500, width: 12 });
+    const p = new URL(href, "https://x").searchParams;
+    expect(Number(p.get("l"))).toBe(1000);
+    expect(Number(p.get("w"))).toBe(12);
   });
 });
 

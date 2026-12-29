@@ -11,7 +11,7 @@
  *    visitor's inputs.
  */
 import type { Region } from "@/lib/tools/data/paving";
-import type { DriveClimate, DriveMaterial, EventKey } from "@/lib/tools/driveway";
+import type { DriveClimate, DriveMaterial, EventKey, ExistingSurface, UpkeepMode } from "@/lib/tools/driveway";
 
 export const SECTION_IDS = [
   "perSqft",
@@ -23,6 +23,7 @@ export const SECTION_IDS = [
   "byRegion",
   "alternatives",
   "costFactors",
+  "buildSpecs",
   "diy",
 ] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
@@ -38,10 +39,11 @@ export const TABLE_FOR_SECTION: Record<SectionId, string> = {
   byRegion: "byRegion",
   alternatives: "alternatives",
   costFactors: "costFactors",
+  buildSpecs: "buildSpecs",
   diy: "diy",
 };
 
-export const COST_FACTOR_IDS = ["removeAsphalt", "removeConcrete", "thickerSlab", "paverBase", "region"] as const;
+export const COST_FACTOR_IDS = ["removeAsphalt", "removeConcrete", "grading", "thickerSlab", "paverBase", "region"] as const;
 export type CostFactorId = (typeof COST_FACTOR_IDS)[number];
 
 export const RELATED_GUIDE_PATHS = [
@@ -73,14 +75,21 @@ export const METHODOLOGY_ROW_IDS = [
   "gravelTopUpYears",
   "gravelRegradeJob",
   "gravelRegradeYears",
+  "gravelRefreshYears",
   "tarChipResealCost",
   "tarChipResealYears",
+  "tarChipRepairCost",
   "concreteSealCost",
   "concreteSealYears",
+  "exposedSealYears",
   "permeableCleanCost",
   "permeableCleanYears",
   "gridTopUpCost",
   "gridTopUpYears",
+  "unitRemoval",
+  "gradingCost",
+  "millingsCost",
+  "buildSpecs",
 ] as const;
 export type MethodologyRowId = (typeof METHODOLOGY_ROW_IDS)[number];
 
@@ -103,8 +112,9 @@ export interface DrivewayCopy {
     byClimate: { headers: string[] };
     upkeep: { headers: string[]; every: string; once: string };
     byRegion: { headers: string[] };
-    alternatives: { headers: string[] };
+    alternatives: { headers: string[]; millingsLabel: string };
     costFactors: { headers: string[]; rows: Record<CostFactorId, string> };
+    buildSpecs: { headers: string[] };
     diy: { headers: string[]; rows: Record<DriveMaterial, string[]> };
   };
   faqs: { question: string; answer: string }[];
@@ -112,17 +122,20 @@ export interface DrivewayCopy {
   ui: {
     projectHeading: string;
     units: { imperial: string; metric: string };
-    inputs: { length: string; width: string; climate: string; region: string; years: string };
+    inputs: { length: string; width: string; climate: string; region: string; years: string; upkeep: string; existing: string };
     climateOptions: Record<DriveClimate, string>;
     climateHints: Record<DriveClimate, string>;
+    upkeepOptions: Record<UpkeepMode, string>;
+    upkeepHint: string;
+    existingOptions: Record<ExistingSurface, string>;
     regionOptions: Record<Region, string>;
     yearsOption: string;
     calculate: string;
     materials: Record<DriveMaterial, { label: string; name: string; note: string }>;
     events: Record<EventKey, string>;
-    result: { eyebrow: string; cheapestHorizon: string; cheapestUpfront: string; sameWinner: string; cheapestPaved: string; empty: string };
+    result: { eyebrow: string; cheapestHorizon: string; cheapestUpfront: string; sameWinner: string; cheapestPaved: string; tearOut: string; empty: string };
     verdict: { heading: string; same: string; flip: string; flipNoCross: string; pavedSame: string; pavedFlip: string; empty: string };
-    compareTable: { heading: string; material: string; perSqft: string; upfront: string; lifetime: string; life: string };
+    compareTable: { heading: string; material: string; perSqft: string; upfront: string; lifetime: string; life: string; notRanked: string };
     lifeYears: string;
     lifeOngoing: string;
     chart: { heading: string; upfront: string; upkeep: string; replace: string; note: string };
@@ -150,6 +163,7 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "ui.result.cheapestUpfront": ["name", "upfront"],
   "ui.result.sameWinner": ["name", "years", "upfront", "lifetime"],
   "ui.result.cheapestPaved": ["name", "years", "upfront", "lifetime"],
+  "ui.result.tearOut": ["existing", "cost"],
   "ui.verdict.same": ["name", "years", "runnerUp", "gap"],
   "ui.verdict.flip": ["upfrontName", "horizonName", "years", "crossYear", "gap"],
   "ui.verdict.flipNoCross": ["upfrontName", "horizonName", "years", "gap"],
@@ -166,12 +180,12 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "ui.slabcalcNote": ["slabcalcUrl"],
   "ui.dataBasis": ["YEAR"],
   "ui.copyText.header": ["date"],
-  "ui.copyText.project": ["size", "region", "climate", "years"],
+  "ui.copyText.project": ["size", "region", "climate", "years", "upkeep", "existing"],
   "ui.copyText.line": ["material", "upfront", "rate", "years", "lifetime"],
   "ui.copyText.cheapest": ["upfrontName", "horizonName", "years"],
   "ui.copyText.paved": ["name", "years"],
   "ui.copyText.footer": ["url"],
-  "widget.teaser": ["length", "width", "upfrontName", "upfront", "horizonName", "years", "lifetime"],
+  "widget.teaser": ["length", "width", "upfrontName", "upfront", "horizonName", "years", "lifetime", "climate"],
 };
 
 /** Allowed runtime tokens for a key path, or null when the key is static copy (DRIVEWAY_TOKENS apply). */
@@ -216,6 +230,8 @@ export function copyShapeErrors(
     climates: readonly string[];
     regions: readonly string[];
     events: readonly string[];
+    upkeepModes: readonly string[];
+    existing: readonly string[];
   },
 ): string[] {
   const errs: string[] = [];
@@ -243,7 +259,8 @@ export function copyShapeErrors(
   const c = obj(json, "copy");
   if (!c) return errs;
   for (const k of ["title", "h1", "summary", "metaDescription", "intro"]) str(c[k], k);
-  strArr(c.tips, "tips");
+  strArr(c.tips, "tips", 5);
+  if (Array.isArray(c.tips) && c.tips.length !== 5) errs.push("tips: expected exactly 5");
   keys(c.sections, "sections", SECTION_IDS, (v, p) => keys(v, p, ["heading", "body"], str));
   const t = obj(c.tables, "tables");
   if (t) {
@@ -266,9 +283,11 @@ export function copyShapeErrors(
       str(up.once, "tables.upkeep.once");
     }
     headers("byRegion", 6);
-    headers("alternatives", 5);
+    const alt = headers("alternatives", 5);
+    if (alt) str(alt.millingsLabel, "tables.alternatives.millingsLabel");
     const cf = headers("costFactors", 2);
     if (cf) keys(cf.rows, "tables.costFactors.rows", COST_FACTOR_IDS, str);
+    headers("buildSpecs", 3);
     const diy = headers("diy", 3);
     if (diy) keys(diy.rows, "tables.diy.rows", expect.materials, (v, p) => {
       strArr(v, p, 2);
@@ -276,29 +295,31 @@ export function copyShapeErrors(
     });
     for (const k of Object.keys(t)) if (!Object.keys(TABLE_FOR_SECTION).map((s) => TABLE_FOR_SECTION[s as SectionId]).includes(k)) errs.push(`tables.${k}: unexpected key`);
   }
-  if (!Array.isArray(c.faqs) || c.faqs.length < 1) errs.push("faqs: expected array");
+  if (!Array.isArray(c.faqs) || c.faqs.length < 5 || c.faqs.length > 7) errs.push("faqs: expected 5–7 items");
   else c.faqs.forEach((f, i) => keys(f, `faqs.${i}`, ["question", "answer"], str));
   keys(c.relatedGuides, "relatedGuides", RELATED_GUIDE_PATHS, str);
 
   const u = obj(c.ui, "ui");
   if (u) {
     const flat = (p: string, ks: readonly string[]) => keys(u[p], `ui.${p}`, ks, str);
-    for (const k of ["projectHeading", "yearsOption", "calculate", "lifeYears", "lifeOngoing", "cta", "slabcalcNote", "dataBasis"]) str(u[k], `ui.${k}`);
+    for (const k of ["projectHeading", "yearsOption", "calculate", "lifeYears", "lifeOngoing", "cta", "slabcalcNote", "dataBasis", "upkeepHint"]) str(u[k], `ui.${k}`);
     flat("units", ["imperial", "metric"]);
-    flat("inputs", ["length", "width", "climate", "region", "years"]);
+    flat("inputs", ["length", "width", "climate", "region", "years", "upkeep", "existing"]);
     flat("climateOptions", expect.climates);
     flat("climateHints", expect.climates);
+    flat("upkeepOptions", expect.upkeepModes);
+    flat("existingOptions", expect.existing);
     flat("regionOptions", expect.regions);
     keys(u.materials, "ui.materials", expect.materials, (v, p) => keys(v, p, ["label", "name", "note"], str));
     flat("events", expect.events);
-    flat("result", ["eyebrow", "cheapestHorizon", "cheapestUpfront", "sameWinner", "cheapestPaved", "empty"]);
+    flat("result", ["eyebrow", "cheapestHorizon", "cheapestUpfront", "sameWinner", "cheapestPaved", "tearOut", "empty"]);
     flat("verdict", ["heading", "same", "flip", "flipNoCross", "pavedSame", "pavedFlip", "empty"]);
-    flat("compareTable", ["heading", "material", "perSqft", "upfront", "lifetime", "life"]);
+    flat("compareTable", ["heading", "material", "perSqft", "upfront", "lifetime", "life", "notRanked"]);
     flat("chart", ["heading", "upfront", "upkeep", "replace", "note"]);
     flat("running", ["heading", "material", "install", "year"]);
     flat("breakdown", ["heading", "every", "once", "replace", "none"]);
     flat("copyText", ["header", "project", "line", "cheapest", "paved", "footer"]);
-    const known = ["projectHeading", "yearsOption", "calculate", "lifeYears", "lifeOngoing", "cta", "slabcalcNote", "dataBasis", "units", "inputs", "climateOptions", "climateHints", "regionOptions", "materials", "events", "result", "verdict", "compareTable", "chart", "running", "breakdown", "copyText"];
+    const known = ["projectHeading", "yearsOption", "calculate", "lifeYears", "lifeOngoing", "cta", "slabcalcNote", "dataBasis", "upkeepHint", "units", "inputs", "climateOptions", "climateHints", "upkeepOptions", "existingOptions", "regionOptions", "materials", "events", "result", "verdict", "compareTable", "chart", "running", "breakdown", "copyText"];
     for (const k of Object.keys(u)) if (!known.includes(k)) errs.push(`ui.${k}: unexpected key`);
   }
   keys(c.widget, "widget", ["heading", "length", "width", "submit", "teaser", "handoff"], str);

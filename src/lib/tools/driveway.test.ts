@@ -22,18 +22,25 @@ import {
   ASPHALT_SEALCOAT_PER_SQFT,
   ASPHALT_SEALCOAT_YEARS,
   DRIVE_INSTALLED,
+  ASPHALT_CRACKFILL_YEARS,
+  CONCRETE_SEAL_YEARS,
   DRIVE_LIFE,
-  GRAVEL_REGRADE_JOB,
+  EXPOSED_SEAL_YEARS,
+  GRAVEL_REGRADE,
   GRAVEL_REGRADE_YEARS,
   GRAVEL_TOPUP_PER_SQFT,
   GRAVEL_TOPUP_YEARS,
+  TARCHIP_REPAIR_PER_SQFT,
+  TARCHIP_RESEAL_PER_SQFT,
+  TARCHIP_RESEAL_YEARS,
+  VERDICT_EXCLUDED,
 } from "./data/driveway";
 
 const run = (over: Partial<DriveInputs> = {}) => calculateDriveway({ ...DRIVE_DEFAULT_INPUTS, ...over });
 
 describe("defaults", () => {
-  it("are a 600 sq ft two-car driveway, freeze-thaw, national, 20 years", () => {
-    expect(DRIVE_DEFAULT_INPUTS).toEqual({ length: 30, width: 20, climate: "freeze-thaw", region: "national", years: 20 });
+  it("are a 600 sq ft two-car driveway, freeze-thaw, national, 20 years, DIY gravel upkeep, no tear-out", () => {
+    expect(DRIVE_DEFAULT_INPUTS).toEqual({ length: 30, width: 20, climate: "freeze-thaw", region: "national", years: 20, upkeep: "diy", existing: "none" });
     expect(run().area).toBe(600);
   });
 });
@@ -70,12 +77,13 @@ describe("upfront cost", () => {
 describe("lifetime cost", () => {
   it("adds asphalt sealcoats, crack fills and one overlay over 20 freeze-thaw years (hand check)", () => {
     const a = run().byId.asphalt;
-    const every = ASPHALT_SEALCOAT_YEARS["freeze-thaw"].value;
-    const visits = Math.floor(20 / every);
+    const L = DRIVE_LIFE.asphalt["freeze-thaw"].value;
+    // Upkeep falls strictly inside the life cycle (years < L).
+    const inside = (every: number) => Math.floor((Math.min(20, L - 1)) / every);
     const expected =
       DRIVE_INSTALLED.asphalt.typical * 600 +
-      visits * ASPHALT_SEALCOAT_PER_SQFT.typical * 600 +
-      visits * ASPHALT_CRACKFILL_JOB.typical +
+      inside(ASPHALT_SEALCOAT_YEARS["freeze-thaw"].value) * ASPHALT_SEALCOAT_PER_SQFT.typical * 600 +
+      inside(ASPHALT_CRACKFILL_YEARS["freeze-thaw"].value) * ASPHALT_CRACKFILL_JOB.typical +
       ASPHALT_OVERLAY_PER_SQFT.typical * 600;
     expect(ASPHALT_OVERLAY_YEAR["freeze-thaw"].value).toBeLessThanOrEqual(20);
     expect(a.lifetime.typical).toBe(expected);
@@ -94,13 +102,75 @@ describe("lifetime cost", () => {
     expect(plain.removalPerSqft).toBe(REMOVAL_PER_SQFT.concrete);
   });
 
-  it("never replaces gravel; it is topped up and regraded", () => {
-    const g = run({ years: 30 }).byId.gravel;
-    expect(g.life).toBeNull();
-    expect(g.replacements).toBe(0);
-    const regrades = Math.floor(30 / GRAVEL_REGRADE_YEARS["freeze-thaw"].value);
-    const topups = Math.floor(30 / GRAVEL_TOPUP_YEARS["freeze-thaw"].value);
-    expect(g.lifetime.typical).toBe(1200 + regrades * GRAVEL_REGRADE_JOB.typical + topups * GRAVEL_TOPUP_PER_SQFT.typical * 600);
+  it("starts the next cycle's upkeep from the rebuild year (no off-by-one)", () => {
+    const a = run({ years: 30 }).byId.asphalt;
+    const L = DRIVE_LIFE.asphalt["freeze-thaw"].value;
+    const every = ASPHALT_SEALCOAT_YEARS["freeze-thaw"].value;
+    const seal = ASPHALT_SEALCOAT_PER_SQFT.typical * 600;
+    // Rebuilt in year L + 1; the next sealcoat lands in year L + 1 + every, not earlier.
+    for (let y = L + 2; y < L + 1 + every; y++) expect(a.cumulative[y]).toBe(a.cumulative[L + 1]);
+    expect(a.cumulative[L + 1 + every] - a.cumulative[L + every]).toBe(seal);
+  });
+
+  it("refreshes gravel at the install price every 10 years, with DIY regrades per pass and top-ups per sq ft", () => {
+    const g = run({ years: 20 }).byId.gravel;
+    const L = DRIVE_LIFE.gravel["freeze-thaw"].value;
+    expect(g.life).toBe(L);
+    expect(g.replacements).toBe(1);
+    // Cycle 1 serves years 1..L-1 for upkeep, rebuilt in L + 1, cycle 2 upkeep from L + 2.
+    const count = (every: number) => {
+      let n = 0;
+      for (let y = every; y < L; y += every) n++;
+      for (let y = L + 1 + every; y <= 20; y += every) n++;
+      return n;
+    };
+    const regrade = GRAVEL_REGRADE.diy.perJob!.typical;
+    const topup = GRAVEL_TOPUP_PER_SQFT.diy.typical * 600;
+    expect(g.lifetime.typical).toBeCloseTo(1200 * 2 + count(GRAVEL_REGRADE_YEARS["freeze-thaw"].value) * regrade + count(GRAVEL_TOPUP_YEARS["freeze-thaw"].value) * topup, 6);
+  });
+
+  it("prices hired-out gravel regrades per sq ft (scales with size) and DIY passes flat", () => {
+    const pro = (l: number) => run({ upkeep: "pro", length: l, width: 12, years: 10 }).byId.gravel.events.find((e) => e.key === "gravelRegrade")!;
+    const diy = (l: number) => run({ length: l, width: 12, years: 10 }).byId.gravel.events.find((e) => e.key === "gravelRegrade")!;
+    expect(pro(100).perEvent.typical).toBe(GRAVEL_REGRADE.pro.perSqft!.typical * 1200);
+    expect(pro(200).perEvent.typical).toBe(pro(100).perEvent.typical * 2);
+    expect(diy(200).perEvent.typical).toBe(diy(100).perEvent.typical);
+    expect(run({ upkeep: "pro" }).byId.gravel.lifetime.typical).toBeGreaterThan(run().byId.gravel.lifetime.typical);
+    // Upkeep mode only touches gravel.
+    for (const m of DRIVE_MATERIALS.filter((x) => x !== "gravel")) expect(run({ upkeep: "pro" }).byId[m].lifetime).toEqual(run().byId[m].lifetime);
+  });
+
+  it("rebuilds tar and chip every 8 years in freeze-thaw and re-chips it every 10 elsewhere", () => {
+    const ft = run({ years: 30 }).byId["tar-and-chip"];
+    expect(ft.life).toBe(8);
+    expect(ft.events.find((e) => e.key === "tarChipReseal")).toBeUndefined();
+    expect(ft.replacements).toBe(3);
+    const repair = TARCHIP_REPAIR_PER_SQFT.typical * 600;
+    // Cycles start at 0, 9, 18, 27; one spot repair at year 5 of each 8-year life (years 5, 14, 23).
+    expect(ft.lifetime.typical).toBeCloseTo(4 * ft.upfront.typical + 3 * repair, 6);
+    const hot = run({ climate: "hot", years: 30 }).byId["tar-and-chip"];
+    expect(hot.life).toBeNull();
+    expect(TARCHIP_RESEAL_YEARS.hot.value).toBe(10);
+    expect(hot.lifetime.typical).toBeCloseTo(hot.upfront.typical + 3 * TARCHIP_RESEAL_PER_SQFT.typical * 600 + 6 * TARCHIP_REPAIR_PER_SQFT.typical * 600, 6);
+  });
+
+  it("seals plain and exposed-aggregate concrete on their own intervals", () => {
+    const r = run();
+    expect(r.byId["plain-concrete"].events.find((e) => e.key === "concreteSeal")!.every).toBe(CONCRETE_SEAL_YEARS["freeze-thaw"].value);
+    expect(r.byId["exposed-aggregate"].events.find((e) => e.key === "concreteSeal")!.every).toBe(EXPOSED_SEAL_YEARS["freeze-thaw"].value);
+    expect(CONCRETE_SEAL_YEARS.mild.value).not.toBe(EXPOSED_SEAL_YEARS.mild.value);
+  });
+
+  it("adds the same tear-out to every surface's upfront cost", () => {
+    const base = run();
+    for (const ex of ["asphalt", "concrete"] as const) {
+      const r = run({ existing: ex });
+      const per = ex === "asphalt" ? ASPHALT_REMOVAL_PER_SQFT : REMOVAL_PER_SQFT.concrete;
+      for (const m of DRIVE_MATERIALS) {
+        expect(r.byId[m].tearOut.typical).toBe(per.typical * 600);
+        expect(r.byId[m].upfront.typical - base.byId[m].upfront.typical).toBe(per.typical * 600);
+      }
+    }
   });
 
   it("running totals start at the install cost, never fall, and equal the lifetime at the horizon", () => {
@@ -122,9 +192,10 @@ describe("lifetime cost", () => {
     for (const c of DRIVE_CLIMATES) {
       const r = run({ climate: c });
       expect(r.rows.map((x) => x.id).sort()).toEqual([...DRIVE_MATERIALS].sort());
-      expect(r.cheapestLifetime).toBe(r.rows[0].id);
-      expect(Math.min(...r.rows.map((x) => x.upfront.typical))).toBe(r.byId[r.cheapestUpfront].upfront.typical);
-      for (const h of DRIVE_HORIZONS) expect(Math.min(...r.rows.map((x) => x.cumulative[h]))).toBe(r.byId[r.byHorizon[h]].cumulative[h]);
+      const ranked = r.rows.filter((x) => x.ranked);
+      expect(r.cheapestLifetime).toBe(ranked[0].id);
+      expect(Math.min(...ranked.map((x) => x.upfront.typical))).toBe(r.byId[r.cheapestUpfront].upfront.typical);
+      for (const h of DRIVE_HORIZONS) expect(Math.min(...ranked.map((x) => x.cumulative[h]))).toBe(r.byId[r.byHorizon[h]].cumulative[h]);
       expect(r.byId[r.cheapestPaved].surface).toBe("paved");
       expect(r.byHorizon[20]).toBe(r.cheapestLifetime);
       if (r.crossYear !== null) expect(r.byId[r.cheapestLifetime].cumulative[r.crossYear]).toBeLessThanOrEqual(r.byId[r.cheapestUpfront].cumulative[r.crossYear]);
@@ -136,11 +207,44 @@ describe("lifetime cost", () => {
     expect(run().byId.asphalt.lifetime.typical).toBeGreaterThan(run({ climate: "mild" }).byId.asphalt.lifetime.typical);
   });
 
-  it("shows the default story: gravel cheapest up front, concrete overtakes asphalt by year 30", () => {
+  it("keeps surfaces with manufacturer-only data out of every verdict but in the rows", () => {
+    for (const m of Object.keys(VERDICT_EXCLUDED) as (keyof typeof VERDICT_EXCLUDED)[]) {
+      for (const c of DRIVE_CLIMATES)
+        for (const y of DRIVE_HORIZONS) {
+          const r = run({ climate: c, years: y });
+          expect(r.byId[m].ranked).toBe(false);
+          expect([r.cheapestUpfront, r.cheapestLifetime, r.cheapestPaved, r.cheapestPavedUpfront, ...Object.values(r.byHorizon)]).not.toContain(m);
+        }
+    }
+  });
+
+  it("shows the default story: gravel cheapest up front, asphalt the cheapest paved start, concrete cheaper by year 20", () => {
     const r = run({ years: 30 });
     expect(r.cheapestUpfront).toBe("gravel");
     expect(r.cheapestPavedUpfront).toBe("asphalt");
-    expect(r.byId["plain-concrete"].cumulative[30]).toBeLessThan(r.byId.asphalt.cumulative[30]);
+    expect(r.byHorizon[10]).toBe("gravel");
+    expect(r.byId["plain-concrete"].cumulative[20]).toBeLessThan(r.byId.asphalt.cumulative[20]);
+  });
+
+  it("puts the freeze-thaw asphalt-to-concrete crossover inside UseCalcPro's 12–15 years", () => {
+    const r = run({ years: 30 });
+    const y = crossing(r.byId.asphalt, r.byId["plain-concrete"], 30)!;
+    expect(y).toBeGreaterThanOrEqual(12);
+    expect(y).toBeLessThanOrEqual(15);
+  });
+
+  it("changes the winner with size, horizon and upkeep mode", () => {
+    const winners = new Set<string>();
+    for (const [l, w] of [[20, 20], [30, 20], [100, 12], [200, 12]])
+      for (const upkeep of ["diy", "pro"] as const)
+        for (const climate of DRIVE_CLIMATES)
+          for (const years of DRIVE_HORIZONS) winners.add(run({ length: l, width: w, upkeep, climate, years }).cheapestLifetime);
+    expect(winners.size).toBeGreaterThanOrEqual(2);
+    // DIY gravel wins short horizons; hiring the gravel work out hands the 10-year win to tar and chip.
+    expect(run({ years: 10 }).cheapestLifetime).toBe("gravel");
+    expect(run({ years: 10, upkeep: "pro" }).cheapestLifetime).not.toBe("gravel");
+    // Long rural drives keep gravel ahead longer, since DIY regrades cost the same per pass at any size.
+    expect(run({ length: 200, width: 12, years: 30 }).cheapestLifetime).toBe("gravel");
   });
 });
 
@@ -166,7 +270,7 @@ describe("edge cases", () => {
 
 describe("URL params", () => {
   it("round-trips every input", () => {
-    const inputs: DriveInputs = { length: 42.5, width: 11, climate: "hot", region: "south", years: 30 };
+    const inputs: DriveInputs = { length: 42.5, width: 11, climate: "hot", region: "south", years: 30, upkeep: "pro", existing: "asphalt" };
     const p = driveParamsFromInputs(inputs, DRIVE_DEFAULT_INPUTS);
     expect(driveInputsFromParams(p)).toEqual(inputs);
   });
@@ -180,6 +284,20 @@ describe("URL params", () => {
     const p = new URLSearchParams("l=-3&w=abc&cl=arctic&rg=moon&y=15");
     expect(driveInputsFromParams(p)).toEqual(DRIVE_DEFAULT_INPUTS);
     expect(driveInputsFromParams(new URLSearchParams("l=99999"))).toEqual(DRIVE_DEFAULT_INPUTS);
+    expect(driveInputsFromParams(new URLSearchParams("u=robot&ex=gravel"))).toEqual(DRIVE_DEFAULT_INPUTS);
+  });
+
+  it("ignores prototype keys in select params (no $NaN)", () => {
+    for (const bad of ["toString", "__proto__", "constructor", "hasOwnProperty", "valueOf"]) {
+      const p = new URLSearchParams({ rg: bad, cl: bad, u: bad, ex: bad });
+      const inputs = driveInputsFromParams(p);
+      expect(inputs).toEqual(DRIVE_DEFAULT_INPUTS);
+      const r = calculateDriveway(inputs);
+      for (const m of r.rows) expect(Number.isFinite(m.lifetime.typical)).toBe(true);
+    }
+    // Even a bad region passed straight to the engine falls back to national.
+    const r = calculateDriveway({ ...DRIVE_DEFAULT_INPUTS, region: "toString" as DriveInputs["region"] });
+    expect(r.byId.asphalt.upfront.typical).toBe(4800);
   });
 
   it("keeps metric input stored in feet (m → ft → m round trip)", () => {

@@ -5,7 +5,11 @@
   "metaDescription": "metaDescription",
   "intro": "intro",
   "tips": [
-    "tips.0"
+    "tips.0",
+    "tips.1",
+    "tips.2",
+    "tips.3",
+    "tips.4"
   ],
   "sections": {
     "perSqft": {
@@ -43,6 +47,10 @@
     "costFactors": {
       "heading": "sections.costFactors.heading",
       "body": "sections.costFactors.body"
+    },
+    "buildSpecs": {
+      "heading": "sections.buildSpecs.heading",
+      "body": "sections.buildSpecs.body"
     },
     "diy": {
       "heading": "sections.diy.heading",
@@ -116,7 +124,8 @@
         "tables.alternatives.headers.2",
         "tables.alternatives.headers.3",
         "tables.alternatives.headers.4"
-      ]
+      ],
+      "millingsLabel": "tables.alternatives.millingsLabel"
     },
     "costFactors": {
       "headers": [
@@ -126,10 +135,18 @@
       "rows": {
         "removeAsphalt": "tables.costFactors.rows.removeAsphalt",
         "removeConcrete": "tables.costFactors.rows.removeConcrete",
+        "grading": "tables.costFactors.rows.grading",
         "thickerSlab": "tables.costFactors.rows.thickerSlab",
         "paverBase": "tables.costFactors.rows.paverBase",
         "region": "tables.costFactors.rows.region"
       }
+    },
+    "buildSpecs": {
+      "headers": [
+        "tables.buildSpecs.headers.0",
+        "tables.buildSpecs.headers.1",
+        "tables.buildSpecs.headers.2"
+      ]
     },
     "diy": {
       "headers": [
@@ -181,6 +198,30 @@
     {
       "question": "faqs.0.question",
       "answer": "faqs.0.answer"
+    },
+    {
+      "question": "faqs.1.question",
+      "answer": "faqs.1.answer"
+    },
+    {
+      "question": "faqs.2.question",
+      "answer": "faqs.2.answer"
+    },
+    {
+      "question": "faqs.3.question",
+      "answer": "faqs.3.answer"
+    },
+    {
+      "question": "faqs.4.question",
+      "answer": "faqs.4.answer"
+    },
+    {
+      "question": "faqs.5.question",
+      "answer": "faqs.5.answer"
+    },
+    {
+      "question": "faqs.6.question",
+      "answer": "faqs.6.answer"
     }
   ],
   "relatedGuides": {
@@ -203,7 +244,9 @@
       "width": "ui.inputs.width",
       "climate": "ui.inputs.climate",
       "region": "ui.inputs.region",
-      "years": "ui.inputs.years"
+      "years": "ui.inputs.years",
+      "upkeep": "ui.inputs.upkeep",
+      "existing": "ui.inputs.existing"
     },
     "climateOptions": {
       "freeze-thaw": "ui.climateOptions.freeze-thaw",
@@ -214,6 +257,16 @@
       "freeze-thaw": "ui.climateHints.freeze-thaw",
       "hot": "ui.climateHints.hot",
       "mild": "ui.climateHints.mild"
+    },
+    "upkeepOptions": {
+      "diy": "ui.upkeepOptions.diy",
+      "pro": "ui.upkeepOptions.pro"
+    },
+    "upkeepHint": "ui.upkeepHint",
+    "existingOptions": {
+      "none": "ui.existingOptions.none",
+      "asphalt": "ui.existingOptions.asphalt",
+      "concrete": "ui.existingOptions.concrete"
     },
     "regionOptions": {
       "national": "ui.regionOptions.national",
@@ -277,6 +330,7 @@
       "gravelRegrade": "ui.events.gravelRegrade",
       "gridTopUp": "ui.events.gridTopUp",
       "tarChipReseal": "ui.events.tarChipReseal",
+      "chipRepair": "ui.events.chipRepair",
       "sealcoat": "ui.events.sealcoat",
       "crackFill": "ui.events.crackFill",
       "overlay": "ui.events.overlay",
@@ -294,6 +348,7 @@
       "cheapestUpfront": "ui.result.cheapestUpfront",
       "sameWinner": "ui.result.sameWinner",
       "cheapestPaved": "ui.result.cheapestPaved",
+      "tearOut": "ui.result.tearOut",
       "empty": "ui.result.empty"
     },
     "verdict": {
@@ -311,7 +366,8 @@
       "perSqft": "ui.compareTable.perSqft",
       "upfront": "ui.compareTable.upfront",
       "lifetime": "ui.compareTable.lifetime",
-      "life": "ui.compareTable.life"
+      "life": "ui.compareTable.life",
+      "notRanked": "ui.compareTable.notRanked"
     },
     "lifeYears": "ui.lifeYears",
     "lifeOngoing": "ui.lifeOngoing",
@@ -376,14 +432,21 @@
       "gravelTopUpYears": "methodology.rows.gravelTopUpYears",
       "gravelRegradeJob": "methodology.rows.gravelRegradeJob",
       "gravelRegradeYears": "methodology.rows.gravelRegradeYears",
+      "gravelRefreshYears": "methodology.rows.gravelRefreshYears",
       "tarChipResealCost": "methodology.rows.tarChipResealCost",
       "tarChipResealYears": "methodology.rows.tarChipResealYears",
+      "tarChipRepairCost": "methodology.rows.tarChipRepairCost",
       "concreteSealCost": "methodology.rows.concreteSealCost",
       "concreteSealYears": "methodology.rows.concreteSealYears",
+      "exposedSealYears": "methodology.rows.exposedSealYears",
       "permeableCleanCost": "methodology.rows.permeableCleanCost",
       "permeableCleanYears": "methodology.rows.permeableCleanYears",
       "gridTopUpCost": "methodology.rows.gridTopUpCost",
-      "gridTopUpYears": "methodology.rows.gridTopUpYears"
+      "gridTopUpYears": "methodology.rows.gridTopUpYears",
+      "unitRemoval": "methodology.rows.unitRemoval",
+      "gradingCost": "methodology.rows.gradingCost",
+      "millingsCost": "methodology.rows.millingsCost",
+      "buildSpecs": "methodology.rows.buildSpecs"
     }
   }
 }

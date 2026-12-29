@@ -48,6 +48,8 @@ const S = {
   asphaproResurfacing: { label: "AsphaPro: driveway resurfacing cost", url: "https://asphapro.com/blog/driveway-resurfacing-cost.html", date: "2026-12" },
   dcgRemoval: { label: "DrivewayCostGuide: driveway removal cost", url: "https://drivewaycostguide.com/driveway-removal-cost/", date: "2026" },
   dropcurbRemoval: { label: "Dropcurb: driveway removal cost (cites Angi, Forbes)", url: "https://dropcurb.com/blog/driveway-removal-cost", date: "2026-04-04" },
+  hdMillings: { label: "House Digest: gravel vs asphalt millings", url: "https://www.housedigest.com/1873480/gravel-vs-asphalt-millings-which-best-material-driveway-pros-cons", date: "2025-06-03" },
+  muthler: { label: "Muthler Landscaping: driveway paving guide (PA contractor, cites ICPI)", url: "https://muthlerlandscaping.com/guides/driveway-paving/", date: "2026" },
 } satisfies Record<string, Source>;
 
 export const DRIVEWAY_SOURCES: Source[] = Object.values(S);
@@ -87,7 +89,7 @@ export const DRIVE_INSTALLED: Record<"gravel" | "tar-and-chip" | "asphalt" | "pe
   "tar-and-chip": {
     low: 2, typical: 3.25, high: 5, status: "verified",
     sources: [S.gacTarChip, S.hunkerTarChip, S.asphaproChip, S.cbrooks],
-    note: "All four: $2–5 per sq ft installed; AsphaPro's 600 sq ft example averages $3.25.",
+    note: "All four: $2–5 per sq ft installed; AsphaPro gives $3.25 per sq ft as the national average (its 600 sq ft figures, $1,200–3,000 and $1,500–2,400, do not agree with each other).",
   },
   asphalt: {
     low: 5, typical: 8, high: 12, status: "verified",
@@ -97,20 +99,20 @@ export const DRIVE_INSTALLED: Record<"gravel" | "tar-and-chip" | "asphalt" | "pe
   "permeable-pavers": {
     low: 12, typical: 20, high: 30, status: "verified",
     sources: [S.myrainplan, S.bvPermeable, S.redfinTypes, S.epaPermeable],
-    note: "Permeable interlocking concrete pavers: MyRainPlan $15–30; Bob Vila $10–40; Redfin $10–45; EPA $7–14 (2013 construction data, dated). Range = where the current sources overlap.",
+    note: "Permeable interlocking concrete pavers: MyRainPlan PICP row $15–30 (its headline range for all permeable pavers is $8–30); Bob Vila $10–40; Redfin $10–45; EPA $7–14 for PICP (2013 construction data, dated). Range = where the current sources overlap.",
   },
   "grid-pavers": {
     low: 4, typical: 7, high: 12, status: "verified",
     sources: [S.myrainplan, S.bvPermeable, S.truegridBudget],
-    note: "Plastic grid pavers filled with gravel or grass: MyRainPlan $5–12 installed; Bob Vila $5–10 plus labor; TRUEGRID: the grid adds $2–4 to a $1–3 gravel build.",
+    note: "Plastic grid pavers filled with gravel or grass: MyRainPlan $5–12 installed; Bob Vila $5–10 plus labor; TRUEGRID: the grid adds $2–4 per sq ft to a basic gravel build (which it prices at $2–5 for DIY materials).",
   },
 };
 
 /** Published lifespan range per surface, years (shown as the range; the model uses DRIVE_LIFE). */
 export const DRIVE_LIFE_RANGE: Record<DriveMaterial, SourcedRange> = {
-  gravel: { low: 10, typical: 15, high: 100, status: "verified", sources: [S.hdGravelLife, S.lsGravel], note: "House Digest: 10–15 years; LawnStarter: up to 100 years with maintenance. Kept indefinitely by topping up, so the model never replaces it." },
+  gravel: { low: 10, typical: 15, high: 100, status: "verified", sources: [S.hdGravelLife, S.lsGravel], note: "House Digest: 10–15 years; RemodelCostCalc: a full refresh every 8–12 years; LawnStarter: up to 100 years with maintenance (the base, not the surface stone). The model refreshes the stone at the install price every 10 years." },
   "grid-pavers": { low: 15, typical: 25, high: 60, status: "verified", sources: [S.tamura, S.truegridFaq], note: "Tamura Designs: 15–25 years; TRUEGRID (manufacturer claim): 25–60+." },
-  "tar-and-chip": { low: 7, typical: 10, high: 15, status: "verified", sources: [S.gacTarChip, S.asphaproChip, S.hunkerTarChip, S.cbrooks], note: "Single seal 7–10 years, double seal 12–15 (GetAsphaltCalculator); 7–10 before reapplication (AsphaPro, C. Brooks); 10–15 (Hunker). The base stays; the model re-chips instead of replacing." },
+  "tar-and-chip": { low: 7, typical: 10, high: 15, status: "verified", sources: [S.gacTarChip, S.asphaproChip, S.hunkerTarChip, S.cbrooks], note: "Single seal 7–10 years, double seal 12–15 (GetAsphaltCalculator); 7–10 before reapplication (AsphaPro, C. Brooks); 10–15 (Hunker). In hot and mild climates the model re-chips over the existing base; in freeze-thaw it rebuilds the surface (AsphaPro: performs poorly in severe freeze-thaw)." },
   asphalt: { low: 15, typical: 20, high: 30, status: "verified", sources: [S.bvConcreteVsAsphalt, S.truegridOptions, S.asphaproChip, S.remodelPerYear], note: "Bob Vila 20–30; TRUEGRID 15–30; AsphaPro 15–20 with sealcoating; RemodelCostCalc 15–25." },
   "plain-concrete": { low: 25, typical: 30, high: 40, status: "verified", sources: [S.bvConcreteVsAsphalt, S.truegridOptions, S.ccVsPavers], note: "Bob Vila 30–40; TRUEGRID 25–50; ConcreteCalculate 25–30 in most U.S. climates." },
   "exposed-aggregate": { low: 30, typical: 35, high: 50, status: "verified", sources: [S.cmyFinishes, S.ccDriveway], note: "CostMyYard 30–50 (same as broom finish); ConcreteCalculate 30–40." },
@@ -123,21 +125,29 @@ const v = (value: number, status: "verified" | "pending", sources: Source[], not
 const PENDING_CLIMATE = "Planning value inside the published range; no source gives a climate-specific number.";
 
 /**
- * Years of service before full replacement (removal + new install) in each climate; null = never replaced
- * (gravel is topped up, tar and chip is re-chipped over its base). Climate splits are planning values.
+ * Years of service before the surface is rebuilt at the install price (plus removal where the spec has one);
+ * 0 = never rebuilt inside the horizon (tar and chip in hot and mild climates is re-chipped over its base).
  */
 export const DRIVE_LIFE: Record<DriveMaterial, Record<DriveClimate, SourcedValue>> = {
-  gravel: { "freeze-thaw": v(0, "verified", [S.lsGravel]), hot: v(0, "verified", [S.lsGravel]), mild: v(0, "verified", [S.lsGravel]) },
-  "grid-pavers": {
-    "freeze-thaw": v(25, "pending", [S.tamura, S.truegridFaq], `${PENDING_CLIMATE} Middle of 15–60.`),
-    hot: v(25, "pending", [S.tamura, S.truegridFaq], PENDING_CLIMATE),
-    mild: v(25, "pending", [S.tamura, S.truegridFaq], PENDING_CLIMATE),
+  gravel: {
+    "freeze-thaw": v(10, "verified", [S.remodelPerYear, S.hdGravelLife], "RemodelCostCalc: full refresh every 8–12 years; House Digest: 10–15 years."),
+    hot: v(10, "verified", [S.remodelPerYear, S.hdGravelLife], "RemodelCostCalc 8–12; House Digest 10–15."),
+    mild: v(10, "verified", [S.remodelPerYear, S.hdGravelLife], "RemodelCostCalc 8–12; House Digest 10–15."),
   },
-  "tar-and-chip": { "freeze-thaw": v(0, "verified", [S.gacTarChip]), hot: v(0, "verified", [S.gacTarChip]), mild: v(0, "verified", [S.gacTarChip]) },
+  "grid-pavers": {
+    "freeze-thaw": v(25, "pending", [S.tamura, S.truegridFaq], "Where Tamura Designs (15–25) and the manufacturer claim (25–60+) meet; no independent test data."),
+    hot: v(25, "pending", [S.tamura, S.truegridFaq], "As freeze-thaw."),
+    mild: v(25, "pending", [S.tamura, S.truegridFaq], "As freeze-thaw."),
+  },
+  "tar-and-chip": {
+    "freeze-thaw": v(8, "verified", [S.asphaproChip, S.gacTarChip, S.cbrooks, S.hunkerTarChip], "AsphaPro: lasts 7–10 years, performs poorly in severe freeze-thaw where stones loosen each winter, and counts 2 full cycles in 20 years; GetAsphaltCalculator: 7–10 years single seal, a weak base shows through as potholes; Hunker: tar softens and shrinks with extreme temperature swings. Rebuilt at the install price."),
+    hot: v(0, "verified", [S.gacTarChip, S.cbrooks], "Re-chipped over a sound base instead (see TARCHIP_RESEAL_YEARS)."),
+    mild: v(0, "verified", [S.gacTarChip, S.cbrooks], "Re-chipped over a sound base instead."),
+  },
   asphalt: {
-    "freeze-thaw": v(25, "pending", [S.bvAsphaltVsConcrete, S.asphaproResurfacing, S.honestResurfacing], `${PENDING_CLIMATE} 15–20 years with sealcoating (AsphaPro) plus an overlay at year 12 that lasts 10–15 (The Honest Reviewers). Bob Vila: asphalt can have a shortened lifespan in colder climates.`),
-    hot: v(22, "pending", [S.truegridOptions, S.bvConcreteVsAsphalt, S.honestResurfacing], `${PENDING_CLIMATE} Softening and bleeding in warm climates (TRUEGRID); overlay at year 11.`),
-    mild: v(28, "pending", [S.bvConcreteVsAsphalt, S.honestResurfacing], `${PENDING_CLIMATE} Bob Vila: 20–30 years in a suitable climate; overlay at year 14.`),
+    "freeze-thaw": v(20, "verified", [S.bvConcreteVsAsphalt, S.bvAsphaltVsConcrete, S.asphaproChip, S.usecalcproAvc], "Bob Vila: 20–30 years in a suitable climate and a shortened lifespan in colder climates; AsphaPro: 15–20 with sealcoating; UseCalcPro: harsh freeze-thaw may need resurfacing by year 12."),
+    hot: v(20, "pending", [S.truegridOptions, S.asphaproChip], "TRUEGRID: softening and surface bleeding in warm climates; AsphaPro: 15–20. Climate split is a planning value."),
+    mild: v(25, "verified", [S.usecalcproAvc, S.bvConcreteVsAsphalt], "UseCalcPro: 25–30 years in a moderate climate with a proper base and sealcoating every 3 years; Bob Vila: 20–30."),
   },
   "plain-concrete": {
     "freeze-thaw": v(30, "pending", [S.bvAsphaltVsConcrete, S.bvConcreteVsAsphalt], `${PENDING_CLIMATE} Bob Vila: concrete is prone to cracking in colder climates and deicing salt can pit it.`),
@@ -165,8 +175,14 @@ export const DRIVE_LIFE: Record<DriveMaterial, Record<DriveClimate, SourcedValue
     mild: v(30, "pending", [S.myrainplan, S.tamura], PENDING_CLIMATE),
   },
 };
-/** Materials kept indefinitely (life value 0 above). */
-export const NEVER_REPLACED: DriveMaterial[] = ["gravel", "tar-and-chip"];
+
+/**
+ * Surfaces shown in every table but left out of the cheapest-surface verdict: their upkeep and lifespan
+ * rest on manufacturer statements only (no independent cost or interval).
+ */
+export const VERDICT_EXCLUDED: Partial<Record<DriveMaterial, string>> = {
+  "grid-pavers": "Upkeep cost, interval and lifespan come from the manufacturer (TRUEGRID) and one installer page only; no independent figures.",
+};
 
 /* ---------- Asphalt upkeep ---------- */
 
@@ -185,12 +201,12 @@ export const ASPHALT_SEALCOAT_YEARS: Record<DriveClimate, SourcedValue> = {
 export const ASPHALT_CRACKFILL_JOB: SourcedRange = {
   low: 50, typical: 150, high: 300, status: "verified",
   sources: [S.honestResurfacing, S.asphaproResurfacing],
-  note: "The Honest Reviewers: $1–4 per linear ft (about 50–75 ft of cracks per visit); AsphaPro: $25–100 per crack-filling visit on 600 sq ft.",
+  note: "The Honest Reviewers: $1–4 per linear ft (about 50–75 ft of cracks per visit); UseCalcPro: crack filling $100–400, $250 in its lifecycle example. AsphaPro's $25–100 is a years 2–3 crack-fill and inspection line in its timeline, not a per-visit price.",
 };
 export const ASPHALT_CRACKFILL_YEARS: Record<DriveClimate, SourcedValue> = {
-  "freeze-thaw": v(3, "pending", [], "Planning allowance: one crack-filling visit with each sealcoat. No source publishes a crack frequency."),
-  hot: v(3, "pending", [], "Planning allowance: one crack-filling visit with each sealcoat."),
-  mild: v(4, "pending", [], "Planning allowance: one crack-filling visit with each sealcoat."),
+  "freeze-thaw": v(4, "verified", [S.usecalcproAvc], "UseCalcPro lifecycle example: crack filling every 4 years (single source)."),
+  hot: v(4, "verified", [S.usecalcproAvc], "UseCalcPro: every 4 years."),
+  mild: v(4, "verified", [S.usecalcproAvc], "UseCalcPro: every 4 years."),
 };
 /** 1.5–2 in asphalt overlay (resurfacing), per sq ft. */
 export const ASPHALT_OVERLAY_PER_SQFT: SourcedRange = {
@@ -200,9 +216,9 @@ export const ASPHALT_OVERLAY_PER_SQFT: SourcedRange = {
 };
 /** Year of the one overlay inside each asphalt life. */
 export const ASPHALT_OVERLAY_YEAR: Record<DriveClimate, SourcedValue> = {
-  "freeze-thaw": v(12, "pending", [S.asphaproResurfacing], "AsphaPro: resurface when the driveway is 8–15 years old. Climate split is a planning value."),
-  hot: v(11, "pending", [S.asphaproResurfacing], "Inside AsphaPro's 8–15 years; planning value."),
-  mild: v(14, "pending", [S.asphaproResurfacing], "Inside AsphaPro's 8–15 years; planning value."),
+  "freeze-thaw": v(12, "verified", [S.usecalcproAvc, S.asphaproResurfacing], "UseCalcPro: harsh freeze-thaw may need resurfacing by year 12; AsphaPro: resurface at 8–15 years."),
+  hot: v(12, "pending", [S.asphaproResurfacing], "Inside AsphaPro's 8–15 years; planning value."),
+  mild: v(17, "verified", [S.usecalcproAvc], "UseCalcPro lifecycle example (moderate climate): resurfacing at year 17."),
 };
 export const ASPHALT_REMOVAL_PER_SQFT: SourcedRange = {
   low: 2, typical: 4, high: 7, status: "verified",
@@ -212,63 +228,99 @@ export const ASPHALT_REMOVAL_PER_SQFT: SourcedRange = {
 
 /* ---------- Gravel, grid and tar-and-chip upkeep ---------- */
 
-/** Professional gravel top-up (topping load delivered and spread), per sq ft of driveway. */
-export const GRAVEL_TOPUP_PER_SQFT: SourcedRange = {
-  low: 0.5, typical: 1, high: 2.5, status: "verified",
-  sources: [S.chGravelUpkeep, S.hbaGravel],
-  note: "CalculatedHome: $0.60–2.50 per sq ft pro ($0.20–0.90 DIY); HomeBuild Atlas: a $300–600 topping load (about $0.50–1 per sq ft on 600 sq ft).",
+/** Who does the recurring gravel work: the owner (rented box blade, stone bought by the ton) or a contractor. */
+export type UpkeepMode = "diy" | "pro";
+
+/** One gravel regrade. DIY: per pass (rental and fuel, roughly size-independent); pro: per sq ft, so it scales with size. */
+export const GRAVEL_REGRADE: Record<UpkeepMode, { perJob?: SourcedRange; perSqft?: SourcedRange }> = {
+  diy: {
+    perJob: {
+      low: 60, typical: 100, high: 180, status: "verified",
+      sources: [S.chGravelUpkeep],
+      note: "CalculatedHome: DIY about $60–180 per pass for a box-blade or drag rental plus fuel, roughly the same for small and large drives. Typical = geometric middle.",
+    },
+  },
+  pro: {
+    perSqft: {
+      low: 0.5, typical: 1, high: 2.2, status: "verified",
+      sources: [S.chGravelUpkeep, S.hunkerGravelUpkeep, S.hbaGravel],
+      note: "CalculatedHome: hire a pro about $0.50–2.20 per sq ft per regrade; Hunker: $700–800, more over 300 ft; HomeBuild Atlas: occasional regrading $100–400. Typical = geometric middle.",
+    },
+  },
+};
+export const GRAVEL_REGRADE_YEARS: Record<DriveClimate, SourcedValue> = {
+  "freeze-thaw": v(1, "verified", [S.chGravelUpkeep, S.hunkerGravelUpkeep], "CalculatedHome: once a year for a typical drive; Hunker: annually or every other year depending on rain and slope."),
+  hot: v(2, "verified", [S.chGravelUpkeep, S.hunkerGravelUpkeep], "CalculatedHome: every 2 years on a well-drained drive; Hunker: every other year. Assigning it to hot and mild climates is a PourCanvas planning choice."),
+  mild: v(2, "verified", [S.chGravelUpkeep, S.hunkerGravelUpkeep], "As hot."),
+};
+/** Gravel top-up per sq ft of driveway. */
+export const GRAVEL_TOPUP_PER_SQFT: Record<UpkeepMode, SourcedRange> = {
+  diy: {
+    low: 0.2, typical: 0.45, high: 0.9, status: "verified",
+    sources: [S.chGravelUpkeep],
+    note: "CalculatedHome: DIY about $0.20–0.90 per sq ft for the stone, bought by the ton and spread yourself. Typical = geometric middle.",
+  },
+  pro: {
+    low: 0.6, typical: 1.2, high: 2.5, status: "verified",
+    sources: [S.chGravelUpkeep, S.hbaGravel],
+    note: "CalculatedHome: hire a pro about $0.60–2.50 per sq ft for delivered, machine-spread gravel; HomeBuild Atlas: a $300–600 topping load. Typical = geometric middle.",
+  },
 };
 export const GRAVEL_TOPUP_YEARS: Record<DriveClimate, SourcedValue> = {
-  "freeze-thaw": v(2, "verified", [S.hbaGravel, S.bvGravel, S.hdGravelLife], "HomeBuild Atlas: every 1–3 years; Bob Vila: every 2–4; House Digest: snowy areas need more refilling. We use 2."),
+  "freeze-thaw": v(2, "verified", [S.hbaGravel, S.bvGravel, S.hdGravelLife, S.chGravelUpkeep], "HomeBuild Atlas: every 1–3 years; CalculatedHome: every one to three years; Bob Vila: every 2–4; House Digest: snowy areas need more refilling. We use 2."),
   hot: v(3, "verified", [S.hbaGravel, S.bvGravel], "Overlap of 1–3 and 2–4: 3."),
   mild: v(3, "verified", [S.hbaGravel, S.bvGravel], "Overlap of 1–3 and 2–4: 3."),
 };
-/** One professional regrading of a gravel driveway. */
-export const GRAVEL_REGRADE_JOB: SourcedRange = {
-  low: 100, typical: 300, high: 800, status: "verified",
-  sources: [S.hbaGravel, S.hunkerGravelUpkeep, S.chGravelUpkeep],
-  note: "HomeBuild Atlas $100–400; Hunker $700–800 for a pro; CalculatedHome $0.50–2.20 per sq ft ($300–1,320 on 600 sq ft). Typical $300.",
-};
-export const GRAVEL_REGRADE_YEARS: Record<DriveClimate, SourcedValue> = {
-  "freeze-thaw": v(1, "pending", [S.hunkerGravelUpkeep, S.chGravelUpkeep], "Hunker: annually or every other year depending on rain and slope. Freeze-thaw = annual (planning value)."),
-  hot: v(2, "verified", [S.hunkerGravelUpkeep, S.chGravelUpkeep], "Hunker: every other year; CalculatedHome: up to once every few years on light-use drives."),
-  mild: v(2, "verified", [S.hunkerGravelUpkeep, S.chGravelUpkeep], "Hunker: every other year."),
-};
-/** Topping off the stone in a gravel-filled grid; half the gravel top-up rate. */
+/** Topping off the stone in a gravel-filled grid; half the pro gravel top-up rate. */
 export const GRID_TOPUP_PER_SQFT: SourcedRange = {
   low: 0.25, typical: 0.5, high: 1.25, status: "pending",
-  sources: [S.truegridOptions, S.truegridFaq],
-  note: "Planning allowance: half of a loose-gravel top-up. TRUEGRID says the fill can be topped off and that no refilling should be required with proper installation; no published cost.",
+  sources: [S.truegridOptions, S.truegridFaq, S.truegridBudget],
+  note: "Planning allowance: half of a loose-gravel top-up. TRUEGRID's FAQ says no refilling should be required with proper installation; its options and budget pages say the fill can be topped off. No published cost or interval.",
 };
 export const GRID_TOPUP_YEARS: Record<DriveClimate, SourcedValue> = {
   "freeze-thaw": v(5, "pending", [S.truegridOptions], "Planning allowance; the manufacturer gives no interval."),
   hot: v(5, "pending", [S.truegridOptions], "Planning allowance."),
   mild: v(5, "pending", [S.truegridOptions], "Planning allowance."),
 };
-/** Re-chipping a tar-and-chip driveway over its existing base, per sq ft. */
+/** Re-chipping a tar-and-chip driveway over its existing base, per sq ft (hot and mild climates). */
 export const TARCHIP_RESEAL_PER_SQFT: SourcedRange = {
   low: 1, typical: 2, high: 3, status: "verified",
   sources: [S.gacTarChip, S.asphaproChip],
-  note: "GetAsphaltCalculator (citing HomeGuide): resurfacing with tar and chip $1–3 per sq ft; AsphaPro: a $1,500 re-chip in year 7 on 600 sq ft ($2.50).",
+  note: "GetAsphaltCalculator (citing HomeGuide): resurfacing with tar and chip $1–3 per sq ft, excluding base work, which a re-chip over a sound base does not repeat; AsphaPro: a $1,500 re-chip on 600 sq ft.",
 };
+/** Spot repairs between re-chips: crack and edge repairs plus stone re-embedding, per sq ft per visit. */
+export const TARCHIP_REPAIR_PER_SQFT: SourcedRange = {
+  low: 0.3, typical: 0.3, high: 0.3, status: "pending",
+  sources: [S.asphaproChip],
+  note: "AsphaPro's 600 sq ft lifecycle: crack filling and edge repairs $200 plus stone re-embedding $150 per 10-year cycle ($0.58 per sq ft), booked here as one visit every 5 years. Single source, no range.",
+};
+export const TARCHIP_REPAIR_YEARS = 5;
+/** Years between re-chips; 0 in freeze-thaw, where the surface is rebuilt instead (DRIVE_LIFE). */
 export const TARCHIP_RESEAL_YEARS: Record<DriveClimate, SourcedValue> = {
-  "freeze-thaw": v(7, "verified", [S.asphaproChip, S.cbrooks], "AsphaPro: lasts 7–10 years and performs poorly in severe freeze-thaw; short end."),
-  hot: v(10, "verified", [S.cbrooks, S.asphaproChip], "C. Brooks Paving (TX): reapply every 7–10 years; resists heat better than asphalt."),
-  mild: v(10, "verified", [S.cbrooks, S.gacTarChip], "7–10 years single seal, 12–15 double; long end of a single seal."),
+  "freeze-thaw": v(0, "verified", [S.asphaproChip], "Not re-chipped: rebuilt every 8 years (DRIVE_LIFE)."),
+  hot: v(10, "verified", [S.gacTarChip, S.cbrooks, S.hunkerTarChip], "GetAsphaltCalculator (citing Angi): a new coat about every 10 years while the base is sound; C. Brooks Paving (TX): 7–10; Hunker: 10–15."),
+  mild: v(10, "verified", [S.gacTarChip, S.cbrooks, S.hunkerTarChip], "As hot."),
 };
 
 /* ---------- Concrete and permeable upkeep ---------- */
 
 /** Professional sealing of a plain or exposed-aggregate concrete driveway, per sq ft. */
 export const CONCRETE_SEAL_PER_SQFT: SourcedRange = {
-  low: 0.5, typical: 1.25, high: 2.5, status: "verified",
-  sources: [S.lsSealing, S.uhcSealing, S.ccVsPavers],
-  note: "LawnStarter $0.85–2.13; US Home Costs $1–3; ConcreteCalculate $0.35–0.75 for the application alone.",
+  low: 0.85, typical: 1, high: 2.13, status: "verified",
+  sources: [S.lsSealing, S.uhcSealing],
+  note: "LawnStarter: $0.85–2.13 per sq ft to seal concrete; US Home Costs: $1–3. Typical = the low end of the 2026 national range.",
 };
+/** Plain (broom) concrete. */
 export const CONCRETE_SEAL_YEARS: Record<DriveClimate, SourcedValue> = {
-  "freeze-thaw": v(4, "verified", [S.cmyFinishes, S.ccVsPavers], "CostMyYard: every 5–10 years, sooner in salt country; ConcreteCalculate: every 3–5. We use 4."),
-  hot: v(5, "verified", [S.cmyFinishes, S.ccVsPavers], "Where 3–5 and 5–10 meet."),
-  mild: v(5, "verified", [S.cmyFinishes, S.ccVsPavers], "Where 3–5 and 5–10 meet."),
+  "freeze-thaw": v(5, "verified", [S.cmyFinishes], "CostMyYard (broom finish): sealing every 5–10 years, sooner in salt country. Short end for freeze-thaw."),
+  hot: v(7, "verified", [S.cmyFinishes], "Inside CostMyYard's 5–10 years."),
+  mild: v(7, "verified", [S.cmyFinishes], "Inside CostMyYard's 5–10 years."),
+};
+/** Exposed aggregate. */
+export const EXPOSED_SEAL_YEARS: Record<DriveClimate, SourcedValue> = {
+  "freeze-thaw": v(4, "verified", [S.cmyFinishes], "CostMyYard (exposed aggregate): reseal every 3–5 years to keep the stone colors fresh."),
+  hot: v(4, "verified", [S.cmyFinishes], "CostMyYard: 3–5 years."),
+  mild: v(4, "verified", [S.cmyFinishes], "CostMyYard: 3–5 years."),
 };
 /** One professional vacuum sweep of a permeable paver driveway (restores infiltration). */
 export const PERMEABLE_CLEAN_JOB: SourcedRange = {
@@ -280,6 +332,39 @@ export const PERMEABLE_CLEAN_YEARS: Record<DriveClimate, SourcedValue> = {
   "freeze-thaw": v(1, "verified", [S.belgardPicp, S.stormwaterPicp, S.unilockPermeable], "Belgard: every 12 months or more often; Stormwater Solutions: annual sweeping; Unilock: sweep in spring and fall."),
   hot: v(1, "verified", [S.belgardPicp, S.stormwaterPicp], "Annual."),
   mild: v(1, "verified", [S.belgardPicp, S.stormwaterPicp], "Annual."),
+};
+/** Lifting out grid or paver units at replacement; concrete removal used as a proxy. */
+export const UNIT_REMOVAL_PER_SQFT: SourcedRange = {
+  low: 2, typical: 4, high: 6, status: "pending",
+  sources: [S.dcgRemoval, S.dropcurbRemoval],
+  note: "Proxy: concrete driveway removal (DrivewayCostGuide $3–8, Dropcurb $2–7). No source prices lifting out pavers or grids.",
+};
+
+/* ---------- Cost factors and build specs (tables only, not in the totals) ---------- */
+
+/** Site grading before a new driveway, per job. */
+export const GRADING_JOB: SourcedRange = {
+  low: 100, typical: 1000, high: 3400, status: "verified",
+  sources: [S.lsGravel],
+  note: "LawnStarter: grading $100–3,400 (resloping $400–5,000, excavation $500–6,000). Single source; shown as a range only.",
+};
+/** Recycled asphalt (millings), per sq ft. Two sources with different scopes, so not a priced material in the totals. */
+export const MILLINGS_PER_SQFT: SourcedRange = {
+  low: 3, typical: 4.5, high: 6, status: "pending",
+  sources: [S.truegridBudget, S.hdMillings],
+  note: "TRUEGRID (manufacturer): recycled asphalt about $3–6 per sq ft DIY, compacts tightly and resists washout; House Digest: up to $5 per sq ft including installation. No lifespan or upkeep figures, so not modelled over time.",
+};
+/** Base depth and surface thickness per surface, inches (paver thickness in mm). null = no source. */
+export const DRIVE_BUILD_SPECS: Record<DriveMaterial, { base: [number, number] | null; surface: string | null; sources: Source[]; note?: string }> = {
+  gravel: { base: [4, 12], surface: null, sources: [S.lsGravel], note: "LawnStarter: at least 4 in deep, experts recommend 8–12 in, in about 4 in layers (total depth)." },
+  "grid-pavers": { base: null, surface: null, sources: [] },
+  "tar-and-chip": { base: [6, 8], surface: "0.5–0.75 in", sources: [S.hunkerTarChip], note: "Hunker: 6–8 in compacted gravel, then bitumen and ½–¾ in stone chips." },
+  asphalt: { base: [6, 8], surface: "2–3 in", sources: [S.usecalcproAvc], note: "UseCalcPro: 6–8 in of compacted gravel base; standard 2–3 in asphalt." },
+  "plain-concrete": { base: [4, 6], surface: "4–5 in", sources: [S.usecalcproAvc, S.muthler], note: "UseCalcPro: 4–6 in base, 4 in slab; Muthler: 4–6 in crushed stone; Concrete Network: 5 in typical for driveways (STAMPED_SLAB_IN)." },
+  "exposed-aggregate": { base: [4, 6], surface: "4–5 in", sources: [S.usecalcproAvc, S.muthler], note: "Same pour as plain concrete." },
+  "stamped-concrete": { base: [4, 6], surface: "4–5 in", sources: [S.usecalcproAvc, S.muthler], note: "Same pour as plain concrete." },
+  "concrete-pavers": { base: [6, 8], surface: "60 mm", sources: [S.muthler], note: "Muthler citing ICPI: 6–8 in compacted aggregate base under paver driveways; 60 mm pavers are rated for residential driveways (PAVER_THICKNESS)." },
+  "permeable-pavers": { base: null, surface: null, sources: [] },
 };
 
 /** Typical two-car driveway sizes (default input 20 × 30 ft = 600 sq ft). */
