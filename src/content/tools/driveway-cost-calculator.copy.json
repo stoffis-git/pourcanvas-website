@@ -105,6 +105,7 @@
         "tables.upkeep.headers.3"
       ],
       "every": "tables.upkeep.every",
+      "everyOne": "tables.upkeep.everyOne",
       "once": "tables.upkeep.once"
     },
     "byRegion": {
@@ -253,6 +254,11 @@
       "hot": "ui.climateOptions.hot",
       "mild": "ui.climateOptions.mild"
     },
+    "climateInline": {
+      "freeze-thaw": "ui.climateInline.freeze-thaw",
+      "hot": "ui.climateInline.hot",
+      "mild": "ui.climateInline.mild"
+    },
     "climateHints": {
       "freeze-thaw": "ui.climateHints.freeze-thaw",
       "hot": "ui.climateHints.hot",
@@ -267,6 +273,10 @@
       "none": "ui.existingOptions.none",
       "asphalt": "ui.existingOptions.asphalt",
       "concrete": "ui.existingOptions.concrete"
+    },
+    "existingInline": {
+      "asphalt": "ui.existingInline.asphalt",
+      "concrete": "ui.existingInline.concrete"
     },
     "regionOptions": {
       "national": "ui.regionOptions.national",
@@ -387,6 +397,7 @@
     "breakdown": {
       "heading": "ui.breakdown.heading",
       "every": "ui.breakdown.every",
+      "everyOne": "ui.breakdown.everyOne",
       "once": "ui.breakdown.once",
       "replace": "ui.breakdown.replace",
       "none": "ui.breakdown.none"
@@ -447,6 +458,14 @@
       "gradingCost": "methodology.rows.gradingCost",
       "millingsCost": "methodology.rows.millingsCost",
       "buildSpecs": "methodology.rows.buildSpecs"
+    },
+    "units": {
+      "years": "methodology.units.years",
+      "yearsOne": "methodology.units.yearsOne",
+      "every": "methodology.units.every",
+      "everyOne": "methodology.units.everyOne",
+      "typical": "methodology.units.typical",
+      "perPass": "methodology.units.perPass"
     }
   }
 }

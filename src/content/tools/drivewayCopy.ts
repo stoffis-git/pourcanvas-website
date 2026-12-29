@@ -13,6 +13,9 @@
 import type { Region } from "@/lib/tools/data/paving";
 import type { DriveClimate, DriveMaterial, EventKey, ExistingSurface, UpkeepMode } from "@/lib/tools/driveway";
 
+/** Existing surfaces that trigger a tear-out line (the inline form is only needed for these). */
+export const TEAR_OUT_SURFACES = ["asphalt", "concrete"] as const;
+
 export const SECTION_IDS = [
   "perSqft",
   "bySize",
@@ -110,7 +113,7 @@ export interface DrivewayCopy {
     horizons: { headers: string[] };
     asphaltVsConcrete: { headers: string[]; rowLabel: string };
     byClimate: { headers: string[] };
-    upkeep: { headers: string[]; every: string; once: string };
+    upkeep: { headers: string[]; every: string; everyOne: string; once: string };
     byRegion: { headers: string[] };
     alternatives: { headers: string[]; millingsLabel: string };
     costFactors: { headers: string[]; rows: Record<CostFactorId, string> };
@@ -124,10 +127,14 @@ export interface DrivewayCopy {
     units: { imperial: string; metric: string };
     inputs: { length: string; width: string; climate: string; region: string; years: string; upkeep: string; existing: string };
     climateOptions: Record<DriveClimate, string>;
+    /** Mid-sentence form of the climate options (runtime token {{climate}} in sentence templates). */
+    climateInline: Record<DriveClimate, string>;
     climateHints: Record<DriveClimate, string>;
     upkeepOptions: Record<UpkeepMode, string>;
     upkeepHint: string;
     existingOptions: Record<ExistingSurface, string>;
+    /** Mid-sentence form of the existing-surface options that have a tear-out. */
+    existingInline: Record<(typeof TEAR_OUT_SURFACES)[number], string>;
     regionOptions: Record<Region, string>;
     yearsOption: string;
     calculate: string;
@@ -140,14 +147,19 @@ export interface DrivewayCopy {
     lifeOngoing: string;
     chart: { heading: string; upfront: string; upkeep: string; replace: string; note: string };
     running: { heading: string; material: string; install: string; year: string };
-    breakdown: { heading: string; every: string; once: string; replace: string; none: string };
+    breakdown: { heading: string; every: string; everyOne: string; once: string; replace: string; none: string };
     cta: string;
     slabcalcNote: string;
     dataBasis: string;
     copyText: { header: string; project: string; line: string; cheapest: string; paved: string; footer: string };
   };
   widget: { heading: string; length: string; width: string; submit: string; teaser: string; handoff: string };
-  methodology: { title: string; rows: Record<MethodologyRowId, string> };
+  methodology: {
+    title: string;
+    rows: Record<MethodologyRowId, string>;
+    /** Value formats used inside methodology row values ({{n}} = number, {{value}} = formatted amount). */
+    units: { years: string; yearsOne: string; every: string; everyOne: string; typical: string; perPass: string };
+  };
 }
 
 /** Tokens each runtime template may use. Keys are JSON key paths; "*" matches one path segment. */
@@ -155,6 +167,7 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "tables.bySize.sizeHeader": ["length", "width", "area"],
   "tables.asphaltVsConcrete.rowLabel": ["climate", "years"],
   "tables.upkeep.every": ["every"],
+  "tables.upkeep.everyOne": ["every"],
   "tables.upkeep.once": ["year"],
   "ui.yearsOption": ["years"],
   "ui.materials.*.note": ["life", "lifeRange"],
@@ -175,6 +188,7 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "ui.running.year": ["year"],
   "ui.breakdown.heading": ["years"],
   "ui.breakdown.every": ["event", "every", "count", "cost", "total"],
+  "ui.breakdown.everyOne": ["event", "every", "count", "cost", "total"],
   "ui.breakdown.once": ["event", "count", "cost", "total"],
   "ui.breakdown.replace": ["event", "life", "count", "cost", "total"],
   "ui.slabcalcNote": ["slabcalcUrl"],
@@ -186,6 +200,11 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "ui.copyText.paved": ["name", "years"],
   "ui.copyText.footer": ["url"],
   "widget.teaser": ["length", "width", "upfrontName", "upfront", "horizonName", "years", "lifetime", "climate"],
+  "methodology.units.years": ["n"],
+  "methodology.units.yearsOne": ["n"],
+  "methodology.units.every": ["n"],
+  "methodology.units.everyOne": ["n"],
+  "methodology.units.typical": ["value"],
 };
 
 /** Allowed runtime tokens for a key path, or null when the key is static copy (DRIVEWAY_TOKENS apply). */
@@ -199,13 +218,34 @@ export function templateTokensFor(path: string): string[] | null {
 
 export const TOKEN_RE = /\{\{([^}]+)\}\}/g;
 
+/** Text before a token that puts the token at a sentence start: nothing, or a full stop/!/? plus space. */
+const SENTENCE_START = /(^|[.!?]\s+)$/;
+/** Abbreviations whose full stop does not end a sentence. */
+const NOT_SENTENCE_END = /\b(e\.g|i\.e|vs|approx)\.\s+$/i;
+
+/**
+ * Rendering rule: a token value that starts with a lowercase letter (e.g. a material name) is capitalised
+ * when it opens the string or follows ". " (also "! " / "? "). Writer text is never changed; URLs stay as is.
+ */
+export function capitalizeAtSentenceStart(value: string, before: string): string {
+  if (!/^[a-z]/.test(value) || /^(https?:|www\.)/.test(value)) return value;
+  if (!SENTENCE_START.test(before) || NOT_SENTENCE_END.test(before)) return value;
+  return value[0].toUpperCase() + value.slice(1);
+}
+
 /** Fill {{tokens}}; an unknown token throws so a broken copy file fails the build. */
 export function fillTokens(s: string, values: Record<string, string>, where = "copy"): string {
-  return s.replace(TOKEN_RE, (_, k: string) => {
+  let out = "";
+  let last = 0;
+  for (const m of s.matchAll(TOKEN_RE)) {
+    const k = m[1];
     const v = values[k];
     if (v === undefined) throw new Error(`driveway copy: unknown token {{${k}}} in ${where}`);
-    return v;
-  });
+    out += s.slice(last, m.index);
+    out += capitalizeAtSentenceStart(v, out);
+    last = m.index! + m[0].length;
+  }
+  return out + s.slice(last);
 }
 
 /** True while the JSON still holds key-path placeholders (before the writer's file is installed). */
@@ -280,6 +320,7 @@ export function copyShapeErrors(
     const up = headers("upkeep", 4);
     if (up) {
       str(up.every, "tables.upkeep.every");
+      str(up.everyOne, "tables.upkeep.everyOne");
       str(up.once, "tables.upkeep.once");
     }
     headers("byRegion", 6);
@@ -306,9 +347,11 @@ export function copyShapeErrors(
     flat("units", ["imperial", "metric"]);
     flat("inputs", ["length", "width", "climate", "region", "years", "upkeep", "existing"]);
     flat("climateOptions", expect.climates);
+    flat("climateInline", expect.climates);
     flat("climateHints", expect.climates);
     flat("upkeepOptions", expect.upkeepModes);
     flat("existingOptions", expect.existing);
+    flat("existingInline", TEAR_OUT_SURFACES);
     flat("regionOptions", expect.regions);
     keys(u.materials, "ui.materials", expect.materials, (v, p) => keys(v, p, ["label", "name", "note"], str));
     flat("events", expect.events);
@@ -317,9 +360,9 @@ export function copyShapeErrors(
     flat("compareTable", ["heading", "material", "perSqft", "upfront", "lifetime", "life", "notRanked"]);
     flat("chart", ["heading", "upfront", "upkeep", "replace", "note"]);
     flat("running", ["heading", "material", "install", "year"]);
-    flat("breakdown", ["heading", "every", "once", "replace", "none"]);
+    flat("breakdown", ["heading", "every", "everyOne", "once", "replace", "none"]);
     flat("copyText", ["header", "project", "line", "cheapest", "paved", "footer"]);
-    const known = ["projectHeading", "yearsOption", "calculate", "lifeYears", "lifeOngoing", "cta", "slabcalcNote", "dataBasis", "upkeepHint", "units", "inputs", "climateOptions", "climateHints", "upkeepOptions", "existingOptions", "regionOptions", "materials", "events", "result", "verdict", "compareTable", "chart", "running", "breakdown", "copyText"];
+    const known = ["projectHeading", "yearsOption", "calculate", "lifeYears", "lifeOngoing", "cta", "slabcalcNote", "dataBasis", "upkeepHint", "units", "inputs", "climateOptions", "climateInline", "climateHints", "upkeepOptions", "existingOptions", "existingInline", "regionOptions", "materials", "events", "result", "verdict", "compareTable", "chart", "running", "breakdown", "copyText"];
     for (const k of Object.keys(u)) if (!known.includes(k)) errs.push(`ui.${k}: unexpected key`);
   }
   keys(c.widget, "widget", ["heading", "length", "width", "submit", "teaser", "handoff"], str);
@@ -327,6 +370,8 @@ export function copyShapeErrors(
   if (m) {
     str(m.title, "methodology.title");
     keys(m.rows, "methodology.rows", METHODOLOGY_ROW_IDS, str);
+    keys(m.units, "methodology.units", ["years", "yearsOne", "every", "everyOne", "typical", "perPass"], str);
+    for (const k of Object.keys(m)) if (!["title", "rows", "units"].includes(k)) errs.push(`methodology.${k}: unexpected key`);
   }
   const top = ["title", "h1", "summary", "metaDescription", "intro", "tips", "sections", "tables", "faqs", "relatedGuides", "ui", "widget", "methodology"];
   for (const k of Object.keys(c)) if (!top.includes(k)) errs.push(`${k}: unexpected key`);

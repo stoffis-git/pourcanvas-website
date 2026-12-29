@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import copyJson from "./driveway-cost-calculator.copy.json";
 import {
   buildDrivewayTool,
+  collapseRange,
   driveCopyText,
+  driveUi,
   drivewayCostCalculator,
   drivewayMethodology,
   DRIVEWAY_TOKENS,
@@ -12,9 +14,9 @@ import {
   widgetPreview,
   widgetTeaser,
 } from "./driveway-cost-calculator";
-import { isPlaceholderCopy, SECTION_IDS, templateTokensFor, walkStrings, type DrivewayCopy } from "./drivewayCopy";
+import { capitalizeAtSentenceStart, fillTokens, isPlaceholderCopy, SECTION_IDS, templateTokensFor, walkStrings, type DrivewayCopy } from "./drivewayCopy";
 import { calculateDriveway, DRIVE_DEFAULT_INPUTS } from "@/lib/tools/driveway";
-import { moneyRange } from "@/lib/format";
+import { money, moneyRange } from "@/lib/format";
 import { SLABCALC } from "./_shared";
 
 const copy = copyJson as DrivewayCopy;
@@ -91,6 +93,127 @@ describe("copy file contract", () => {
     expect(DRIVEWAY_TOKENS["upfront:asphalt"]).toBe(moneyRange(r.byId.asphalt.upfront));
     expect(drivewayCostCalculator.sections).toHaveLength(SECTION_IDS.length);
     for (const s of drivewayCostCalculator.sections) expect(s.body).toContain("<table>");
+  });
+});
+
+/** Deep copy of the placeholder copy with some values swapped for token-only test markers (not page wording). */
+function withMarkers(edit: (c: DrivewayCopy) => void): DrivewayCopy {
+  const c = JSON.parse(JSON.stringify(copy)) as DrivewayCopy;
+  edit(c);
+  return c;
+}
+
+describe("rendering rules", () => {
+  it("collapses ranges whose two ends print the same value", () => {
+    expect(collapseRange("$180–180")).toBe("$180");
+    expect(collapseRange("$0.30–0.30")).toBe("$0.30");
+    expect(collapseRange("$1,200–1,200")).toBe("$1,200");
+    expect(collapseRange("$60–180")).toBe("$60–180");
+    expect(collapseRange("10–10")).toBe("10");
+  });
+
+  it("breakdown, upkeep table and methodology show one value for equal-ended ranges", () => {
+    const c = withMarkers((x) => {
+      x.ui.breakdown.every = "{{event}}|E{{every}}|{{cost}}|{{total}}";
+      x.ui.breakdown.everyOne = "{{event}}|ONE|{{cost}}|{{total}}";
+    });
+    const r = calculateDriveway(DRIVE_DEFAULT_INPUTS);
+    const lines = driveUi(r, DRIVE_DEFAULT_INPUTS, false, c).eventLines(r.byId["tar-and-chip"]);
+    const repair = lines.find((l) => l.toLowerCase().startsWith(c.ui.events.chipRepair.toLowerCase()))!;
+    expect(repair).toMatch(/\|E5\|\$\d[\d,]*\|\$\d[\d,]*$/);
+    const all = [...lines, buildDrivewayTool(c).sections.map((s) => s.body).join(" "), ...drivewayMethodology(c).rows.map((x) => x.value)].join("\n");
+    expect(all).not.toMatch(/\$([\d.,]+)–\1(?![\d.,])/);
+  });
+
+  it("picks the singular key for an interval of 1 (breakdown, upkeep table, methodology)", () => {
+    const c = withMarkers((x) => {
+      x.ui.breakdown.every = "E{{every}}";
+      x.ui.breakdown.everyOne = "ONE";
+      x.tables.upkeep.every = "TE{{every}}";
+      x.tables.upkeep.everyOne = "TONE";
+      x.methodology.units.years = "{{n}}Y";
+      x.methodology.units.yearsOne = "ONEY";
+      x.methodology.units.every = "EV{{n}}";
+      x.methodology.units.everyOne = "EVONE";
+    });
+    const r = calculateDriveway(DRIVE_DEFAULT_INPUTS);
+    const ui = driveUi(r, DRIVE_DEFAULT_INPUTS, false, c);
+    expect(ui.eventLines(r.byId.gravel)).toContain("ONE"); // freeze-thaw regrading every year
+    expect(ui.eventLines(r.byId["permeable-pavers"])).toContain("ONE");
+    expect(ui.eventLines(r.byId.asphalt)).not.toContain("ONE");
+    const body = buildDrivewayTool(c).sections.map((s) => s.body).join(" ");
+    expect(body).toContain("<td>TONE</td>");
+    expect(body).not.toContain("<td>TE1</td>");
+    const rows = Object.fromEntries(drivewayMethodology(c).rows.map((x, i) => [i, x.value]));
+    const vals = Object.values(rows).join("\n");
+    expect(vals).toContain("ONEY / 2Y / 2Y"); // gravel regrading
+    expect(vals).not.toMatch(/(^|\D)1Y/);
+  });
+
+  it("shows a non-applicable value as an em dash, never 0 (methodology)", () => {
+    const c = withMarkers((x) => {
+      x.methodology.units.years = "{{n}}Y";
+      x.methodology.units.yearsOne = "ONEY";
+    });
+    const m = drivewayMethodology(c);
+    const byLabel = (id: string) => m.rows.find((x) => x.label === c.methodology.rows[id as keyof DrivewayCopy["methodology"]["rows"]])!.value;
+    expect(byLabel("tarChipResealYears")).toBe("— / 10Y / 10Y");
+    expect(byLabel("lifeClimate")).toContain(`${c.ui.materials["tar-and-chip"].label} 8 / — / —`);
+    for (const r of m.rows) expect(r.value).not.toMatch(/(^|[ /])0( \/|$|Y)/);
+  });
+
+  it("capitalises a lowercase token value at the start of the string or after a full stop", () => {
+    expect(fillTokens("{{a}} x. {{a}} y {{a}}", { a: "tar and chip" })).toBe("Tar and chip x. Tar and chip y tar and chip");
+    expect(fillTokens("x? {{a}}! {{a}}", { a: "gravel" })).toBe("x? Gravel! Gravel");
+    expect(fillTokens("x, e.g. {{a}}", { a: "gravel" })).toBe("x, e.g. gravel");
+    expect(fillTokens("{{u}}", { u: "https://pourcanvas.com/x" })).toBe("https://pourcanvas.com/x");
+    expect(fillTokens("{{n}} y", { n: "$600–1,800" })).toBe("$600–1,800 y");
+    expect(capitalizeAtSentenceStart("asphalt", "")).toBe("Asphalt");
+    expect(capitalizeAtSentenceStart("asphalt", "x ")).toBe("asphalt");
+  });
+
+  it("verdict and result templates that open with a material name render it capitalised", () => {
+    const c = withMarkers((x) => {
+      for (const m of Object.keys(x.ui.materials) as (keyof DrivewayCopy["ui"]["materials"])[]) x.ui.materials[m].name = `n-${m}`;
+      x.ui.result.cheapestHorizon = "{{name}} A";
+      x.ui.result.sameWinner = "{{name}} A";
+      x.ui.verdict.flip = "{{upfrontName}} A. {{horizonName}} B {{horizonName}}";
+      x.ui.verdict.same = "{{name}} A. {{runnerUp}} B";
+      x.ui.verdict.pavedFlip = "{{upfrontName}} C";
+      x.ui.verdict.pavedSame = "{{name}} C";
+    });
+    const r = calculateDriveway({ ...DRIVE_DEFAULT_INPUTS, years: 20 });
+    const ui = driveUi(r, { ...DRIVE_DEFAULT_INPUTS, years: 20 }, false, c);
+    expect(ui.primary).toMatch(/^N-/);
+    const sentences = ui.verdict.split(/(?<=[.]) /);
+    for (const s of sentences) expect(s).toMatch(/^N-/);
+    expect(ui.verdict).toContain(" B n-tar-and-chip "); // mid-sentence stays lowercase
+  });
+
+  it("uses the inline (mid-sentence) climate and existing-surface forms in sentence templates", () => {
+    const c = withMarkers((x) => {
+      x.ui.climateInline["freeze-thaw"] = "inline-ft";
+      x.ui.existingInline.asphalt = "inline-asphalt";
+      x.widget.teaser = "x {{climate}}";
+      x.ui.result.tearOut = "x {{existing}} {{cost}}";
+    });
+    expect(widgetTeaser({ length: 30, width: 20 }, c)).toBe("x inline-ft");
+    const inputs = { ...DRIVE_DEFAULT_INPUTS, existing: "asphalt" as const };
+    expect(driveUi(calculateDriveway(inputs), inputs, false, c).tearOut).toMatch(/^x inline-asphalt \$/);
+  });
+});
+
+describe("long-drive tokens (FAQ)", () => {
+  it("match the engine for a 12 x 1,000 ft drive (freeze-thaw, national, DIY, 20 years)", () => {
+    const inputs = { ...DRIVE_DEFAULT_INPUTS, length: 1000, width: 12, years: 20 };
+    const r = calculateDriveway(inputs);
+    const pro = calculateDriveway({ ...inputs, upkeep: "pro" });
+    expect(DRIVEWAY_TOKENS.longArea).toBe("12,000");
+    for (const m of ["gravel", "tar-and-chip", "asphalt", "plain-concrete"] as const) {
+      expect(DRIVEWAY_TOKENS[`longUpfront:${m}`]).toBe(moneyRange(r.byId[m].upfront));
+      expect(DRIVEWAY_TOKENS[`longTotal20:${m}`]).toBe(money(r.byId[m].cumulative[20]));
+    }
+    expect(DRIVEWAY_TOKENS["longTotal20pro:gravel"]).toBe(money(pro.byId.gravel.cumulative[20]));
   });
 });
 
