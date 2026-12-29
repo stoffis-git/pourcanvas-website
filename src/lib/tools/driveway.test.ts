@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   calculateDriveway,
+  CLOSE_CALL_SHARE,
+  isCloseCall,
   crossing,
   DRIVE_CLIMATES,
   DRIVE_DEFAULT_INPUTS,
@@ -270,6 +272,18 @@ describe("lifetime cost", () => {
     expect(run({ years: 10, upkeep: "pro" }).cheapestLifetime).not.toBe("gravel");
     // Long rural drives keep gravel ahead longer, since DIY regrades cost the same per pass at any size.
     expect(run({ length: 200, width: 12, years: 30 }).cheapestLifetime).toBe("gravel");
+  });
+});
+
+describe("close-call rule", () => {
+  const mk = (total: number, pendingCost: number) => ({ cumulative: Array(31).fill(total), pendingCost }) as unknown as Parameters<typeof isCloseCall>[0];
+  it("is a near tie below 5% of the winner's total or below the planning-value cost in either total", () => {
+    expect(isCloseCall(mk(10000, 0), mk(10400, 0), 20)).toBe(true); // 4%
+    expect(isCloseCall(mk(10000, 0), mk(10600, 0), 20)).toBe(false); // 6%, no planning values
+    expect(isCloseCall(mk(10000, 0), mk(10600, 700), 20)).toBe(true); // gap 600 < runner-up's 700 pending
+    expect(CLOSE_CALL_SHARE).toBe(0.05);
+    const d = run();
+    expect(d.byId["tar-and-chip"].pendingCost).toBe(2 * TARCHIP_REPAIR_PER_SQFT.typical * 600);
   });
 });
 

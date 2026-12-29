@@ -102,11 +102,14 @@
         "tables.upkeep.headers.0",
         "tables.upkeep.headers.1",
         "tables.upkeep.headers.2",
-        "tables.upkeep.headers.3"
+        "tables.upkeep.headers.3",
+        "tables.upkeep.headers.4",
+        "tables.upkeep.headers.5"
       ],
       "every": "tables.upkeep.every",
       "everyOne": "tables.upkeep.everyOne",
-      "once": "tables.upkeep.once"
+      "once": "tables.upkeep.once",
+      "after": "tables.upkeep.after"
     },
     "byRegion": {
       "headers": [
@@ -354,7 +357,9 @@
       "cheapestHorizon": "ui.result.cheapestHorizon",
       "cheapestUpfront": "ui.result.cheapestUpfront",
       "sameWinner": "ui.result.sameWinner",
+      "close": "ui.result.close",
       "cheapestPaved": "ui.result.cheapestPaved",
+      "pavedClose": "ui.result.pavedClose",
       "tearOut": "ui.result.tearOut",
       "empty": "ui.result.empty"
     },
@@ -363,8 +368,10 @@
       "same": "ui.verdict.same",
       "flip": "ui.verdict.flip",
       "flipNoCross": "ui.verdict.flipNoCross",
+      "close": "ui.verdict.close",
       "pavedSame": "ui.verdict.pavedSame",
       "pavedFlip": "ui.verdict.pavedFlip",
+      "pavedClose": "ui.verdict.pavedClose",
       "empty": "ui.verdict.empty"
     },
     "compareTable": {
@@ -417,6 +424,7 @@
     "width": "widget.width",
     "submit": "widget.submit",
     "teaser": "widget.teaser",
+    "teaserClose": "widget.teaserClose",
     "handoff": "widget.handoff"
   },
   "methodology": {

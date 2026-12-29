@@ -81,7 +81,19 @@ Asphalt vs plain concrete crossing: freeze-thaw 13, hot 13, mild 18. Hot / mild 
 3,690, gravel 4,820. Hired-out gravel upkeep: 9,480 / 18,960 / 28,440. 12 × 1,000 ft hired-out gravel
 20 years: 199,200 (was 379,200 before the ceiling; the hired top-ups are now the largest part).
 
+## Close-call rule (`isCloseCall`, `CLOSE_CALL_SHARE` in the engine)
+The horizon winner and the runner-up (and the paved pair) are a near tie when the gap is below 5% of the
+winner's total, or below the planning-value (pending) cost inside either of the two totals: a planning value
+alone could flip the order. Pending cost = jobs whose cost or interval is pending, rebuilds with a pending
+climate life, and hired regrades where the pending ceiling binds. Then ui.result.close, ui.verdict.close,
+widget.teaserClose (and the paved variants) replace the normal templates. Default: tar and chip 6,210 vs
+gravel 6,360, gap 150 < 5% (310) and < tar and chip's pending spot repairs (360): close. Paved default:
+concrete 8,010 vs asphalt 9,900: not close.
+
 ## Display rules
+- Upkeep table: interval per climate (freeze-thaw / hot / mild columns; a dash where the job does not exist),
+  a rebuild row for surfaces rebuilt within 30 years, cost per job at the default size.
+- Breakdown lines use whole dollars without quote rounding, so count × cost = total as shown.
 - Installed rates show cents whenever an end is fractional (driveway multiplier, region), so rate × area
   reproduces the upfront within rounding; equal-ended ranges show one value.
 - Cost-factor table lists only costs on top of the price (tear-out asphalt, tear-out concrete, grading);

@@ -178,8 +178,10 @@ describe("rendering rules", () => {
     const c = withMarkers((x) => {
       for (const m of Object.keys(x.ui.materials) as (keyof DrivewayCopy["ui"]["materials"])[]) x.ui.materials[m].name = `n-${m}`;
       x.ui.result.cheapestHorizon = "{{name}} A";
+      x.ui.result.close = "{{name}} A";
       x.ui.result.sameWinner = "{{name}} A";
       x.ui.verdict.flip = "{{upfrontName}} A. {{horizonName}} B {{horizonName}}";
+      x.ui.verdict.close = "{{upfrontName}} A. {{name}} B {{runnerUp}}";
       x.ui.verdict.same = "{{name}} A. {{runnerUp}} B";
       x.ui.verdict.pavedFlip = "{{upfrontName}} C";
       x.ui.verdict.pavedSame = "{{name}} C";
@@ -189,7 +191,7 @@ describe("rendering rules", () => {
     expect(ui.primary).toMatch(/^N-/);
     const sentences = ui.verdict.split(/(?<=[.]) /);
     for (const s of sentences) expect(s).toMatch(/^N-/);
-    expect(ui.verdict).toContain(" B n-tar-and-chip "); // mid-sentence stays lowercase
+    expect(ui.verdict).toContain(" B n-gravel "); // mid-sentence stays lowercase
   });
 
   it("uses the inline (mid-sentence) climate and existing-surface forms in sentence templates", () => {
@@ -197,6 +199,7 @@ describe("rendering rules", () => {
       x.ui.climateInline["freeze-thaw"] = "inline-ft";
       x.ui.existingInline.asphalt = "inline-asphalt";
       x.widget.teaser = "x {{climate}}";
+      x.widget.teaserClose = "x {{climate}}";
       x.ui.result.tearOut = "x {{existing}} {{cost}}";
     });
     expect(widgetTeaser({ length: 30, width: 20 }, c)).toBe("x inline-ft");
@@ -254,6 +257,76 @@ describe("display consistency (QA r1)", () => {
     const r = calculateDriveway(DRIVE_DEFAULT_INPUTS);
     const ui = driveUi(r, DRIVE_DEFAULT_INPUTS, false, c);
     expect(ui.eventLines(r.byId.gravel)).toContain("1–9, 11–19");
+  });
+});
+
+describe("QA r2: equations, climate intervals, close calls", () => {
+  const num$ = (s: string) => s.replace(/\$/g, "").split("–").map((x) => Number(x.replace(/,/g, "")));
+  it("breakdown lines multiply as displayed (count × cost = total, every material and climate)", () => {
+    const c = withMarkers((x) => {
+      x.ui.breakdown.every = "{{count}}|{{cost}}|{{total}}";
+      x.ui.breakdown.everyOne = "{{count}}|{{cost}}|{{total}}";
+      x.ui.breakdown.once = "{{count}}|{{cost}}|{{total}}";
+      x.ui.breakdown.replace = "{{count}}|{{cost}}|{{total}}";
+    });
+    for (const climate of ["freeze-thaw", "hot", "mild"] as const)
+      for (const upkeep of ["diy", "pro"] as const) {
+        const inputs = { ...DRIVE_DEFAULT_INPUTS, climate, upkeep, years: 30 as const };
+        const r = calculateDriveway(inputs);
+        const ui = driveUi(r, inputs, false, c);
+        for (const m of r.rows)
+          for (const line of ui.eventLines(m)) {
+            const [n, cost, total] = line.split("|");
+            if (!total) continue;
+            const cc = num$(cost), tt = num$(total);
+            cc.forEach((v, i) => expect(Number(n) * v).toBe(tt[i]));
+          }
+      }
+  });
+
+  it("upkeep table shows each job's interval per climate (freeze-thaw / hot / mild)", () => {
+    const c = withMarkers((x) => {
+      x.tables.upkeep.every = "E{{every}}";
+      x.tables.upkeep.everyOne = "E1";
+      x.tables.upkeep.once = "Y{{year}}";
+      x.tables.upkeep.after = "L{{life}}";
+    });
+    const body = buildDrivewayTool(c).sections[SECTION_IDS.indexOf("upkeep")].body;
+    const rows = [...body.matchAll(/<tr>(.*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd]>(.*?)<\/t[hd]>/g)].map((x) => x[1]));
+    expect(rows[0]).toHaveLength(6);
+    const row = (mat: string, ev: string) => rows.find((r) => r[0] === c.ui.materials[mat as "gravel"].label && r[1] === c.ui.events[ev as "replace"])!.slice(2, 5);
+    expect(row("plain-concrete", "concreteSeal")).toEqual(["E5", "E7", "E7"]);
+    expect(row("gravel", "gravelRegrade")).toEqual(["E1", "E2", "E2"]);
+    expect(row("asphalt", "overlay")).toEqual(["Y12", "Y12", "Y17"]);
+    expect(row("tar-and-chip", "tarChipReseal")).toEqual(["—", "E10", "E10"]);
+    expect(row("tar-and-chip", "replace")).toEqual(["L8", "—", "—"]);
+    expect(row("asphalt", "replace")).toEqual(["L20", "L20", "L25"]);
+  });
+
+  it("flags the default as a close call and uses the close templates (headline, summary, widget)", () => {
+    const r = calculateDriveway(DRIVE_DEFAULT_INPUTS);
+    expect(r.cheapestLifetime).toBe("tar-and-chip");
+    expect(r.runnerUp).toBe("gravel");
+    expect(r.gap).toBe(150);
+    expect(r.closeCall).toBe(true);
+    expect(r.pavedCloseCall).toBe(false); // concrete 8,010 vs asphalt 9,900
+    const c = withMarkers((x) => {
+      x.ui.result.close = "CLOSE {{name}} {{runnerUp}} {{gap}}";
+      x.ui.verdict.close = "VCLOSE {{gap}}";
+      x.widget.teaserClose = "WCLOSE {{runnerUp}} {{gap}}";
+      x.ui.result.pavedClose = "PCLOSE";
+      x.ui.verdict.pavedClose = "PVCLOSE";
+    });
+    const ui = driveUi(r, DRIVE_DEFAULT_INPUTS, false, c);
+    expect(ui.primary).toBe(`CLOSE ${c.ui.materials["tar-and-chip"].name} ${c.ui.materials.gravel.name} $150`);
+    expect(ui.verdict.startsWith("VCLOSE $150")).toBe(true);
+    expect(ui.verdict).not.toContain("PVCLOSE");
+    expect(ui.paved).not.toBe("PCLOSE");
+    expect(widgetTeaser(DRIVE_DEFAULT_INPUTS, c)).toBe(`WCLOSE ${c.ui.materials.gravel.name} $150`);
+    // A clear lead keeps the normal templates: 10 years, gravel 3,180 vs tar and chip 4,080.
+    const r10 = calculateDriveway({ ...DRIVE_DEFAULT_INPUTS, years: 10 });
+    expect(r10.closeCall).toBe(false);
+    expect(driveUi(r10, { ...DRIVE_DEFAULT_INPUTS, years: 10 }, false, c).primary).not.toContain("CLOSE");
   });
 });
 

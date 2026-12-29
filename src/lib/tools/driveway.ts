@@ -119,6 +119,8 @@ interface EventSpec {
   share?: number;
   /** Ceiling per job for perSqft pricing (hired gravel regrading on large drives). */
   jobCap?: Range;
+  /** True when the job's cost or interval is a planning value (status pending); a binding pending jobCap also counts. */
+  pending?: boolean;
 }
 
 export interface MaterialSpec {
@@ -128,6 +130,8 @@ export interface MaterialSpec {
   perSqft: Range;
   /** Years of service before the surface is rebuilt in this climate; null = never rebuilt (re-chipped instead). */
   life: number | null;
+  /** True when the climate life (rebuild timing) is a planning value. */
+  lifePending?: boolean;
   removalPerSqft: Range | null;
   events: EventSpec[];
 }
@@ -159,6 +163,8 @@ export interface MaterialResult {
   lifeRange: Range;
   /** False for surfaces left out of the verdict (VERDICT_EXCLUDED). */
   ranked: boolean;
+  /** Typical cost inside the horizon that rests on planning values (pending jobs, rebuilds with a pending life). */
+  pendingCost: number;
 }
 
 export interface DriveResult {
@@ -178,6 +184,25 @@ export interface DriveResult {
   crossYear: number | null;
   /** Same for the paved pair. */
   pavedCrossYear: number | null;
+  /** Second-cheapest ranked surface over the horizon, its typical gap to the winner, and whether that is a close call (CLOSE_CALL rule). */
+  runnerUp: DriveMaterial;
+  gap: number;
+  closeCall: boolean;
+  pavedRunnerUp: DriveMaterial;
+  pavedGap: number;
+  pavedCloseCall: boolean;
+}
+
+/**
+ * Close-call rule: the horizon winner's lead over the runner-up is a near tie when the gap is below
+ * CLOSE_CALL_SHARE of the winner's total, or below the planning-value (pending) cost inside either of the two
+ * totals (a planning value alone could flip the order). Default: 150 gap vs 5% of 6,210 = 310 and the
+ * tar-and-chip spot repairs (pending) of 360, so it is a close call.
+ */
+export const CLOSE_CALL_SHARE = 0.05;
+export function isCloseCall(winner: MaterialResult, runnerUp: MaterialResult, years: number): boolean {
+  const gap = runnerUp.cumulative[years] - winner.cumulative[years];
+  return gap < CLOSE_CALL_SHARE * winner.cumulative[years] || gap < Math.max(winner.pendingCost, runnerUp.pendingCost);
 }
 
 const round = (n: number, d = 0) => Math.round(n * 10 ** d) / 10 ** d;
@@ -195,9 +220,12 @@ export function materialSpecs(climate: DriveClimate, upkeep: UpkeepMode = "diy")
   const life = (m: DriveMaterial) => DRIVE_LIFE[m][climate].value || null;
   const regrade = GRAVEL_REGRADE[upkeep];
   const rechip = TARCHIP_RESEAL_YEARS[climate].value;
+  type St = { status: "verified" | "pending" } | undefined;
+  const pend = (...xs: St[]) => xs.some((x) => x?.status === "pending");
+  const lifePending = (m: DriveMaterial) => DRIVE_LIFE[m][climate].status === "pending";
   const paverUpkeep: EventSpec[] = [
-    { key: "resand", every: PAVER_RESAND_YEARS[c2].value, perSqft: PAVER_RESAND_PER_SQFT },
-    { key: "relevel", every: PAVER_RELEVEL_YEARS.value, perSqft: PAVER_RELEVEL_PER_SQFT, share: PAVER_RELEVEL_SHARE[c2].value },
+    { key: "resand", every: PAVER_RESAND_YEARS[c2].value, perSqft: PAVER_RESAND_PER_SQFT, pending: pend(PAVER_RESAND_YEARS[c2], PAVER_RESAND_PER_SQFT) },
+    { key: "relevel", every: PAVER_RELEVEL_YEARS.value, perSqft: PAVER_RELEVEL_PER_SQFT, share: PAVER_RELEVEL_SHARE[c2].value, pending: pend(PAVER_RELEVEL_YEARS, PAVER_RELEVEL_PER_SQFT, PAVER_RELEVEL_SHARE[c2]) },
   ];
   return [
     {
@@ -205,10 +233,11 @@ export function materialSpecs(climate: DriveClimate, upkeep: UpkeepMode = "diy")
       surface: "loose",
       perSqft: DRIVE_INSTALLED.gravel,
       life: life("gravel"),
+      lifePending: lifePending("gravel"),
       removalPerSqft: null,
       events: [
-        { key: "gravelRegrade", every: GRAVEL_REGRADE_YEARS[climate].value, perJob: regrade.perJob, perSqft: regrade.perSqft, jobCap: regrade.jobCap },
-        { key: "gravelTopUp", every: GRAVEL_TOPUP_YEARS[climate].value, perSqft: GRAVEL_TOPUP_PER_SQFT[upkeep] },
+        { key: "gravelRegrade", every: GRAVEL_REGRADE_YEARS[climate].value, perJob: regrade.perJob, perSqft: regrade.perSqft, jobCap: regrade.jobCap, pending: pend(GRAVEL_REGRADE_YEARS[climate], regrade.perJob, regrade.perSqft) },
+        { key: "gravelTopUp", every: GRAVEL_TOPUP_YEARS[climate].value, perSqft: GRAVEL_TOPUP_PER_SQFT[upkeep], pending: pend(GRAVEL_TOPUP_YEARS[climate], GRAVEL_TOPUP_PER_SQFT[upkeep]) },
       ],
     },
     {
@@ -216,18 +245,20 @@ export function materialSpecs(climate: DriveClimate, upkeep: UpkeepMode = "diy")
       surface: "loose",
       perSqft: DRIVE_INSTALLED["grid-pavers"],
       life: life("grid-pavers"),
+      lifePending: lifePending("grid-pavers"),
       removalPerSqft: UNIT_REMOVAL_PER_SQFT,
-      events: [{ key: "gridTopUp", every: GRID_TOPUP_YEARS[climate].value, perSqft: GRID_TOPUP_PER_SQFT }],
+      events: [{ key: "gridTopUp", every: GRID_TOPUP_YEARS[climate].value, perSqft: GRID_TOPUP_PER_SQFT, pending: pend(GRID_TOPUP_YEARS[climate], GRID_TOPUP_PER_SQFT) }],
     },
     {
       id: "tar-and-chip",
       surface: "chip",
       perSqft: DRIVE_INSTALLED["tar-and-chip"],
       life: life("tar-and-chip"),
+      lifePending: lifePending("tar-and-chip"),
       removalPerSqft: null,
       events: [
-        ...(rechip ? [{ key: "tarChipReseal" as const, every: rechip, perSqft: TARCHIP_RESEAL_PER_SQFT }] : []),
-        { key: "chipRepair", every: TARCHIP_REPAIR_YEARS, perSqft: TARCHIP_REPAIR_PER_SQFT },
+        ...(rechip ? [{ key: "tarChipReseal" as const, every: rechip, perSqft: TARCHIP_RESEAL_PER_SQFT, pending: pend(TARCHIP_RESEAL_YEARS[climate], TARCHIP_RESEAL_PER_SQFT) }] : []),
+        { key: "chipRepair", every: TARCHIP_REPAIR_YEARS, perSqft: TARCHIP_REPAIR_PER_SQFT, pending: pend(TARCHIP_REPAIR_PER_SQFT) },
       ],
     },
     {
@@ -235,11 +266,12 @@ export function materialSpecs(climate: DriveClimate, upkeep: UpkeepMode = "diy")
       surface: "paved",
       perSqft: DRIVE_INSTALLED.asphalt,
       life: life("asphalt"),
+      lifePending: lifePending("asphalt"),
       removalPerSqft: ASPHALT_REMOVAL_PER_SQFT,
       events: [
-        { key: "sealcoat", every: ASPHALT_SEALCOAT_YEARS[climate].value, perSqft: ASPHALT_SEALCOAT_PER_SQFT },
-        { key: "crackFill", every: ASPHALT_CRACKFILL_YEARS[climate].value, perJob: ASPHALT_CRACKFILL_JOB },
-        { key: "overlay", atYear: ASPHALT_OVERLAY_YEAR[climate].value, perSqft: ASPHALT_OVERLAY_PER_SQFT },
+        { key: "sealcoat", every: ASPHALT_SEALCOAT_YEARS[climate].value, perSqft: ASPHALT_SEALCOAT_PER_SQFT, pending: pend(ASPHALT_SEALCOAT_YEARS[climate], ASPHALT_SEALCOAT_PER_SQFT) },
+        { key: "crackFill", every: ASPHALT_CRACKFILL_YEARS[climate].value, perJob: ASPHALT_CRACKFILL_JOB, pending: pend(ASPHALT_CRACKFILL_YEARS[climate], ASPHALT_CRACKFILL_JOB) },
+        { key: "overlay", atYear: ASPHALT_OVERLAY_YEAR[climate].value, perSqft: ASPHALT_OVERLAY_PER_SQFT, pending: pend(ASPHALT_OVERLAY_YEAR[climate], ASPHALT_OVERLAY_PER_SQFT) },
       ],
     },
     {
@@ -247,26 +279,29 @@ export function materialSpecs(climate: DriveClimate, upkeep: UpkeepMode = "diy")
       surface: "paved",
       perSqft: mapRange(INSTALLED["plain-concrete"], (n) => n * concrete),
       life: life("plain-concrete"),
+      lifePending: lifePending("plain-concrete"),
       removalPerSqft: REMOVAL_PER_SQFT.concrete,
-      events: [{ key: "concreteSeal", every: CONCRETE_SEAL_YEARS[climate].value, perSqft: CONCRETE_SEAL_PER_SQFT }],
+      events: [{ key: "concreteSeal", every: CONCRETE_SEAL_YEARS[climate].value, perSqft: CONCRETE_SEAL_PER_SQFT, pending: pend(CONCRETE_SEAL_YEARS[climate], CONCRETE_SEAL_PER_SQFT) }],
     },
     {
       id: "exposed-aggregate",
       surface: "paved",
       perSqft: mapRange(INSTALLED["exposed-aggregate"], (n) => n * concrete),
       life: life("exposed-aggregate"),
+      lifePending: lifePending("exposed-aggregate"),
       removalPerSqft: REMOVAL_PER_SQFT.concrete,
-      events: [{ key: "concreteSeal", every: EXPOSED_SEAL_YEARS[climate].value, perSqft: CONCRETE_SEAL_PER_SQFT }],
+      events: [{ key: "concreteSeal", every: EXPOSED_SEAL_YEARS[climate].value, perSqft: CONCRETE_SEAL_PER_SQFT, pending: pend(EXPOSED_SEAL_YEARS[climate], CONCRETE_SEAL_PER_SQFT) }],
     },
     {
       id: "stamped-concrete",
       surface: "paved",
       perSqft: mapRange(STAMPED_TIER.standard, (n) => n * concrete),
       life: life("stamped-concrete"),
+      lifePending: lifePending("stamped-concrete"),
       removalPerSqft: REMOVAL_PER_SQFT.concrete,
       events: [
-        { key: "stampedReseal", every: STAMPED_RESEAL_YEARS[c2].value, perSqft: STAMPED_RESEAL_PER_SQFT },
-        { key: "crackRepair", every: STAMPED_CRACK_REPAIR_YEARS[c2].value, perJob: STAMPED_CRACK_REPAIR_JOB },
+        { key: "stampedReseal", every: STAMPED_RESEAL_YEARS[c2].value, perSqft: STAMPED_RESEAL_PER_SQFT, pending: pend(STAMPED_RESEAL_YEARS[c2], STAMPED_RESEAL_PER_SQFT) },
+        { key: "crackRepair", every: STAMPED_CRACK_REPAIR_YEARS[c2].value, perJob: STAMPED_CRACK_REPAIR_JOB, pending: pend(STAMPED_CRACK_REPAIR_YEARS[c2], STAMPED_CRACK_REPAIR_JOB) },
       ],
     },
     {
@@ -274,6 +309,7 @@ export function materialSpecs(climate: DriveClimate, upkeep: UpkeepMode = "diy")
       surface: "paved",
       perSqft: mapRange(INSTALLED["concrete-paver"], (n) => n * pavers),
       life: life("concrete-pavers"),
+      lifePending: lifePending("concrete-pavers"),
       removalPerSqft: UNIT_REMOVAL_PER_SQFT,
       events: paverUpkeep,
     },
@@ -282,10 +318,11 @@ export function materialSpecs(climate: DriveClimate, upkeep: UpkeepMode = "diy")
       surface: "paved",
       perSqft: DRIVE_INSTALLED["permeable-pavers"],
       life: life("permeable-pavers"),
+      lifePending: lifePending("permeable-pavers"),
       removalPerSqft: UNIT_REMOVAL_PER_SQFT,
       events: [
-        { key: "permeableClean", every: PERMEABLE_CLEAN_YEARS[climate].value, perJob: PERMEABLE_CLEAN_JOB },
-        { key: "relevel", every: PAVER_RELEVEL_YEARS.value, perSqft: PAVER_RELEVEL_PER_SQFT, share: PAVER_RELEVEL_SHARE[c2].value },
+        { key: "permeableClean", every: PERMEABLE_CLEAN_YEARS[climate].value, perJob: PERMEABLE_CLEAN_JOB, pending: pend(PERMEABLE_CLEAN_YEARS[climate], PERMEABLE_CLEAN_JOB) },
+        { key: "relevel", every: PAVER_RELEVEL_YEARS.value, perSqft: PAVER_RELEVEL_PER_SQFT, share: PAVER_RELEVEL_SHARE[c2].value, pending: pend(PAVER_RELEVEL_YEARS, PAVER_RELEVEL_PER_SQFT, PAVER_RELEVEL_SHARE[c2]) },
       ],
     },
   ];
@@ -299,6 +336,7 @@ interface Dated {
   year: number;
   cost: Range;
   every: number | null;
+  pending: boolean;
 }
 
 /**
@@ -316,6 +354,8 @@ export function schedule(spec: MaterialSpec, area: number, region: number): Date
   const cap = (r: Range, c?: Range): Range => (c ? { low: Math.min(r.low, round(c.low * region)), typical: Math.min(r.typical, round(c.typical * region)), high: Math.min(r.high, round(c.high * region)) } : r);
   const job = (e: EventSpec): Range =>
     e.perJob ? mapRange(e.perJob, (n) => round(n * region)) : cap(mapRange(e.perSqft ?? ZERO, (n) => round(n * area * (e.share ?? 1) * region)), e.jobCap);
+  // A ceiling that binds on the typical value makes the job rest on it (the jobCap is a planning value).
+  const pendingJob = (e: EventSpec) => !!e.pending || (!!e.jobCap && !e.perJob && round((e.perSqft?.typical ?? 0) * area * region) > round(e.jobCap.typical * region));
   const install = installCost(spec, area, region);
   const removal = spec.removalPerSqft ? mapRange(spec.removalPerSqft, (n) => round(n * area * region)) : ZERO;
   let start = 0;
@@ -323,14 +363,14 @@ export function schedule(spec: MaterialSpec, area: number, region: number): Date
     const end = spec.life === null ? Infinity : start + spec.life;
     for (const e of spec.events) {
       if (e.every) {
-        for (let y = start + e.every; y < end && y <= DRIVE_MAX_YEARS; y += e.every) out.push({ key: e.key, year: y, cost: job(e), every: e.every });
+        for (let y = start + e.every; y < end && y <= DRIVE_MAX_YEARS; y += e.every) out.push({ key: e.key, year: y, cost: job(e), every: e.every, pending: pendingJob(e) });
       } else if (e.atYear !== undefined) {
         const y = start + e.atYear;
-        if (y < end && y <= DRIVE_MAX_YEARS) out.push({ key: e.key, year: y, cost: job(e), every: null });
+        if (y < end && y <= DRIVE_MAX_YEARS) out.push({ key: e.key, year: y, cost: job(e), every: null, pending: pendingJob(e) });
       }
     }
     if (end === Infinity || end > DRIVE_MAX_YEARS) break;
-    out.push({ key: "replace", year: end, cost: addRange(install, removal), every: spec.life });
+    out.push({ key: "replace", year: end, cost: addRange(install, removal), every: spec.life, pending: !!spec.lifePending });
     start = end;
   }
   return out.sort((a, b) => a.year - b.year);
@@ -377,6 +417,7 @@ function materialResult(spec: MaterialSpec, area: number, years: number, region:
     life: spec.life,
     lifeRange: DRIVE_LIFE_RANGE[spec.id],
     ranked: !(spec.id in VERDICT_EXCLUDED),
+    pendingCost: inHorizon.filter((d) => d.pending).reduce((s, d) => s + d.cost.typical, 0),
   };
 }
 
@@ -430,6 +471,12 @@ export function calculateDriveway(raw: DriveInputs): DriveResult {
     cheapestPavedByHorizon,
     crossYear: crossing(byId[cheapestUpfront], byId[cheapestLifetime], input.years),
     pavedCrossYear: crossing(byId[cheapestPavedUpfront], byId[cheapestPaved], input.years),
+    runnerUp: rows[1].id,
+    gap: rows[1].lifetime.typical - rows[0].lifetime.typical,
+    closeCall: area > 0 && isCloseCall(rows[0], rows[1], input.years),
+    pavedRunnerUp: paved[1].id,
+    pavedGap: paved[1].lifetime.typical - paved[0].lifetime.typical,
+    pavedCloseCall: area > 0 && isCloseCall(paved[0], paved[1], input.years),
   };
 }
 

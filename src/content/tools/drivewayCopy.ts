@@ -114,7 +114,7 @@ export interface DrivewayCopy {
     horizons: { headers: string[] };
     asphaltVsConcrete: { headers: string[]; rowLabel: string };
     byClimate: { headers: string[] };
-    upkeep: { headers: string[]; every: string; everyOne: string; once: string };
+    upkeep: { headers: string[]; every: string; everyOne: string; once: string; after: string };
     byRegion: { headers: string[] };
     alternatives: { headers: string[]; millingsLabel: string };
     costFactors: { headers: string[]; rows: Record<CostFactorId, string> };
@@ -141,8 +141,8 @@ export interface DrivewayCopy {
     calculate: string;
     materials: Record<DriveMaterial, { label: string; name: string; note: string }>;
     events: Record<EventKey, string>;
-    result: { eyebrow: string; cheapestHorizon: string; cheapestUpfront: string; sameWinner: string; cheapestPaved: string; tearOut: string; empty: string };
-    verdict: { heading: string; same: string; flip: string; flipNoCross: string; pavedSame: string; pavedFlip: string; empty: string };
+    result: { eyebrow: string; cheapestHorizon: string; cheapestUpfront: string; sameWinner: string; close: string; cheapestPaved: string; pavedClose: string; tearOut: string; empty: string };
+    verdict: { heading: string; same: string; flip: string; flipNoCross: string; close: string; pavedSame: string; pavedFlip: string; pavedClose: string; empty: string };
     compareTable: { heading: string; material: string; perSqft: string; upfront: string; lifetime: string; life: string; notRanked: string };
     lifeYears: string;
     lifeOngoing: string;
@@ -154,7 +154,7 @@ export interface DrivewayCopy {
     dataBasis: string;
     copyText: { header: string; project: string; line: string; cheapest: string; paved: string; footer: string };
   };
-  widget: { heading: string; length: string; width: string; submit: string; teaser: string; handoff: string };
+  widget: { heading: string; length: string; width: string; submit: string; teaser: string; teaserClose: string; handoff: string };
   methodology: {
     title: string;
     rows: Record<MethodologyRowId, string>;
@@ -170,6 +170,7 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "tables.upkeep.every": ["every"],
   "tables.upkeep.everyOne": ["every"],
   "tables.upkeep.once": ["year"],
+  "tables.upkeep.after": ["life"],
   "ui.yearsOption": ["years"],
   "ui.materials.*.note": ["life", "lifeRange"],
   "ui.result.eyebrow": ["area", "unit"],
@@ -177,6 +178,10 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "ui.result.cheapestUpfront": ["name", "upfront"],
   "ui.result.sameWinner": ["name", "years", "upfront", "lifetime"],
   "ui.result.cheapestPaved": ["name", "years", "upfront", "lifetime"],
+  "ui.result.close": ["name", "runnerUp", "years", "upfront", "lifetime", "gap"],
+  "ui.result.pavedClose": ["name", "runnerUp", "years", "upfront", "lifetime", "gap"],
+  "ui.verdict.close": ["name", "runnerUp", "upfrontName", "years", "gap"],
+  "ui.verdict.pavedClose": ["name", "runnerUp", "upfrontName", "years", "gap"],
   "ui.result.tearOut": ["existing", "cost"],
   "ui.verdict.same": ["name", "years", "runnerUp", "gap"],
   "ui.verdict.flip": ["upfrontName", "horizonName", "years", "crossYear", "gap"],
@@ -201,6 +206,7 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "ui.copyText.paved": ["name", "years"],
   "ui.copyText.footer": ["url"],
   "widget.teaser": ["length", "width", "upfrontName", "upfront", "horizonName", "years", "lifetime", "climate"],
+  "widget.teaserClose": ["length", "width", "upfrontName", "upfront", "horizonName", "runnerUp", "years", "lifetime", "gap", "climate"],
   "methodology.units.years": ["n"],
   "methodology.units.yearsOne": ["n"],
   "methodology.units.every": ["n"],
@@ -319,8 +325,9 @@ export function copyShapeErrors(
     const avc = headers("asphaltVsConcrete", 5);
     if (avc) str(avc.rowLabel, "tables.asphaltVsConcrete.rowLabel");
     headers("byClimate", 4);
-    const up = headers("upkeep", 4);
+    const up = headers("upkeep", 6);
     if (up) {
+      str(up.after, "tables.upkeep.after");
       str(up.every, "tables.upkeep.every");
       str(up.everyOne, "tables.upkeep.everyOne");
       str(up.once, "tables.upkeep.once");
@@ -357,8 +364,8 @@ export function copyShapeErrors(
     flat("regionOptions", expect.regions);
     keys(u.materials, "ui.materials", expect.materials, (v, p) => keys(v, p, ["label", "name", "note"], str));
     flat("events", expect.events);
-    flat("result", ["eyebrow", "cheapestHorizon", "cheapestUpfront", "sameWinner", "cheapestPaved", "tearOut", "empty"]);
-    flat("verdict", ["heading", "same", "flip", "flipNoCross", "pavedSame", "pavedFlip", "empty"]);
+    flat("result", ["eyebrow", "cheapestHorizon", "cheapestUpfront", "sameWinner", "close", "cheapestPaved", "pavedClose", "tearOut", "empty"]);
+    flat("verdict", ["heading", "same", "flip", "flipNoCross", "close", "pavedSame", "pavedFlip", "pavedClose", "empty"]);
     flat("compareTable", ["heading", "material", "perSqft", "upfront", "lifetime", "life", "notRanked"]);
     flat("chart", ["heading", "upfront", "upkeep", "replace", "note"]);
     flat("running", ["heading", "material", "install", "year"]);
@@ -367,7 +374,7 @@ export function copyShapeErrors(
     const known = ["projectHeading", "yearsOption", "calculate", "lifeYears", "lifeOngoing", "cta", "slabcalcNote", "dataBasis", "upkeepHint", "units", "inputs", "climateOptions", "climateInline", "climateHints", "upkeepOptions", "existingOptions", "existingInline", "regionOptions", "materials", "events", "result", "verdict", "compareTable", "chart", "running", "breakdown", "copyText"];
     for (const k of Object.keys(u)) if (!known.includes(k)) errs.push(`ui.${k}: unexpected key`);
   }
-  keys(c.widget, "widget", ["heading", "length", "width", "submit", "teaser", "handoff"], str);
+  keys(c.widget, "widget", ["heading", "length", "width", "submit", "teaser", "teaserClose", "handoff"], str);
   const m = obj(c.methodology, "methodology");
   if (m) {
     str(m.title, "methodology.title");
