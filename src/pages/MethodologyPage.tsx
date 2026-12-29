@@ -100,6 +100,7 @@ import {
   SURFACE_FIT,
 } from "@/lib/tools/data/stampedPattern";
 import { CURRENT_YEAR } from "@/lib/year";
+import { drivewayMethodology } from "@/content/tools/driveway-cost-calculator";
 
 type Row = { label: string; value: string; sources: Source[]; note?: string; pending?: boolean };
 
@@ -215,6 +216,8 @@ const groups: { title: string; rows: Row[] }[] = [
       rv("Paver thickness, heavier vehicle traffic", PAVER_THICKNESS.heavy, (n) => `${n} mm`),
     ],
   },
+  // Driveway cost calculator: labels come from its writer-delivered copy file.
+  drivewayMethodology(),
   {
     title: "Stamped concrete color picker: chart colors and heat",
     rows: [

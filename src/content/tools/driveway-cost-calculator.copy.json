@@ -1,0 +1,490 @@
+{
+  "title": "Driveway Cost Calculator: Gravel {{upfront:gravel}} ({{YEAR}})",
+  "h1": "Driveway cost calculator",
+  "summary": "Compare installation and ownership costs for nine driveway surfaces, sized to your driveway and local weather.",
+  "metaDescription": "How much does a driveway cost in {{YEAR}}? Compare {{upfront:gravel}} for gravel and {{upfront:asphalt}} for asphalt at {{defaultArea}} sq ft, plus 20-year upkeep and rebuild costs.",
+  "intro": "A {{defaultArea}} sq ft driveway costs {{upfront:gravel}} in gravel or {{upfront:plain-concrete}} in plain concrete in {{YEAR}}. Over 20 years in freeze-thaw weather with DIY gravel upkeep, {{cheapLifetimeTotal}} for tar and chip versus {{total20:gravel}} for gravel makes that a close call. Enter your size, climate and ownership period to compare totals.",
+  "tips": [
+    "Measure the usable length and width; include parking aprons and any turnaround in your total area.",
+    "Choose freeze-thaw for repeated winter freezing, hot for long hot summers and mild for gentler weather.",
+    "If you are replacing a driveway, select its old surface to add tear-out to every material total.",
+    "Pick DIY gravel upkeep only if you will regrade and spread stone yourself; hired work changes the ranking.",
+    "Ask each contractor for the same base depth, surface thickness and tear-out scope before comparing quotes."
+  ],
+  "sections": {
+    "perSqft": {
+      "heading": "Driveway cost per square foot by material",
+      "body": "<p>Measure the parking apron and turnaround as well as the lane. Extra area raises every price. Use the ranges to set a budget, then request quotes with matching base and thickness specifications. The <a href='/methodology'>price sources and assumptions</a> explain what sits behind each range.</p>\n{{table:perSqft}}"
+    },
+    "bySize": {
+      "heading": "Driveway cost by size and length",
+      "body": "{{table:bySize}}\n<p>On a long rural lane, DIY gravel can make sense if you will regrade it yourself. Box blade or drag rental is one flat charge per pass, regardless of length. Hired regrading scales with area up to PourCanvas's per-pass planning ceiling on large drives; stone top-ups scale with area. Plowing or slope washout can erase that advantage, so length alone cannot decide it.</p>"
+    },
+    "cheapest": {
+      "heading": "Cheapest driveway material over time",
+      "body": "<p>At the default size, tar and chip totals {{cheapLifetimeTotal}} over 20 years versus {{total20:gravel}} for DIY gravel. Treat that as a close call because the spot-repair allowance and gravel refresh price are PourCanvas planning values; the refresh cost exceeds the gap, so local quotes could reverse it.</p>\n{{table:horizons}}\n<p>DIY gravel can take the lead on long drives in freeze-thaw climates. Longer horizons can favor tar and chip as gravel refreshes accumulate, but their price is a PourCanvas planning value; for a driveway of the default size, tar and chip and plain concrete have nearly tied 30-year totals in freeze-thaw weather. Hiring out regrading and top-ups makes tar and chip the cheapest at every size, climate and horizon.</p>\n<p>Grid pavers are unranked because their upkeep and lifespan evidence is manufacturer-only.</p>"
+    },
+    "asphaltVsConcrete": {
+      "heading": "Asphalt vs concrete driveway cost",
+      "body": "<p>Choose blacktop, another term for asphalt, when the installation budget decides. Plain concrete is the better long-term paved buy beyond the crossover. Concrete moves ahead in year {{asphaltConcreteCross:ft}} under freeze-thaw and hot conditions; mild weather delays it to year {{asphaltConcreteCross:mild}} because the overlay, a fresh asphalt layer, comes later.</p>\n{{table:asphaltVsConcrete}}\n<p>The <a href='/blog/driveway/concrete-driveway-vs-asphalt'>comparison guide</a> covers finish differences. Asphalt also needs sealcoating and crack filling; concrete needs periodic sealer.</p>"
+    },
+    "byClimate": {
+      "heading": "Driveway costs in cold, hot and mild climates",
+      "body": "<p>If you plow often or use deicing salt, look past the lowest total. Severe freeze-thaw loosens tar-and-chip stones, which plowing can damage. Salt can pit or stain concrete, and new slabs should avoid deicers during their first year. Hot weather can soften asphalt.</p>\n{{table:byClimate}}\n<p>The model rebuilds tar and chip after {{tarChipLife:ft}} years in freeze-thaw climates but re-chips over a sound base every {{tarChipResealYears:hot}} years in hot or mild weather. Other gaps come from sealing, joint-sanding and gravel schedules.</p>"
+    },
+    "upkeep": {
+      "heading": "Driveway maintenance costs and intervals",
+      "body": "{{table:upkeep}}\n<p>Gravel fits you only if recurring stone work is acceptable. DIY regrading preserves its cost advantage. Asphalt requires crack filling and sealcoating, a protective surface coating. Permeable pavers need vacuuming or sweeping so their joints keep draining. Follow your climate's interval column; the same material can need different schedules elsewhere.</p>"
+    },
+    "byRegion": {
+      "heading": "Regional driveway price differences",
+      "body": "<p>Use regional pricing to set a budget before calling contractors. It changes installation prices, while climate still sets the upkeep schedule. Keep base depth, thickness and tear-out scope identical in every quote. A lower regional factor says nothing about the base a crew will build, so compare specifications alongside the totals.</p>\n{{table:byRegion}}"
+    },
+    "alternatives": {
+      "heading": "Low-cost and permeable driveway alternatives",
+      "body": "<p>For a long, lightly used lane without frequent plowing, consider tar and chip (chip seal). Before choosing gravel, check local rules: Muskegon, Michigan, requires paved parking surfaces, and Santa Barbara advises against permeable gravel on slopes steeper than one in five.</p>\n{{table:alternatives}}\n<p>Choose grid or permeable interlocking concrete pavers (PICP) for drainage. The <a href='/tools/paver-driveway-cost-calculator'>paver calculator</a> covers conventional pavers. Recycled asphalt has a price range but no long-term upkeep total.</p>"
+    },
+    "costFactors": {
+      "heading": "Driveway replacement cost factors",
+      "body": "{{table:costFactors}}\n<p>When replacing an old drive, select its current surface before comparing materials. Tear-out adds the same amount to every option, changing your budget without changing their order. Grading is separate site preparation. The <a href='/blog/driveway/concrete-driveway-cost'>concrete cost guide</a> explains slab-specific scope. Ask contractors to separate site work from paving.</p>"
+    },
+    "buildSpecs": {
+      "heading": "Driveway base depth and surface thickness",
+      "body": "<p>Put base depth and surface thickness in every quote instead of accepting standard construction as a specification. On tar and chip, a weak base can show through as potholes and ruts. For pavers, check both driveway-rated unit thickness and compacted base depth. The <a href='/tools/paver-base-calculator'>paver base calculator</a> estimates base material for your dimensions.</p>\n{{table:buildSpecs}}"
+    },
+    "diy": {
+      "heading": "DIY driveway work and contractor jobs",
+      "body": "{{table:diy}}\n<p>Gravel upkeep offers the clearest DIY saving. Regrade with a rented box blade or drag, spread stone yourself and keep the snowplow blade above the stone. You can also sealcoat asphalt. The <a href='/blog/driveway/driveway-resurfacing'>resurfacing guide</a> covers older pavement. Leave hot binder, concrete finishing and hot-mix paving to a contractor with the right equipment.</p>"
+    }
+  },
+  "tables": {
+    "perSqft": {
+      "headers": [
+        "Material",
+        "Cost per sq ft",
+        "{{defaultArea}} sq ft total",
+        "Published lifespan (years)"
+      ]
+    },
+    "bySize": {
+      "firstHeader": "Material",
+      "sizeHeader": "{{size}} ft ({{area}} sq ft)"
+    },
+    "horizons": {
+      "headers": [
+        "Material",
+        "Upfront",
+        "After 10 years",
+        "After 20 years",
+        "After 30 years"
+      ]
+    },
+    "asphaltVsConcrete": {
+      "headers": [
+        "Weather and period",
+        "Asphalt spending",
+        "Concrete spending",
+        "Lower-cost pick",
+        "Difference"
+      ],
+      "rowLabel": "{{climate}}, {{years}} years"
+    },
+    "byClimate": {
+      "headers": [
+        "Material",
+        "Freeze-thaw 20-year total",
+        "Hot 20-year total",
+        "Mild 20-year total"
+      ]
+    },
+    "upkeep": {
+      "headers": [
+        "Material",
+        "Upkeep job",
+        "Freeze-thaw interval",
+        "Hot interval",
+        "Mild interval",
+        "Cost per job"
+      ],
+      "every": "Every {{every}} years",
+      "everyOne": "Every year",
+      "once": "Once in year {{year}}",
+      "after": "Rebuild after {{life}} years"
+    },
+    "byRegion": {
+      "headers": [
+        "Region",
+        "Price multiplier",
+        "Gravel",
+        "Asphalt",
+        "Plain concrete",
+        "Concrete pavers"
+      ]
+    },
+    "alternatives": {
+      "headers": [
+        "Material",
+        "Cost per sq ft",
+        "Upfront",
+        "20-year total",
+        "Published lifespan (years)"
+      ],
+      "millingsLabel": "Recycled asphalt"
+    },
+    "costFactors": {
+      "headers": [
+        "Cost factor",
+        "Added cost"
+      ],
+      "rows": {
+        "removeAsphalt": "Remove existing asphalt",
+        "removeConcrete": "Remove existing concrete",
+        "grading": "Site grading"
+      }
+    },
+    "buildSpecs": {
+      "headers": [
+        "Material",
+        "Compacted base depth",
+        "Surface thickness"
+      ]
+    },
+    "diy": {
+      "headers": [
+        "Material",
+        "Owner task",
+        "Main caution"
+      ],
+      "rows": {
+        "gravel": [
+          "Regrade with a rented box blade or drag",
+          "Keep the plow blade above the stone"
+        ],
+        "grid-pavers": [
+          "Manufacturer says fill can be topped off",
+          "Manufacturer advises keeping the plow above grid"
+        ],
+        "tar-and-chip": [
+          "Plan for re-chipping over a sound base",
+          "Plowing can damage loose stones"
+        ],
+        "asphalt": [
+          "You can sealcoat the surface yourself",
+          "Heat can soften the surface"
+        ],
+        "plain-concrete": [
+          "Plan for periodic concrete sealing",
+          "Avoid deicers during the first year"
+        ],
+        "exposed-aggregate": [
+          "Reseal to keep the stone colors fresh",
+          "Deicing salt can pit or stain concrete"
+        ],
+        "stamped-concrete": [
+          "Plan for regular cleaning and resealing",
+          "Crack repair is a separate budget item"
+        ],
+        "concrete-pavers": [
+          "Settled patio pavers can be lifted and reset",
+          "Joints need periodic re-sanding"
+        ],
+        "permeable-pavers": [
+          "Vacuum or sweep to maintain drainage",
+          "Manufacturer says keep joint aggregate near chamfer"
+        ]
+      }
+    }
+  },
+  "faqs": [
+    {
+      "question": "How much would a 1,000 ft driveway cost?",
+      "answer": "According to PourCanvas, a {{longLength}} x {{longWidth}} ft driveway ({{longArea}} sq ft) costs {{longUpfront:gravel}} to install in gravel or {{longUpfront:asphalt}} in asphalt. With national pricing, freeze-thaw weather and DIY gravel upkeep, the 20-year totals are {{longTotal20:gravel}} for gravel and {{longTotal20:asphalt}} for asphalt. Hiring out all gravel upkeep lifts gravel's 20-year total to {{longTotal20pro:gravel}}. Plain concrete costs {{longUpfront:plain-concrete}} upfront and {{longTotal20:plain-concrete}} over 20 years, before tear-out or site work."
+    },
+    {
+      "question": "How long does a gravel driveway last?",
+      "answer": "Plan on a full gravel refresh every {{gravelRefreshYears}} years in the cost model, with top-ups and regrading between refreshes. Gravel can remain in service much longer when you keep renewing it, which is why published lifespan estimates vary widely. Snowplowing and heavy rain on slopes can move stone, so your maintenance schedule may need to be shorter."
+    },
+    {
+      "question": "How much does a 50-foot gravel driveway cost?",
+      "answer": "A 50 ft gravel driveway that is 12 ft wide has {{defaultArea}} sq ft and costs {{upfront:gravel}} installed at national prices. That works out to {{psf:gravel}} per sq ft before tear-out or grading. If your drive has a different width, multiply 50 by that width to get its area. A wider two-car layout at the same length costs more because both stone and labor scale with area."
+    },
+    {
+      "question": "Is resurfacing a driveway worth it?",
+      "answer": "Resurfacing can be worth it when the existing asphalt base is sound and you want to extend its service without a full rebuild. At the default size, one overlay costs {{overlayJob}}, with routine sealcoating and crack filling skipped that year. Base reconstruction is separate work and changes the price beyond that allowance."
+    },
+    {
+      "question": "Are permeable pavers worth the cost compared with regular concrete?",
+      "answer": "According to PourCanvas, permeable pavers total {{total20:permeable-pavers}} over 20 years at the default size in freeze-thaw, compared with {{total20:plain-concrete}} for plain concrete. Their published lifespan is {{life:permeable-pavers}} years. Plain concrete costs less over that period. Choose permeable pavers when you need water to drain through the driveway or must satisfy a stormwater rule. The open joints require vacuuming or sweeping to preserve drainage."
+    },
+    {
+      "question": "How long does chip seal last compared with asphalt?",
+      "answer": "Tar and chip has a published lifespan of {{life:tar-and-chip}} years, compared with {{life:asphalt}} for asphalt. In freeze-thaw weather, the tar-and-chip surface is rebuilt every {{tarChipLife:ft}} years because winter loosens stone. Hot and mild climates allow a new chip application over the existing base every {{tarChipResealYears:hot}} years instead. The base must remain sound for that renewal to work."
+    },
+    {
+      "question": "How do I maintain an asphalt driveway to maximize its lifespan?",
+      "answer": "In freeze-thaw weather, sealcoat asphalt every {{sealcoatYears:ft}} years; the hot-climate interval is a PourCanvas planning value of {{sealcoatYears:hot}} years and the mild-climate interval is {{sealcoatYears:mild}} years. Budget {{crackFillJob}} per crack-filling visit. Keeping water out of cracks and maintaining the surface coat are the recurring jobs. An overlay and eventual rebuilding still belong in the long-term budget, because routine maintenance does not make the original asphalt permanent."
+    }
+  ],
+  "relatedGuides": {
+    "/blog/driveway/concrete-driveway-vs-asphalt": "concrete vs asphalt driveway comparison",
+    "/blog/driveway/concrete-driveway-cost": "concrete driveway cost breakdown",
+    "/guides/concrete-driveway": "Concrete driveway guide",
+    "/blog/driveway/stamped-concrete-driveway-cost": "Stamped concrete driveway cost",
+    "/blog/driveway/driveway-resurfacing": "Driveway resurfacing: concrete vs asphalt vs overlay",
+    "/materials/concrete-pavers": "Concrete pavers",
+    "/materials/exposed-aggregate": "Exposed aggregate driveways"
+  },
+  "ui": {
+    "projectHeading": "Your driveway",
+    "units": {
+      "imperial": "Imperial",
+      "metric": "Metric"
+    },
+    "inputs": {
+      "length": "Driveway length",
+      "width": "Driveway width",
+      "climate": "Climate",
+      "region": "Price region",
+      "years": "Ownership horizon",
+      "upkeep": "Gravel upkeep",
+      "existing": "Existing surface"
+    },
+    "climateOptions": {
+      "freeze-thaw": "Freeze-thaw",
+      "hot": "Hot",
+      "mild": "Mild"
+    },
+    "climateInline": {
+      "freeze-thaw": "freeze-thaw",
+      "hot": "hot",
+      "mild": "mild"
+    },
+    "climateHints": {
+      "freeze-thaw": "For repeated winter freezing, snow and deicing salt.",
+      "hot": "For long, hot summers in the South or Southwest.",
+      "mild": "For gentler winters and moderate summer temperatures."
+    },
+    "upkeepOptions": {
+      "diy": "I do it myself",
+      "pro": "I hire it out"
+    },
+    "upkeepInline": {
+      "diy": "DIY gravel upkeep",
+      "pro": "hired-out gravel upkeep"
+    },
+    "upkeepHint": "This choice changes gravel upkeep costs only; other surfaces keep their scheduled work.",
+    "existingOptions": {
+      "none": "No tear-out",
+      "asphalt": "Old asphalt",
+      "concrete": "Old concrete"
+    },
+    "existingInline": {
+      "asphalt": "asphalt",
+      "concrete": "concrete"
+    },
+    "regionOptions": {
+      "national": "National average",
+      "northeast": "Northeast",
+      "pacific": "Pacific",
+      "midwest": "Midwest",
+      "south": "South",
+      "mountain": "Mountain"
+    },
+    "yearsOption": "{{years}} years",
+    "calculate": "See my estimate",
+    "materials": {
+      "gravel": {
+        "label": "Gravel",
+        "name": "gravel",
+        "note": "Regrading and top-ups maintain gravel between full refreshes."
+      },
+      "grid-pavers": {
+        "label": "Grid pavers",
+        "name": "grid pavers",
+        "note": "Plastic cells hold gravel; fill may need topping up."
+      },
+      "tar-and-chip": {
+        "label": "Tar and chip",
+        "name": "tar and chip",
+        "note": "Freeze-thaw rebuilds; hot and mild climates re-chip."
+      },
+      "asphalt": {
+        "label": "Asphalt",
+        "name": "asphalt",
+        "note": "Lifespan {{lifeRange}} years; includes one asphalt overlay."
+      },
+      "plain-concrete": {
+        "label": "Plain concrete",
+        "name": "plain concrete",
+        "note": "Lifespan {{lifeRange}} years; periodic sealing."
+      },
+      "exposed-aggregate": {
+        "label": "Exposed aggregate",
+        "name": "exposed aggregate concrete",
+        "note": "Lifespan {{lifeRange}} years; periodic sealing."
+      },
+      "stamped-concrete": {
+        "label": "Stamped concrete",
+        "name": "stamped concrete",
+        "note": "Lifespan {{lifeRange}} years; frequent resealing."
+      },
+      "concrete-pavers": {
+        "label": "Concrete pavers",
+        "name": "concrete pavers",
+        "note": "Lifespan {{lifeRange}} years; joints need re-sanding."
+      },
+      "permeable-pavers": {
+        "label": "Permeable pavers",
+        "name": "permeable pavers",
+        "note": "Lifespan {{lifeRange}} years; keep joints clear."
+      }
+    },
+    "events": {
+      "gravelTopUp": "Gravel top-up",
+      "gravelRegrade": "Regrading",
+      "gridTopUp": "Grid fill top-up",
+      "tarChipReseal": "Re-chip",
+      "chipRepair": "Spot repairs",
+      "sealcoat": "Sealcoating",
+      "crackFill": "Crack filling",
+      "overlay": "Asphalt overlay",
+      "concreteSeal": "Concrete sealing",
+      "stampedReseal": "Clean and reseal",
+      "crackRepair": "Crack repairs",
+      "resand": "Joint re-sanding",
+      "relevel": "Partial releveling",
+      "permeableClean": "Vacuum or sweep",
+      "replace": "Replacement or refresh"
+    },
+    "result": {
+      "eyebrow": "{{area}} {{unit}} driveway estimate",
+      "cheapestHorizon": "{{name}}: lowest {{years}}-year cost at {{lifetime}}",
+      "cheapestUpfront": "Lowest upfront: {{name}} at {{upfront}}",
+      "sameWinner": "{{name}}: {{upfront}} upfront, {{lifetime}} over {{years}} years",
+      "close": "Close over {{years}} years with {{upkeep}}: {{name}} at {{lifetime}}, only {{gap}} ahead of {{runnerUp}}",
+      "cheapestPaved": "Cheapest paved: {{name}} at {{lifetime}} over {{years}} years",
+      "pavedClose": "Paved close call: {{name}} at {{lifetime}}, {{gap}} ahead of {{runnerUp}} over {{years}} years",
+      "tearOut": "Includes {{existing}} tear-out: {{cost}}",
+      "empty": "Enter a driveway length and width."
+    },
+    "verdict": {
+      "heading": "Your cheapest options",
+      "same": "{{name}} is cheapest both upfront and after {{years}} years. It beats {{runnerUp}} by {{gap}} over that period.",
+      "flip": "{{upfrontName}} costs less to install, but {{horizonName}} is cheaper after {{years}} years. {{horizonName}} stays cheaper from year {{crossYear}}, with a {{gap}} gap at the horizon.",
+      "flipNoCross": "{{upfrontName}} costs less to install; {{horizonName}} has the lower {{years}}-year total. The horizon gap is {{gap}}.",
+      "close": "With {{upkeep}}, {{name}} and {{runnerUp}} are nearly tied over {{years}} years, with only {{gap}} between them. Local quotes or the planning allowances could reverse that order, while {{upfrontName}} remains the cheaper installation.",
+      "pavedSame": "Among paved surfaces, {{name}} is cheapest upfront and after {{years}} years, beating {{runnerUp}} by {{gap}}.",
+      "pavedFlip": "{{upfrontName}} is the cheaper paved install, but {{horizonName}} costs {{gap}} less after {{years}} years and stays cheaper from year {{crossYear}}.",
+      "pavedClose": "Among paved surfaces, {{name}} and {{runnerUp}} are nearly tied over {{years}} years with a {{gap}} gap, while {{upfrontName}} remains cheapest upfront and local quotes could change the leader.",
+      "empty": "Enter both dimensions for a verdict."
+    },
+    "compareTable": {
+      "heading": "Material comparison",
+      "material": "Material",
+      "perSqft": "Cost per sq ft",
+      "upfront": "Upfront",
+      "lifetime": "{{years}}-year total",
+      "life": "Published lifespan",
+      "notRanked": "Shown for comparison; not ranked"
+    },
+    "lifeYears": "{{life}} years",
+    "lifeOngoing": "No full rebuild",
+    "chart": {
+      "heading": "{{years}}-year cost buildup",
+      "upfront": "Installation",
+      "upkeep": "Upkeep",
+      "replace": "Rebuilds",
+      "note": "Totals include installation, scheduled upkeep and any rebuilds inside the selected horizon."
+    },
+    "running": {
+      "heading": "Cost by year",
+      "material": "Material",
+      "install": "Installed cost",
+      "year": "Year {{year}}"
+    },
+    "breakdown": {
+      "heading": "{{years}}-year cost breakdown",
+      "every": "{{event}} every {{every}} years; service years {{when}}: {{count}} × {{cost}} = {{total}}",
+      "everyOne": "{{event}} annually; service years {{when}}: {{count}} × {{cost}} = {{total}}",
+      "everySingle": "{{event}} every {{every}} years; service year {{when}}: {{count}} × {{cost}} = {{total}}",
+      "once": "{{event}} once in year {{when}}: {{count}} × {{cost}} = {{total}}",
+      "replace": "{{event}} after {{life}} years; rebuild falls in {{when}}: {{count}} × {{cost}} = {{total}}",
+      "replaceSingle": "{{event}} after {{life}} years; rebuild year {{when}}: {{count}} × {{cost}} = {{total}}",
+      "restart": "The schedule restarts after rebuilds in years {{restartYears}}.",
+      "restartOne": "The schedule restarts after the rebuild in year {{restartYear}}.",
+      "none": "No scheduled upkeep inside this horizon."
+    },
+    "cta": "Compare paver driveway costs",
+    "slabcalcNote": "For concrete quantities and a detailed concrete estimate, use the <a href='{{slabcalcUrl}}'>SlabCalc driveway calculator</a>.",
+    "dataBasis": "Estimates use {{YEAR}} U.S. national pricing; see the <a href='/methodology'>methodology</a> for sources and assumptions.",
+    "copyText": {
+      "header": "PourCanvas driveway estimate - {{date}}",
+      "project": "{{size}}; {{region}}; {{climate}}; {{years}} years; gravel upkeep: {{upkeep}}; existing: {{existing}}",
+      "line": "{{material}}: {{upfront}} upfront, {{rate}} installed; {{lifetime}} after {{years}} years",
+      "cheapest": "Cheapest upfront: {{upfrontName}}; cheapest after {{years}} years: {{horizonName}}",
+      "paved": "Cheapest paved after {{years}} years: {{name}}",
+      "footer": "Calculated with PourCanvas.com: {{url}}"
+    }
+  },
+  "widget": {
+    "heading": "Compare your driveway options",
+    "length": "Length",
+    "width": "Width",
+    "submit": "Compare costs",
+    "teaser": "For a {{size}} ft driveway in a {{climate}} climate, {{upfrontName}} is cheapest upfront at {{upfront}}, while {{horizonName}} has the lowest total after {{years}} years at {{lifetime}}.",
+    "teaserClose": "For a {{size}} ft driveway in a {{climate}} climate with {{upkeep}}, {{upfrontName}} is cheapest upfront at {{upfront}}, but {{horizonName}} and {{runnerUp}} are nearly tied after {{years}} years: {{horizonName}} totals {{lifetime}}, only {{gap}} less.",
+    "handoff": "Open full calculator"
+  },
+  "methodology": {
+    "title": "Driveway cost assumptions",
+    "rows": {
+      "installedGravel": "Gravel installed cost per sq ft",
+      "installedTarChip": "Tar and chip installed cost per sq ft",
+      "installedGrid": "Grid pavers installed cost per sq ft",
+      "installedAsphalt": "Asphalt installed cost per sq ft",
+      "installedPermeable": "Permeable pavers installed cost per sq ft",
+      "lifeRange": "Published lifespan range in years",
+      "lifeClimate": "Modeled lifespan by climate in years",
+      "sealcoatCost": "Asphalt sealcoat cost per sq ft",
+      "sealcoatYears": "Asphalt sealcoat interval in years",
+      "crackFillJob": "Asphalt crack filling cost per visit",
+      "crackFillYears": "Asphalt crack filling interval in years",
+      "overlayCost": "Asphalt overlay cost per sq ft",
+      "overlayYear": "Asphalt overlay timing in years",
+      "asphaltRemoval": "Asphalt tear-out cost per sq ft",
+      "gravelTopUpCost": "Gravel top-up cost per sq ft",
+      "gravelTopUpYears": "Gravel top-up interval in years",
+      "gravelRegradeJob": "Gravel regrading cost per job",
+      "gravelRegradeYears": "Gravel regrading interval in years",
+      "gravelRefreshYears": "Gravel refresh interval and price per sq ft",
+      "tarChipResealCost": "Tar and chip resurfacing price per sq ft",
+      "tarChipResealYears": "Tar and chip resurfacing frequency in years",
+      "tarChipRepairCost": "Tar and chip spot repair rate",
+      "concreteSealCost": "Concrete sealer cost per sq ft",
+      "concreteSealYears": "Plain concrete sealing interval in years",
+      "exposedSealYears": "Exposed aggregate sealing interval in years",
+      "permeableCleanCost": "Permeable paver cleaning cost per visit",
+      "permeableCleanYears": "Permeable paver cleaning interval in years",
+      "relevelCost": "Paver releveling cost per repaired sq ft",
+      "relevelShare": "Paver area releveled per visit by climate",
+      "relevelYears": "Paver releveling interval in years",
+      "gridTopUpCost": "Grid fill top-up cost per sq ft",
+      "gridTopUpYears": "Grid fill top-up interval in years",
+      "unitRemoval": "Paver or grid removal per sq ft",
+      "gradingCost": "Driveway grading cost per job",
+      "millingsCost": "Recycled asphalt cost per sq ft",
+      "buildSpecs": "Base and surface thickness in inches or mm"
+    },
+    "units": {
+      "years": "{{n}} years",
+      "yearsOne": "{{n}} year",
+      "every": "Every {{n}} years",
+      "everyOne": "Every year",
+      "typical": "typically {{value}}",
+      "perPass": "per pass",
+      "perVisit": "per visit",
+      "cap": "up to {{value}}",
+      "pending": "(planning value)"
+    }
+  }
+}

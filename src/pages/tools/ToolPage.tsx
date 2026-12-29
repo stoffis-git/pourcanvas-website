@@ -10,6 +10,7 @@ import { PoolDeckTool } from "@/components/tools/PoolDeckTool";
 import { StampedVsPaversTool } from "@/components/tools/StampedVsPaversTool";
 import { StampedColorTool } from "@/components/tools/StampedColorTool";
 import { StampedPatternTool } from "@/components/tools/StampedPatternTool";
+import { DrivewayCostTool } from "@/components/tools/DrivewayCostTool";
 import { toolsBySlug } from "@/content/tools";
 import { cfImage } from "@/lib/imageUrl";
 import { AdSlot } from "@/components/AdSlot";
@@ -27,7 +28,7 @@ const ToolPage = () => {
 
   const url = `/tools/${tool.slug}`;
   const related = tool.relatedTools.map((s) => toolsBySlug.get(s)).filter((t): t is NonNullable<typeof t> => !!t);
-  const [g1, g2] = tool.relatedGuides;
+  const [g1, g2] = tool.guideSentence ?? tool.relatedGuides;
   const ads = adBreaks(tool.sections.map((s) => s.body));
 
   return (
@@ -78,7 +79,7 @@ const ToolPage = () => {
           </p>
         )}
 
-        {tool.engine === "paving" ? <PavingTool config={tool} /> : tool.engine === "pool-deck" ? <PoolDeckTool config={tool} /> : tool.engine === "stamped-vs-pavers" ? <StampedVsPaversTool config={tool} /> : tool.engine === "stamped-color" ? <StampedColorTool config={tool} /> : tool.engine === "stamped-pattern" ? <StampedPatternTool config={tool} /> : <FinishTool config={tool} />}
+        {tool.engine === "paving" ? <PavingTool config={tool} /> : tool.engine === "pool-deck" ? <PoolDeckTool config={tool} /> : tool.engine === "stamped-vs-pavers" ? <StampedVsPaversTool config={tool} /> : tool.engine === "stamped-color" ? <StampedColorTool config={tool} /> : tool.engine === "stamped-pattern" ? <StampedPatternTool config={tool} /> : tool.engine === "driveway-cost" ? <DrivewayCostTool config={tool} /> : <FinishTool config={tool} />}
 
         <div className="max-w-3xl">
           {g1 && (

@@ -1,6 +1,12 @@
 import type { Pillar, ToolWidgetRef } from "../types";
 import type { FinishId } from "@/lib/tools/data/finish";
 import type { Surface } from "@/lib/tools/finish";
+// The copy JSON directly (not driveway-cost-calculator.ts): that config reads article titles, and the driveway
+// articles import this file, so going through it would create an import cycle.
+import drivewayCopyJson from "./driveway-cost-calculator.copy.json";
+import type { DrivewayCopy } from "./drivewayCopy";
+
+const drivewayCopy = drivewayCopyJson as DrivewayCopy;
 
 const SURFACE_LABEL: Record<Surface, string> = { patio: "patio", driveway: "driveway", walkway: "walkway", "pool-deck": "pool deck" };
 
@@ -12,12 +18,17 @@ const FINISH_KEYWORDS: [RegExp, FinishId, string][] = [
   [/broom|brushed/, "broom", "a broom finish"],
 ];
 
+/** Host pages for the driveway cost widget (guide §9: additive block below the intro). */
+const DRIVEWAY_COST_HOSTS = ["concrete-driveway-vs-asphalt"];
+
 /**
  * Lean widget for image-led pages (inspiration, palette, before/after, articles without one),
  * picked from the slug: real flagstone → flagstone calculator, otherwise the finish selector
  * for the surface, focused on the finish the page shows.
  */
 export function widgetForSlug(slug: string, pillar?: Pillar): ToolWidgetRef {
+  // Material-choice driveway pages hand off to the multi-material driveway cost calculator.
+  if (DRIVEWAY_COST_HOSTS.includes(slug)) return { tool: "driveway-cost-calculator", variant: "driveway", heading: drivewayCopy.widget.heading };
   const surface: Surface = slug.includes("pool")
     ? "pool-deck"
     : (pillar ??

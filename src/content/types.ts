@@ -6,6 +6,7 @@ import type { PoolDeckInputs } from "@/lib/tools/poolDeck";
 import type { SvpInputs } from "@/lib/tools/stampedVsPavers";
 import type { ColorInputs } from "@/lib/tools/stampedColor";
 import type { PatternInputs } from "@/lib/tools/stampedPattern";
+import type { DriveInputs } from "@/lib/tools/driveway";
 
 export type Pillar = "patio" | "driveway" | "walkway";
 
@@ -61,7 +62,7 @@ export interface MaterialPage {
 /** Lean tool widget embedded below the intro of a content page; hands off to /tools/{tool}. */
 export interface ToolWidgetRef {
   tool: string;
-  variant: "compare" | "pavers" | "flagstone" | "finish";
+  variant: "compare" | "pavers" | "flagstone" | "finish" | "driveway";
   heading: string;
   defaults?: Partial<PavingInputs>;
   compareMaterials?: AnyMaterial[];
@@ -141,7 +142,7 @@ export type PavingView = "cost" | "pavers" | "base" | "sand" | "poly" | "flagsto
 
 export interface ToolConfig {
   slug: string;
-  engine: "paving" | "finish" | "pool-deck" | "stamped-vs-pavers" | "stamped-color" | "stamped-pattern";
+  engine: "paving" | "finish" | "pool-deck" | "stamped-vs-pavers" | "stamped-color" | "stamped-pattern" | "driveway-cost";
   category: "paving" | "finish";
   /** <title>, no site suffix (guide §3). */
   title: string;
@@ -160,11 +161,16 @@ export interface ToolConfig {
   svpDefaults?: Partial<SvpInputs>;
   colorDefaults?: Partial<ColorInputs>;
   patternDefaults?: Partial<PatternInputs>;
+  driveDefaults?: Partial<DriveInputs>;
+  /** True while the page copy is still key-path placeholders (writer file not yet installed). */
+  copyPlaceholder?: boolean;
   tips: string[];
   sections: ArticleSection[];
   faqs: FAQ[];
   relatedTools: string[];
   relatedGuides: { label: string; to: string }[];
+  /** Anchors of the "For the full background" sentence when they differ from relatedGuides[0..1] (default: those two). */
+  guideSentence?: { label: string; to: string }[];
   nextStep?: { slug: string; label: string };
   /** Small cross-link under "Last updated", e.g. to hand count intent to the paver calculator. */
   topLink?: { lead: string; to: string; label: string };
