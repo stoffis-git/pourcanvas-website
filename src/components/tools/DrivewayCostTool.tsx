@@ -13,12 +13,12 @@ import {
   driveParamsFromInputs,
   type DriveInputs,
 } from "@/lib/tools/driveway";
-import { money, moneyRange } from "@/lib/format";
+import { money } from "@/lib/format";
 import { track } from "@/lib/track";
 import { replaceToolParams } from "@/lib/tools/url";
 import { NumberInput } from "./NumberInput";
 import type { ToolConfig } from "@/content/types";
-import { drivewayCopy, driveUi, driveCopyText, FT_PER_M, SQFT_PER_M2, paverHandoffHref } from "@/content/tools/driveway-cost-calculator";
+import { drivewayCopy, driveUi, driveCopyText, driveMoneyRange as moneyRange, FT_PER_M, SQFT_PER_M2, paverHandoffHref } from "@/content/tools/driveway-cost-calculator";
 
 const selectCls =
   "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring";

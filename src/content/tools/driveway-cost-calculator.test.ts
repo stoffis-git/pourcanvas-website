@@ -4,6 +4,8 @@ import {
   buildDrivewayTool,
   collapseRange,
   driveCopyText,
+  driveRateRange,
+  yearList,
   driveUi,
   drivewayCostCalculator,
   drivewayMethodology,
@@ -200,6 +202,58 @@ describe("rendering rules", () => {
     expect(widgetTeaser({ length: 30, width: 20 }, c)).toBe("x inline-ft");
     const inputs = { ...DRIVE_DEFAULT_INPUTS, existing: "asphalt" as const };
     expect(driveUi(calculateDriveway(inputs), inputs, false, c).tearOut).toMatch(/^x inline-asphalt \$/);
+  });
+});
+
+describe("display consistency (QA r1)", () => {
+  it("shows installed rates precisely enough that rate x area reproduces the upfront cost", () => {
+    for (const region of ["national", "northeast", "south"] as const) {
+      const r = calculateDriveway({ ...DRIVE_DEFAULT_INPUTS, region });
+      for (const m of r.rows) {
+        const [lo, hi] = driveRateRange(m.perSqft).replace(/\$/g, "").split("–").map((x) => Number(x.replace(/,/g, "")));
+        const up = moneyRange(m.upfront).replace(/\$/g, "").split("–").map((x) => Number(x.replace(/,/g, "")));
+        expect(Math.abs(lo * r.area - up[0])).toBeLessThanOrEqual(50);
+        expect(Math.abs((hi ?? lo) * r.area - (up[1] ?? up[0]))).toBeLessThanOrEqual(50);
+      }
+    }
+    expect(driveRateRange({ low: 6.9, typical: 10.35, high: 13.8 })).toBe("$6.90–13.80");
+    expect(driveRateRange({ low: 1, typical: 2, high: 3 })).toBe("$1–3");
+  });
+
+  it("lists only true added costs in the cost-factor table (driveway premiums and region are inside the prices)", () => {
+    const body = drivewayCostCalculator.sections[SECTION_IDS.indexOf("costFactors")].body;
+    expect((body.match(/<tr>/g) ?? []).length).toBe(1 + 3);
+    expect(body).not.toMatch(/\+\d+%|×/);
+  });
+
+  it("formats methodology money with thousands commas and marks pending values individually", () => {
+    const c = withMarkers((x) => {
+      x.methodology.units.pending = "PND";
+      x.methodology.units.cap = "CAP{{value}}";
+    });
+    const m = drivewayMethodology(c);
+    const val = (id: keyof DrivewayCopy["methodology"]["rows"]) => m.rows.find((x) => x.label === c.methodology.rows[id])!.value;
+    expect(val("gradingCost")).toBe("$100–3,400");
+    // Every value of permeable pavers is pending: one marker after the group; asphalt has one pending climate (hot).
+    expect(val("lifeClimate")).toContain(`${c.ui.materials["permeable-pavers"].label} 30 / 30 / 30 PND`);
+    expect(val("lifeClimate")).toContain(`${c.ui.materials.asphalt.label} 20 / 20 PND / 25`);
+    expect(val("tarChipRepairCost")).toMatch(/PND$/);
+    expect(val("installedGravel")).not.toContain("PND");
+    expect(val("gravelRegradeJob")).toContain("CAP$1,000–4,000 PND");
+  });
+
+  it("lists event years compactly for the breakdown {{when}} token", () => {
+    expect(yearList([1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19])).toBe("1–9, 11–19");
+    expect(yearList([5, 13])).toBe("5, 13");
+    expect(yearList([3, 4])).toBe("3, 4");
+    expect(yearList([])).toBe("");
+    const c = withMarkers((x) => {
+      x.ui.breakdown.every = "{{when}}";
+      x.ui.breakdown.everyOne = "{{when}}";
+    });
+    const r = calculateDriveway(DRIVE_DEFAULT_INPUTS);
+    const ui = driveUi(r, DRIVE_DEFAULT_INPUTS, false, c);
+    expect(ui.eventLines(r.byId.gravel)).toContain("1–9, 11–19");
   });
 });
 

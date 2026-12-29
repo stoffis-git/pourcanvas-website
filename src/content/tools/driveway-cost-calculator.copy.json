@@ -136,10 +136,7 @@
       "rows": {
         "removeAsphalt": "tables.costFactors.rows.removeAsphalt",
         "removeConcrete": "tables.costFactors.rows.removeConcrete",
-        "grading": "tables.costFactors.rows.grading",
-        "thickerSlab": "tables.costFactors.rows.thickerSlab",
-        "paverBase": "tables.costFactors.rows.paverBase",
-        "region": "tables.costFactors.rows.region"
+        "grading": "tables.costFactors.rows.grading"
       }
     },
     "buildSpecs": {
@@ -465,7 +462,10 @@
       "every": "methodology.units.every",
       "everyOne": "methodology.units.everyOne",
       "typical": "methodology.units.typical",
-      "perPass": "methodology.units.perPass"
+      "perPass": "methodology.units.perPass",
+      "perVisit": "methodology.units.perVisit",
+      "cap": "methodology.units.cap",
+      "pending": "methodology.units.pending"
     }
   }
 }

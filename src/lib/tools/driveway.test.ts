@@ -90,7 +90,7 @@ describe("lifetime cost", () => {
     expect(a.replacements).toBe(0);
   });
 
-  it("replaces a worn-out surface in the year after its life ends (removal + new install)", () => {
+  it("rebuilds a worn-out surface after its life (removal + new install), counted from the next horizon year", () => {
     const r = run({ years: 30 });
     const a = r.byId.asphalt;
     const L = DRIVE_LIFE.asphalt["freeze-thaw"].value;
@@ -107,7 +107,7 @@ describe("lifetime cost", () => {
     const L = DRIVE_LIFE.asphalt["freeze-thaw"].value;
     const every = ASPHALT_SEALCOAT_YEARS["freeze-thaw"].value;
     const seal = ASPHALT_SEALCOAT_PER_SQFT.typical * 600;
-    // Rebuilt in year L + 1; the next sealcoat lands in year L + 1 + every, not earlier.
+    // Rebuild dated L shows from horizon L + 1; the next sealcoat is dated L + every and shows from L + every + 1.
     for (let y = L + 2; y < L + 1 + every; y++) expect(a.cumulative[y]).toBe(a.cumulative[L + 1]);
     expect(a.cumulative[L + 1 + every] - a.cumulative[L + every]).toBe(seal);
   });
@@ -117,7 +117,7 @@ describe("lifetime cost", () => {
     const L = DRIVE_LIFE.gravel["freeze-thaw"].value;
     expect(g.life).toBe(L);
     expect(g.replacements).toBe(1);
-    // Cycle 1 serves years 1..L-1 for upkeep, rebuilt in L + 1, cycle 2 upkeep from L + 2.
+    // Upkeep dated every..L-1 in cycle 1, refresh dated L, cycle 2 upkeep dated L+every.. and counted while < 20 (same count as below).
     const count = (every: number) => {
       let n = 0;
       for (let y = every; y < L; y += every) n++;
@@ -133,7 +133,11 @@ describe("lifetime cost", () => {
     const pro = (l: number) => run({ upkeep: "pro", length: l, width: 12, years: 10 }).byId.gravel.events.find((e) => e.key === "gravelRegrade")!;
     const diy = (l: number) => run({ length: l, width: 12, years: 10 }).byId.gravel.events.find((e) => e.key === "gravelRegrade")!;
     expect(pro(100).perEvent.typical).toBe(GRAVEL_REGRADE.pro.perSqft!.typical * 1200);
-    expect(pro(200).perEvent.typical).toBe(pro(100).perEvent.typical * 2);
+    expect(pro(150).perEvent.typical).toBe(GRAVEL_REGRADE.pro.perSqft!.typical * 1800);
+    // Large and long drives: the per-pass ceiling binds (no per-sq-ft scaling past it).
+    const cap = GRAVEL_REGRADE.pro.jobCap!;
+    expect(pro(1000).perEvent).toEqual({ low: cap.low, typical: cap.typical, high: cap.high });
+    expect(pro(2000).perEvent).toEqual(pro(1000).perEvent);
     expect(diy(200).perEvent.typical).toBe(diy(100).perEvent.typical);
     expect(run({ upkeep: "pro" }).byId.gravel.lifetime.typical).toBeGreaterThan(run().byId.gravel.lifetime.typical);
     // Upkeep mode only touches gravel.
@@ -146,12 +150,33 @@ describe("lifetime cost", () => {
     expect(ft.events.find((e) => e.key === "tarChipReseal")).toBeUndefined();
     expect(ft.replacements).toBe(3);
     const repair = TARCHIP_REPAIR_PER_SQFT.typical * 600;
-    // Cycles start at 0, 9, 18, 27; one spot repair at year 5 of each 8-year life (years 5, 14, 23).
-    expect(ft.lifetime.typical).toBeCloseTo(4 * ft.upfront.typical + 3 * repair, 6);
+    // Rebuilds dated 8, 16, 24; one spot repair at year 5 of each cycle (5, 13, 21, 29), all inside 30 years.
+    expect(ft.events.find((e) => e.key === "replace")!.years).toEqual([8, 16, 24]);
+    expect(ft.events.find((e) => e.key === "chipRepair")!.years).toEqual([5, 13, 21, 29]);
+    expect(ft.lifetime.typical).toBeCloseTo(4 * ft.upfront.typical + 4 * repair, 6);
     const hot = run({ climate: "hot", years: 30 }).byId["tar-and-chip"];
     expect(hot.life).toBeNull();
     expect(TARCHIP_RESEAL_YEARS.hot.value).toBe(10);
-    expect(hot.lifetime.typical).toBeCloseTo(hot.upfront.typical + 3 * TARCHIP_RESEAL_PER_SQFT.typical * 600 + 6 * TARCHIP_REPAIR_PER_SQFT.typical * 600, 6);
+    // Re-chips dated 10, 20 (30 is the horizon's end); repairs 5..25.
+    expect(hot.lifetime.typical).toBeCloseTo(hot.upfront.typical + 2 * TARCHIP_RESEAL_PER_SQFT.typical * 600 + 5 * TARCHIP_REPAIR_PER_SQFT.typical * 600, 6);
+  });
+
+  it("applies one horizon rule to every event type: an event dated N counts only in horizons longer than N", () => {
+    for (const climate of DRIVE_CLIMATES)
+      for (const years of DRIVE_HORIZONS) {
+        const r = run({ climate, years });
+        for (const m of r.rows) {
+          for (const e of m.events) for (const y of e.years) expect(y).toBeLessThan(years);
+          // Nothing (upkeep or rebuild) is dated in the horizon year itself and left uncounted elsewhere.
+          const all = run({ climate, years: 30 }).byId[m.id].events.flatMap((e) => e.years);
+          expect(m.events.reduce((n, e) => n + e.count, 0)).toBe(all.filter((y) => y < years).length);
+        }
+      }
+    // Concrete seal every 5 (freeze-thaw) and gravel refresh every 10: both stop before year 20 in a 20-year horizon.
+    const r = run();
+    expect(r.byId["plain-concrete"].events.find((e) => e.key === "concreteSeal")!.years).toEqual([5, 10, 15]);
+    expect(r.byId.gravel.events.find((e) => e.key === "replace")!.years).toEqual([10]);
+    expect(r.byId.asphalt.replacements).toBe(0);
   });
 
   it("seals plain and exposed-aggregate concrete on their own intervals", () => {

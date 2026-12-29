@@ -46,7 +46,8 @@ export const TABLE_FOR_SECTION: Record<SectionId, string> = {
   diy: "diy",
 };
 
-export const COST_FACTOR_IDS = ["removeAsphalt", "removeConcrete", "grading", "thickerSlab", "paverBase", "region"] as const;
+/** Costs added on top of the driveway price (driveway premiums and region factors are already inside the prices). */
+export const COST_FACTOR_IDS = ["removeAsphalt", "removeConcrete", "grading"] as const;
 export type CostFactorId = (typeof COST_FACTOR_IDS)[number];
 
 export const RELATED_GUIDE_PATHS = [
@@ -158,7 +159,7 @@ export interface DrivewayCopy {
     title: string;
     rows: Record<MethodologyRowId, string>;
     /** Value formats used inside methodology row values ({{n}} = number, {{value}} = formatted amount). */
-    units: { years: string; yearsOne: string; every: string; everyOne: string; typical: string; perPass: string };
+    units: { years: string; yearsOne: string; every: string; everyOne: string; typical: string; perPass: string; perVisit: string; cap: string; pending: string };
   };
 }
 
@@ -187,10 +188,10 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "ui.chart.heading": ["years"],
   "ui.running.year": ["year"],
   "ui.breakdown.heading": ["years"],
-  "ui.breakdown.every": ["event", "every", "count", "cost", "total"],
-  "ui.breakdown.everyOne": ["event", "every", "count", "cost", "total"],
-  "ui.breakdown.once": ["event", "count", "cost", "total"],
-  "ui.breakdown.replace": ["event", "life", "count", "cost", "total"],
+  "ui.breakdown.every": ["event", "every", "count", "when", "cost", "total"],
+  "ui.breakdown.everyOne": ["event", "every", "count", "when", "cost", "total"],
+  "ui.breakdown.once": ["event", "count", "when", "cost", "total"],
+  "ui.breakdown.replace": ["event", "life", "count", "when", "cost", "total"],
   "ui.slabcalcNote": ["slabcalcUrl"],
   "ui.dataBasis": ["YEAR"],
   "ui.copyText.header": ["date"],
@@ -205,6 +206,7 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "methodology.units.every": ["n"],
   "methodology.units.everyOne": ["n"],
   "methodology.units.typical": ["value"],
+  "methodology.units.cap": ["value"],
 };
 
 /** Allowed runtime tokens for a key path, or null when the key is static copy (DRIVEWAY_TOKENS apply). */
@@ -370,7 +372,7 @@ export function copyShapeErrors(
   if (m) {
     str(m.title, "methodology.title");
     keys(m.rows, "methodology.rows", METHODOLOGY_ROW_IDS, str);
-    keys(m.units, "methodology.units", ["years", "yearsOne", "every", "everyOne", "typical", "perPass"], str);
+    keys(m.units, "methodology.units", ["years", "yearsOne", "every", "everyOne", "typical", "perPass", "perVisit", "cap", "pending"], str);
     for (const k of Object.keys(m)) if (!["title", "rows", "units"].includes(k)) errs.push(`methodology.${k}: unexpected key`);
   }
   const top = ["title", "h1", "summary", "metaDescription", "intro", "tips", "sections", "tables", "faqs", "relatedGuides", "ui", "widget", "methodology"];

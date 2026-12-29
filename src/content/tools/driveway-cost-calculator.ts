@@ -99,10 +99,22 @@ export const collapseRange = (s: string) => {
   const m = s.match(/^(\$?)([\d.,]+)–([\d.,]+)$/);
   return m && m[2] === m[3] ? `${m[1]}${m[2]}` : s;
 };
-const moneyRange = (r: Range) => collapseRange(sharedMoneyRange(r));
-const perSqftRange = (r: Range) => collapseRange(sharedPerSqftRange(r));
-/** 0.3 -> "0.30"; whole numbers stay whole. */
-const centsNum = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
+/** Money range for this tool (equal ends collapse); also used by the tool component. */
+export const driveMoneyRange = (r: Range) => collapseRange(sharedMoneyRange(r));
+const moneyRange = driveMoneyRange;
+/** 0.3 -> "0.30", 1000 -> "1,000"; whole numbers stay whole. */
+const centsNum = (n: number) => {
+  const c = Math.round(n * 100) / 100;
+  return Number.isInteger(c) ? num(c) : c.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
+const isCents = (n: number) => Number.isInteger(Math.round(n * 100) / 100);
+/**
+ * Installed rate per sq ft (or m²): whole dollars when both ends are whole, otherwise to the cent, so that
+ * rate × area reproduces the upfront cost (the driveway multiplier and region factor create fractional rates).
+ */
+const perSqftRange = (r: Range) =>
+  isCents(r.low) && isCents(r.high) ? collapseRange(sharedPerSqftRange(r)) : collapseRange(`$${centsNum(r.low)}–${centsNum(r.high)}`);
+export const driveRateRange = perSqftRange;
 /** "$0.20–1.10" with cents where the data has them (perSqftRange rounds to whole dollars). */
 const cents = (r: Range) => collapseRange(`$${centsNum(r.low)}–${centsNum(r.high)}`);
 const span = (r: Range) => collapseRange(`${r.low}–${r.high}`);
@@ -324,9 +336,6 @@ function tables(copy: DrivewayCopy): Record<string, string> {
           removeAsphalt: `${cents(ASPHALT_REMOVAL_PER_SQFT)}/sq ft (${moneyRange(mul(ASPHALT_REMOVAL_PER_SQFT, d.area))})`,
           removeConcrete: `${cents(REMOVAL_PER_SQFT.concrete)}/sq ft (${moneyRange(mul(REMOVAL_PER_SQFT.concrete, d.area))})`,
           grading: moneyRange(GRADING_JOB),
-          thickerSlab: `+${pct(DRIVEWAY_MULTIPLIER.concrete.value)}`,
-          paverBase: `+${pct(DRIVEWAY_MULTIPLIER.pavers.value)}`,
-          region: `${factor(Math.min(...REGIONS.map((r) => REGION_MULTIPLIER[r].value)))}–${factor(Math.max(...REGIONS.map((r) => REGION_MULTIPLIER[r].value)))}`,
         }[id],
       ]),
     )),
@@ -431,6 +440,18 @@ export const drivewayCostCalculator = buildDrivewayTool(drivewayCopy);
 
 const rt = (path: string, s: string, values: Record<string, string>) => fillTokens(s, values, path);
 
+/** Event years as a compact list of numbers and runs: [1,2,3,5,11,12,13] -> "1–3, 5, 11–13". */
+export function yearList(ys: number[]): string {
+  const out: string[] = [];
+  for (let i = 0; i < ys.length; ) {
+    let j = i;
+    while (j + 1 < ys.length && ys[j + 1] === ys[j] + 1) j++;
+    out.push(j - i >= 2 ? `${ys[i]}–${ys[j]}` : j === i ? String(ys[i]) : `${ys[i]}, ${ys[j]}`);
+    i = j + 1;
+  }
+  return out.join(", ");
+}
+
 export const PAVER_MAX_SIDE_FT = 1000;
 
 export function paverHandoffHref(inputs: DriveInputs) {
@@ -482,7 +503,7 @@ export function driveUi(r: DriveResult, inputs: DriveInputs, metric = false, cop
     const lines = m.events
       .filter((e) => e.count > 0)
       .map((e) => {
-        const base = { event: u.events[e.key], count: String(e.count), cost: moneyRange(e.perEvent), total: moneyRange(e.total) };
+        const base = { event: u.events[e.key], count: String(e.count), when: yearList(e.years), cost: moneyRange(e.perEvent), total: moneyRange(e.total) };
         if (e.key === "replace") return rt("ui.breakdown.replace", u.breakdown.replace, { ...base, life: String(e.every ?? "") });
         if (e.every === null) return rt("ui.breakdown.once", u.breakdown.once, base);
         if (e.every === 1) return rt("ui.breakdown.everyOne", u.breakdown.everyOne, { ...base, every: "1" });
@@ -566,11 +587,22 @@ const mu = (copy: DrivewayCopy) => {
     years: (n: number) => (n === 0 ? NA : n === 1 ? rtm("methodology.units.yearsOne", f.yearsOne, { n: "1" }) : rtm("methodology.units.years", f.years, { n: String(n) })),
     every: (n: number) => (n === 1 ? rtm("methodology.units.everyOne", f.everyOne, { n: "1" }) : rtm("methodology.units.every", f.every, { n: String(n) })),
     typical: (v: string) => rtm("methodology.units.typical", f.typical, { value: v }),
+    cap: (v: string) => rtm("methodology.units.cap", f.cap, { value: v }),
+    /** Marker placed right after each pending value (or once after a group whose values are all pending). */
+    mark: (text: string, pending: boolean) => (pending ? `${text} ${f.pending}` : text),
   };
 };
-/** Range with the copy's typical note and a unit suffix; equal ends show one value without the note. */
+/** Values of one group joined with " / "; pending ones marked individually, or once when every value is pending. */
+const joinMarked = (copy: DrivewayCopy, parts: { text: string; pending: boolean }[]) => {
+  const m = mu(copy).mark;
+  const all = parts.length > 0 && parts.every((p) => p.pending);
+  return all ? m(parts.map((p) => p.text).join(" / "), true) : parts.map((p) => m(p.text, p.pending)).join(" / ");
+};
+const rangeText = (copy: DrivewayCopy, r: Range, unit: string) =>
+  r.low === r.high ? `${unit}${centsNum(r.low)}` : `${unit}${centsNum(r.low)}–${centsNum(r.high)} (${mu(copy).typical(`${unit}${centsNum(r.typical)}`)})`;
+/** Range with the copy's typical note and a unit suffix; equal ends show one value without the note; pending marked. */
 const rangeVal = (copy: DrivewayCopy, r: SourcedRange, unit = "$", suffix = ""): MethodVal => ({
-  value: r.low === r.high ? `${unit}${centsNum(r.low)}${suffix}` : `${unit}${centsNum(r.low)}–${centsNum(r.high)} (${mu(copy).typical(`${unit}${centsNum(r.typical)}`)})${suffix}`,
+  value: mu(copy).mark(`${rangeText(copy, r, unit)}${suffix}`, r.status === "pending"),
   sources: r.sources,
   pending: r.status === "pending",
 });
@@ -581,8 +613,11 @@ const pair = (a: MethodVal, b: MethodVal, copy: DrivewayCopy): MethodVal => ({
   pending: a.pending || b.pending,
 });
 /** One value per climate (freeze-thaw / hot / mild); 0 = not applicable, shown as an em dash. */
-const climateVal = (rec: Record<DriveClimate, SourcedValue>, fmt: (n: number) => string): MethodVal => ({
-  value: DRIVE_CLIMATES.map((c) => (rec[c].value === 0 ? NA : fmt(rec[c].value))).join(" / "),
+const climateVal = (copy: DrivewayCopy, rec: Record<DriveClimate, SourcedValue>, fmt: (n: number) => string): MethodVal => ({
+  value: joinMarked(
+    copy,
+    DRIVE_CLIMATES.map((c) => ({ text: rec[c].value === 0 ? NA : fmt(rec[c].value), pending: rec[c].value !== 0 && rec[c].status === "pending" })),
+  ),
   sources: uniq(DRIVE_CLIMATES.flatMap((c) => rec[c].sources)),
   pending: DRIVE_CLIMATES.some((c) => rec[c].status === "pending"),
 });
@@ -604,34 +639,44 @@ export function drivewayMethodology(copy: DrivewayCopy = drivewayCopy): { title:
       pending: false,
     },
     lifeClimate: {
-      value: life.map((m) => `${copy.ui.materials[m].label} ${DRIVE_CLIMATES.map((c) => (DRIVE_LIFE[m][c].value === 0 ? NA : DRIVE_LIFE[m][c].value)).join(" / ")}`).join("; "),
+      value: life
+        .map((m) => `${copy.ui.materials[m].label} ${joinMarked(copy, DRIVE_CLIMATES.map((c) => ({ text: DRIVE_LIFE[m][c].value === 0 ? NA : String(DRIVE_LIFE[m][c].value), pending: DRIVE_LIFE[m][c].value !== 0 && DRIVE_LIFE[m][c].status === "pending" })))}`)
+        .join("; "),
       sources: uniq(life.flatMap((m) => DRIVE_CLIMATES.flatMap((c) => DRIVE_LIFE[m][c].sources))),
       pending: life.some((m) => DRIVE_CLIMATES.some((c) => DRIVE_LIFE[m][c].status === "pending")),
     },
     sealcoatCost: rangeVal(copy, ASPHALT_SEALCOAT_PER_SQFT, "$", " / sq ft"),
-    sealcoatYears: climateVal(ASPHALT_SEALCOAT_YEARS, yrs),
+    sealcoatYears: climateVal(copy, ASPHALT_SEALCOAT_YEARS, yrs),
     crackFillJob: rangeVal(copy, ASPHALT_CRACKFILL_JOB),
-    crackFillYears: climateVal(ASPHALT_CRACKFILL_YEARS, yrs),
+    crackFillYears: climateVal(copy, ASPHALT_CRACKFILL_YEARS, yrs),
     overlayCost: rangeVal(copy, ASPHALT_OVERLAY_PER_SQFT, "$", " / sq ft"),
-    overlayYear: climateVal(ASPHALT_OVERLAY_YEAR, plain),
+    overlayYear: climateVal(copy, ASPHALT_OVERLAY_YEAR, plain),
     asphaltRemoval: rangeVal(copy, ASPHALT_REMOVAL_PER_SQFT, "$", " / sq ft"),
     gravelTopUpCost: pair(rangeVal(copy, GRAVEL_TOPUP_PER_SQFT.diy, "$", " / sq ft"), rangeVal(copy, GRAVEL_TOPUP_PER_SQFT.pro, "$", " / sq ft"), copy),
-    gravelTopUpYears: climateVal(GRAVEL_TOPUP_YEARS, yrs),
-    gravelRegradeJob: pair(rangeVal(copy, GRAVEL_REGRADE.diy.perJob!, "$", ` ${copy.methodology.units.perPass}`), rangeVal(copy, GRAVEL_REGRADE.pro.perSqft!, "$", " / sq ft"), copy),
-    gravelRegradeYears: climateVal(GRAVEL_REGRADE_YEARS, yrs),
-    gravelRefreshYears: climateVal(DRIVE_LIFE.gravel, yrs),
+    gravelTopUpYears: climateVal(copy, GRAVEL_TOPUP_YEARS, yrs),
+    gravelRegradeJob: pair(
+      rangeVal(copy, GRAVEL_REGRADE.diy.perJob!, "$", ` ${copy.methodology.units.perPass}`),
+      {
+        value: `${rangeVal(copy, GRAVEL_REGRADE.pro.perSqft!, "$", ` / sq ft ${copy.methodology.units.perPass}`).value}, ${u.mark(u.cap(moneyRange(GRAVEL_REGRADE.pro.jobCap!)), GRAVEL_REGRADE.pro.jobCap!.status === "pending")}`,
+        sources: uniq([...GRAVEL_REGRADE.pro.perSqft!.sources, ...GRAVEL_REGRADE.pro.jobCap!.sources]),
+        pending: GRAVEL_REGRADE.pro.perSqft!.status === "pending" || GRAVEL_REGRADE.pro.jobCap!.status === "pending",
+      },
+      copy,
+    ),
+    gravelRegradeYears: climateVal(copy, GRAVEL_REGRADE_YEARS, yrs),
+    gravelRefreshYears: climateVal(copy, DRIVE_LIFE.gravel, yrs),
     tarChipResealCost: rangeVal(copy, TARCHIP_RESEAL_PER_SQFT, "$", " / sq ft"),
-    tarChipResealYears: climateVal(TARCHIP_RESEAL_YEARS, yrs),
-    tarChipRepairCost: rangeVal(copy, TARCHIP_REPAIR_PER_SQFT, "$", ` / sq ft, ${u.every(TARCHIP_REPAIR_YEARS)}`),
+    tarChipResealYears: climateVal(copy, TARCHIP_RESEAL_YEARS, yrs),
+    tarChipRepairCost: rangeVal(copy, TARCHIP_REPAIR_PER_SQFT, "$", ` / sq ft ${copy.methodology.units.perVisit}, ${u.every(TARCHIP_REPAIR_YEARS)}`),
     concreteSealCost: rangeVal(copy, CONCRETE_SEAL_PER_SQFT, "$", " / sq ft"),
-    concreteSealYears: climateVal(CONCRETE_SEAL_YEARS, yrs),
-    exposedSealYears: climateVal(EXPOSED_SEAL_YEARS, yrs),
+    concreteSealYears: climateVal(copy, CONCRETE_SEAL_YEARS, yrs),
+    exposedSealYears: climateVal(copy, EXPOSED_SEAL_YEARS, yrs),
     permeableCleanCost: rangeVal(copy, PERMEABLE_CLEAN_JOB),
-    permeableCleanYears: climateVal(PERMEABLE_CLEAN_YEARS, yrs),
+    permeableCleanYears: climateVal(copy, PERMEABLE_CLEAN_YEARS, yrs),
     gridTopUpCost: rangeVal(copy, GRID_TOPUP_PER_SQFT, "$", " / sq ft"),
-    gridTopUpYears: climateVal(GRID_TOPUP_YEARS, yrs),
+    gridTopUpYears: climateVal(copy, GRID_TOPUP_YEARS, yrs),
     unitRemoval: rangeVal(copy, UNIT_REMOVAL_PER_SQFT, "$", " / sq ft"),
-    gradingCost: { value: `$${GRADING_JOB.low}–${GRADING_JOB.high}`, sources: GRADING_JOB.sources, pending: false },
+    gradingCost: { value: u.mark(moneyRange(GRADING_JOB), GRADING_JOB.status === "pending"), sources: GRADING_JOB.sources, pending: GRADING_JOB.status === "pending" },
     millingsCost: rangeVal(copy, MILLINGS_PER_SQFT, "$", " / sq ft"),
     buildSpecs: {
       value: DRIVE_MATERIALS.filter((m) => DRIVE_BUILD_SPECS[m].base).map((m) => `${copy.ui.materials[m].label} ${inch(DRIVE_BUILD_SPECS[m].base)}${DRIVE_BUILD_SPECS[m].surface ? ` / ${DRIVE_BUILD_SPECS[m].surface}` : ""}`).join("; "),
@@ -679,5 +724,5 @@ export function widgetPreview(copy: DrivewayCopy): string[] {
 
 export function methodologyPreview(copy: DrivewayCopy): string[] {
   const g = drivewayMethodology(copy);
-  return [`**${g.title}**`, ...g.rows.map((r) => `- ${r.label}: ${r.value}${r.pending ? " (pending)" : ""}`)];
+  return [`**${g.title}**`, ...g.rows.map((r) => `- ${r.label}: ${r.value}`)];
 }

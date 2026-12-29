@@ -231,8 +231,11 @@ export const ASPHALT_REMOVAL_PER_SQFT: SourcedRange = {
 /** Who does the recurring gravel work: the owner (rented box blade, stone bought by the ton) or a contractor. */
 export type UpkeepMode = "diy" | "pro";
 
-/** One gravel regrade. DIY: per pass (rental and fuel, roughly size-independent); pro: per sq ft, so it scales with size. */
-export const GRAVEL_REGRADE: Record<UpkeepMode, { perJob?: SourcedRange; perSqft?: SourcedRange }> = {
+/**
+ * One gravel regrade. DIY: per pass (rental and fuel, roughly size-independent); pro: per sq ft per pass, so it
+ * scales with size, up to a per-pass ceiling (jobCap) for large and long drives.
+ */
+export const GRAVEL_REGRADE: Record<UpkeepMode, { perJob?: SourcedRange; perSqft?: SourcedRange; jobCap?: SourcedRange }> = {
   diy: {
     perJob: {
       low: 60, typical: 100, high: 180, status: "verified",
@@ -245,6 +248,12 @@ export const GRAVEL_REGRADE: Record<UpkeepMode, { perJob?: SourcedRange; perSqft
       low: 0.5, typical: 1, high: 2.2, status: "verified",
       sources: [S.chGravelUpkeep, S.hunkerGravelUpkeep, S.hbaGravel],
       note: "CalculatedHome: hire a pro about $0.50–2.20 per sq ft per regrade; Hunker: $700–800, more over 300 ft; HomeBuild Atlas: occasional regrading $100–400. Typical = geometric middle.",
+    },
+    jobCap: {
+      low: 1000, typical: 2000, high: 4000, status: "pending",
+      sources: [S.chGravelUpkeep, S.hunkerGravelUpkeep],
+      note:
+        "Ceiling per hired pass. No source prices regrading per sq ft (or per linear ft) for drives of several thousand sq ft; CalculatedHome's per-sq-ft rate is shown for drives up to 1,800 sq ft, and its FAQ puts the contractor route for a larger drive maintained frequently at often $1,000–4,000 a year. Hunker: $700–800 per pro regrade, higher over 300 ft, no figure given. PourCanvas uses $1,000–4,000 (typical = geometric middle) as the per-pass ceiling, which binds from about 1,800–2,000 sq ft. Planning value.",
     },
   },
 };
@@ -292,7 +301,7 @@ export const TARCHIP_RESEAL_PER_SQFT: SourcedRange = {
 export const TARCHIP_REPAIR_PER_SQFT: SourcedRange = {
   low: 0.3, typical: 0.3, high: 0.3, status: "pending",
   sources: [S.asphaproChip],
-  note: "AsphaPro's 600 sq ft lifecycle: crack filling and edge repairs $200 plus stone re-embedding $150 per 10-year cycle ($0.58 per sq ft), booked here as one visit every 5 years. Single source, no range.",
+  note: "AsphaPro's 10-year lifecycle for a 600 sq ft chip seal driveway (re-checked 2026-12-29): crack filling and edge repairs $200 plus stone re-embedding (years 1–2) $150, so $350 per 10 years ($0.58 per sq ft). PourCanvas books it as two equal visits per 10 years (every 5 years), rounded to $0.30 per sq ft per visit ($180 on 600 sq ft, the $10 display step; $360 vs the source's $350 per 10 years). Single source, no range, and the visit timing is a PourCanvas allocation: pending.",
 };
 export const TARCHIP_REPAIR_YEARS = 5;
 /** Years between re-chips; 0 in freeze-thaw, where the surface is rebuilt instead (DRIVE_LIFE). */

@@ -117,6 +117,8 @@ interface EventSpec {
   perJob?: Range;
   /** Share of the area treated (e.g. releveling a part of a paver driveway). */
   share?: number;
+  /** Ceiling per job for perSqft pricing (hired gravel regrading on large drives). */
+  jobCap?: Range;
 }
 
 export interface MaterialSpec {
@@ -134,6 +136,8 @@ export interface EventResult {
   key: EventKey;
   every: number | null;
   count: number;
+  /** Years (within the horizon) in which the event falls. */
+  years: number[];
   perEvent: Range;
   total: Range;
 }
@@ -148,7 +152,7 @@ export interface MaterialResult {
   upkeep: Range;
   replacements: number;
   lifetime: Range;
-  /** Typical running total at the end of each year 0..DRIVE_MAX_YEARS. */
+  /** Typical running total for each horizon 0..DRIVE_MAX_YEARS (index y = cost of owning it for y years, inWindow rule). */
   cumulative: number[];
   events: EventResult[];
   life: number | null;
@@ -203,7 +207,7 @@ export function materialSpecs(climate: DriveClimate, upkeep: UpkeepMode = "diy")
       life: life("gravel"),
       removalPerSqft: null,
       events: [
-        { key: "gravelRegrade", every: GRAVEL_REGRADE_YEARS[climate].value, perJob: regrade.perJob, perSqft: regrade.perSqft },
+        { key: "gravelRegrade", every: GRAVEL_REGRADE_YEARS[climate].value, perJob: regrade.perJob, perSqft: regrade.perSqft, jobCap: regrade.jobCap },
         { key: "gravelTopUp", every: GRAVEL_TOPUP_YEARS[climate].value, perSqft: GRAVEL_TOPUP_PER_SQFT[upkeep] },
       ],
     },
@@ -298,15 +302,20 @@ interface Dated {
 }
 
 /**
- * Lifecycle schedule up to DRIVE_MAX_YEARS. A surface with life L serves years 1..L and is rebuilt
- * (removal + new install) in year L + 1, which starts the next cycle; upkeep inside a cycle stops before
- * the cycle ends, and once-per-life events (asphalt overlay) fall at their year inside each cycle.
+ * Lifecycle schedule up to DRIVE_MAX_YEARS. Event years are service boundaries: "year N" = after N years of
+ * service. One rule for every event type (see inWindow): an event dated N buys service after year N, so it
+ * counts only in horizons longer than N; a horizon of N years never pays for work due at its very end.
+ * A surface installed in year 0 with life L is rebuilt (removal + new install) in year L, which starts the
+ * next cycle (rebuilds at L, 2L, ...). Recurring upkeep falls every `every` years from the start of a cycle;
+ * a job due in a rebuild year is skipped (the rebuild replaces it). Once-per-life events (asphalt overlay)
+ * fall at their year inside each cycle.
  */
 export function schedule(spec: MaterialSpec, area: number, region: number): Dated[] {
   if (area <= 0) return [];
   const out: Dated[] = [];
+  const cap = (r: Range, c?: Range): Range => (c ? { low: Math.min(r.low, round(c.low * region)), typical: Math.min(r.typical, round(c.typical * region)), high: Math.min(r.high, round(c.high * region)) } : r);
   const job = (e: EventSpec): Range =>
-    e.perJob ? mapRange(e.perJob, (n) => round(n * region)) : mapRange(e.perSqft ?? ZERO, (n) => round(n * area * (e.share ?? 1) * region));
+    e.perJob ? mapRange(e.perJob, (n) => round(n * region)) : cap(mapRange(e.perSqft ?? ZERO, (n) => round(n * area * (e.share ?? 1) * region)), e.jobCap);
   const install = installCost(spec, area, region);
   const removal = spec.removalPerSqft ? mapRange(spec.removalPerSqft, (n) => round(n * area * region)) : ZERO;
   let start = 0;
@@ -320,18 +329,21 @@ export function schedule(spec: MaterialSpec, area: number, region: number): Date
         if (y < end && y <= DRIVE_MAX_YEARS) out.push({ key: e.key, year: y, cost: job(e), every: null });
       }
     }
-    if (end === Infinity || end + 1 > DRIVE_MAX_YEARS) break;
-    out.push({ key: "replace", year: end + 1, cost: addRange(install, removal), every: spec.life });
-    start = end + 1;
+    if (end === Infinity || end > DRIVE_MAX_YEARS) break;
+    out.push({ key: "replace", year: end, cost: addRange(install, removal), every: spec.life });
+    start = end;
   }
   return out.sort((a, b) => a.year - b.year);
 }
+
+/** True when an event dated `year` falls inside a horizon of `horizon` years (same rule for every event type). */
+export const inWindow = (year: number, horizon: number) => year < horizon;
 
 function materialResult(spec: MaterialSpec, area: number, years: number, region: number, tearOut: Range): MaterialResult {
   const perSqft = mapRange(spec.perSqft, (n) => round(n * region, 2));
   const upfront = addRange(installCost(spec, area, region), tearOut);
   const all = schedule(spec, area, region);
-  const inHorizon = all.filter((d) => d.year <= years);
+  const inHorizon = all.filter((d) => inWindow(d.year, years));
   const keys = [...new Set(all.map((d) => d.key)), ...spec.events.map((e) => e.key)];
   const events: EventResult[] = [...new Set(keys)].map((key) => {
     const ds = inHorizon.filter((d) => d.key === key);
@@ -342,6 +354,7 @@ function materialResult(spec: MaterialSpec, area: number, years: number, region:
       key,
       every: key === "replace" ? spec.life : (specEvent?.every ?? null),
       count: ds.length,
+      years: ds.map((d) => d.year),
       perEvent,
       total: ds.reduce((s, d) => addRange(s, d.cost), ZERO),
     };
@@ -349,7 +362,7 @@ function materialResult(spec: MaterialSpec, area: number, years: number, region:
   const upkeep = inHorizon.filter((d) => d.key !== "replace").reduce((s, d) => addRange(s, d.cost), ZERO);
   const replace = inHorizon.filter((d) => d.key === "replace").reduce((s, d) => addRange(s, d.cost), ZERO);
   const cumulative: number[] = [];
-  for (let y = 0; y <= DRIVE_MAX_YEARS; y++) cumulative.push(upfront.typical + all.filter((d) => d.year <= y).reduce((s, d) => s + d.cost.typical, 0));
+  for (let y = 0; y <= DRIVE_MAX_YEARS; y++) cumulative.push(upfront.typical + all.filter((d) => inWindow(d.year, y)).reduce((s, d) => s + d.cost.typical, 0));
   return {
     id: spec.id,
     surface: spec.surface,
