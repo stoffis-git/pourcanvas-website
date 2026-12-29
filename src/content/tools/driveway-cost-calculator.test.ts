@@ -5,6 +5,8 @@ import {
   collapseRange,
   driveCopyText,
   driveRateRange,
+  sizeText,
+  usDate,
   yearList,
   driveUi,
   drivewayCostCalculator,
@@ -104,6 +106,14 @@ function withMarkers(edit: (c: DrivewayCopy) => void): DrivewayCopy {
   edit(c);
   return c;
 }
+/** Breakdown-line tests: no restart notes; singular variants follow the plural marker template. */
+const plainLines = (c: DrivewayCopy, valid = false) => {
+  // valid = keep the copy buildable (non-empty restart notes, marked "RS").
+  c.ui.breakdown.restart = valid ? "RS{{restartYears}}" : "";
+  c.ui.breakdown.restartOne = valid ? "RS{{restartYear}}" : "";
+  c.ui.breakdown.everySingle = c.ui.breakdown.every;
+  c.ui.breakdown.replaceSingle = c.ui.breakdown.replace;
+};
 
 describe("rendering rules", () => {
   it("collapses ranges whose two ends print the same value", () => {
@@ -118,11 +128,12 @@ describe("rendering rules", () => {
     const c = withMarkers((x) => {
       x.ui.breakdown.every = "{{event}}|E{{every}}|{{cost}}|{{total}}";
       x.ui.breakdown.everyOne = "{{event}}|ONE|{{cost}}|{{total}}";
+      plainLines(x, true);
     });
     const r = calculateDriveway(DRIVE_DEFAULT_INPUTS);
     const lines = driveUi(r, DRIVE_DEFAULT_INPUTS, false, c).eventLines(r.byId["tar-and-chip"]);
     const repair = lines.find((l) => l.toLowerCase().startsWith(c.ui.events.chipRepair.toLowerCase()))!;
-    expect(repair).toMatch(/\|E5\|\$\d[\d,]*\|\$\d[\d,]*$/);
+    expect(repair).toMatch(/\|E5\|\$\d[\d,]*\|\$\d[\d,]* RS8$/);
     const all = [...lines, buildDrivewayTool(c).sections.map((s) => s.body).join(" "), ...drivewayMethodology(c).rows.map((x) => x.value)].join("\n");
     expect(all).not.toMatch(/\$([\d.,]+)–\1(?![\d.,])/);
   });
@@ -131,6 +142,7 @@ describe("rendering rules", () => {
     const c = withMarkers((x) => {
       x.ui.breakdown.every = "E{{every}}";
       x.ui.breakdown.everyOne = "ONE";
+      plainLines(x, true);
       x.tables.upkeep.every = "TE{{every}}";
       x.tables.upkeep.everyOne = "TONE";
       x.methodology.units.years = "{{n}}Y";
@@ -140,9 +152,10 @@ describe("rendering rules", () => {
     });
     const r = calculateDriveway(DRIVE_DEFAULT_INPUTS);
     const ui = driveUi(r, DRIVE_DEFAULT_INPUTS, false, c);
-    expect(ui.eventLines(r.byId.gravel)).toContain("ONE"); // freeze-thaw regrading every year
-    expect(ui.eventLines(r.byId["permeable-pavers"])).toContain("ONE");
-    expect(ui.eventLines(r.byId.asphalt)).not.toContain("ONE");
+    const has = (ls: string[]) => ls.some((l) => l.startsWith("ONE"));
+    expect(has(ui.eventLines(r.byId.gravel))).toBe(true); // freeze-thaw regrading every year
+    expect(has(ui.eventLines(r.byId["permeable-pavers"]))).toBe(true);
+    expect(has(ui.eventLines(r.byId.asphalt))).toBe(false);
     const body = buildDrivewayTool(c).sections.map((s) => s.body).join(" ");
     expect(body).toContain("<td>TONE</td>");
     expect(body).not.toContain("<td>TE1</td>");
@@ -253,6 +266,7 @@ describe("display consistency (QA r1)", () => {
     const c = withMarkers((x) => {
       x.ui.breakdown.every = "{{when}}";
       x.ui.breakdown.everyOne = "{{when}}";
+      plainLines(x);
     });
     const r = calculateDriveway(DRIVE_DEFAULT_INPUTS);
     const ui = driveUi(r, DRIVE_DEFAULT_INPUTS, false, c);
@@ -268,6 +282,7 @@ describe("QA r2: equations, climate intervals, close calls", () => {
       x.ui.breakdown.everyOne = "{{count}}|{{cost}}|{{total}}";
       x.ui.breakdown.once = "{{count}}|{{cost}}|{{total}}";
       x.ui.breakdown.replace = "{{count}}|{{cost}}|{{total}}";
+      plainLines(x);
     });
     for (const climate of ["freeze-thaw", "hot", "mild"] as const)
       for (const upkeep of ["diy", "pro"] as const) {
@@ -327,6 +342,80 @@ describe("QA r2: equations, climate intervals, close calls", () => {
     const r10 = calculateDriveway({ ...DRIVE_DEFAULT_INPUTS, years: 10 });
     expect(r10.closeCall).toBe(false);
     expect(driveUi(r10, { ...DRIVE_DEFAULT_INPUTS, years: 10 }, false, c).primary).not.toContain("CLOSE");
+  });
+});
+
+describe("QA r3", () => {
+  it("uses one rounding rule for per-job costs: breakdown and upkeep table show the same job figure", () => {
+    const c = withMarkers((x) => {
+      x.ui.breakdown.every = "{{count}}|{{cost}}|{{total}}";
+      plainLines(x);
+    });
+    const r = calculateDriveway(DRIVE_DEFAULT_INPUTS);
+    const line = driveUi(r, DRIVE_DEFAULT_INPUTS, false, c).eventLines(r.byId["plain-concrete"])[0];
+    expect(line).toBe("3|$510–1,300|$1,530–3,900");
+    const body = drivewayCostCalculator.sections[SECTION_IDS.indexOf("upkeep")].body;
+    expect(body).toContain("<td>$510–1,300</td>");
+    expect(body + line).not.toContain("1,278");
+  });
+
+  it("picks the singular template for exactly one service year and adds a restart note after a rebuild", () => {
+    const c = withMarkers((x) => {
+      x.ui.breakdown.every = "MANY {{when}}";
+      x.ui.breakdown.everySingle = "SINGLE {{when}}";
+      x.ui.breakdown.replace = "RMANY {{when}}";
+      x.ui.breakdown.replaceSingle = "RSINGLE {{when}}";
+      x.ui.breakdown.restart = "RESTARTS {{restartYears}}";
+      x.ui.breakdown.restartOne = "RESTART {{restartYear}}";
+    });
+    const r = calculateDriveway(DRIVE_DEFAULT_INPUTS);
+    const ui = driveUi(r, DRIVE_DEFAULT_INPUTS, false, c);
+    expect(ui.eventLines(r.byId.gravel)).toContain("RSINGLE 10");
+    expect(ui.eventLines(r.byId["concrete-pavers"])).toContain("SINGLE 10");
+    expect(ui.eventLines(r.byId["tar-and-chip"])).toContain("MANY 5, 13 RESTART 8");
+    expect(ui.eventLines(r.byId["tar-and-chip"])).toContain("RMANY 8, 16");
+    const r30 = calculateDriveway({ ...DRIVE_DEFAULT_INPUTS, years: 30 });
+    expect(driveUi(r30, { ...DRIVE_DEFAULT_INPUTS, years: 30 }, false, c).eventLines(r30.byId["tar-and-chip"])).toContain("MANY 5, 13, 21, 29 RESTARTS 8, 16, 24");
+  });
+
+  it("prints US dates and width x length sizes everywhere", () => {
+    expect(usDate(new Date("2026-12-29T12:00:00Z"))).toBe("December 29, 2026");
+    expect(sizeText(20, 30)).toBe("20 x 30");
+    expect(DRIVEWAY_TOKENS.defaultSize).toBe("20 x 30");
+    expect(DRIVEWAY_TOKENS.longSize).toBe("12 x 1,000");
+    const c = withMarkers((x) => {
+      x.ui.copyText.project = "{{size}}";
+      x.widget.teaserClose = "{{size}}|{{upkeep}}";
+      x.ui.upkeepInline.diy = "inline-diy";
+      x.tables.bySize.sizeHeader = "{{size}}";
+    });
+    const r = calculateDriveway(DRIVE_DEFAULT_INPUTS);
+    expect(driveCopyText(r, DRIVE_DEFAULT_INPUTS, "u", false, c)).toContain("20 x 30 ft = 600 sq ft");
+    expect(widgetTeaser(DRIVE_DEFAULT_INPUTS, c)).toBe("20 x 30|inline-diy");
+    const body = buildDrivewayTool(c).sections[SECTION_IDS.indexOf("bySize")].body;
+    expect(body).toContain("<th>12 x 100</th>");
+    expect(body).toContain("<th>20 x 30</th>");
+  });
+
+  it("build specs: paver thickness has an inch figure, gravel depth sits in the layer column", () => {
+    const body = drivewayCostCalculator.sections[SECTION_IDS.indexOf("buildSpecs")].body;
+    expect(body).toContain("60 mm (2⅜ in)");
+    const gravelRow = [...body.matchAll(/<tr>(.*?)<\/tr>/g)].map((m) => m[1]).find((x) => x.includes(`>${copy.ui.materials.gravel.label}<`))!;
+    expect(gravelRow).toContain("<td>—</td><td>4–12 in</td>");
+  });
+
+  it("lists paver releveling on /methodology with its pending share and interval", () => {
+    const c = withMarkers((x) => {
+      x.methodology.units.pending = "PND";
+      x.methodology.units.years = "{{n}}Y";
+    });
+    const m = drivewayMethodology(c);
+    const val = (id: keyof DrivewayCopy["methodology"]["rows"]) => m.rows.find((x) => x.label === c.methodology.rows[id])!;
+    expect(val("relevelCost").value).toContain("$5–20");
+    expect(val("relevelCost").pending).toBe(false);
+    expect(val("relevelShare").value).toBe("10% / 5% / 5% PND");
+    expect(val("relevelYears").value).toBe("10Y PND");
+    expect(DRIVEWAY_TOKENS.relevelJob).toBe("$300–1,200");
   });
 });
 

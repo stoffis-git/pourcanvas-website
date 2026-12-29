@@ -88,6 +88,9 @@ export const METHODOLOGY_ROW_IDS = [
   "exposedSealYears",
   "permeableCleanCost",
   "permeableCleanYears",
+  "relevelCost",
+  "relevelShare",
+  "relevelYears",
   "gridTopUpCost",
   "gridTopUpYears",
   "unitRemoval",
@@ -132,6 +135,8 @@ export interface DrivewayCopy {
     climateInline: Record<DriveClimate, string>;
     climateHints: Record<DriveClimate, string>;
     upkeepOptions: Record<UpkeepMode, string>;
+    /** Mid-sentence form of the gravel-upkeep options (token {{upkeep}} in close-call templates). */
+    upkeepInline: Record<UpkeepMode, string>;
     upkeepHint: string;
     existingOptions: Record<ExistingSurface, string>;
     /** Mid-sentence form of the existing-surface options that have a tear-out. */
@@ -148,7 +153,18 @@ export interface DrivewayCopy {
     lifeOngoing: string;
     chart: { heading: string; upfront: string; upkeep: string; replace: string; note: string };
     running: { heading: string; material: string; install: string; year: string };
-    breakdown: { heading: string; every: string; everyOne: string; once: string; replace: string; none: string };
+    breakdown: {
+      heading: string;
+      every: string;
+      everyOne: string;
+      everySingle: string;
+      once: string;
+      replace: string;
+      replaceSingle: string;
+      restart: string;
+      restartOne: string;
+      none: string;
+    };
     cta: string;
     slabcalcNote: string;
     dataBasis: string;
@@ -165,7 +181,7 @@ export interface DrivewayCopy {
 
 /** Tokens each runtime template may use. Keys are JSON key paths; "*" matches one path segment. */
 export const TEMPLATE_TOKENS: Record<string, string[]> = {
-  "tables.bySize.sizeHeader": ["length", "width", "area"],
+  "tables.bySize.sizeHeader": ["size", "length", "width", "area"],
   "tables.asphaltVsConcrete.rowLabel": ["climate", "years"],
   "tables.upkeep.every": ["every"],
   "tables.upkeep.everyOne": ["every"],
@@ -178,9 +194,9 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "ui.result.cheapestUpfront": ["name", "upfront"],
   "ui.result.sameWinner": ["name", "years", "upfront", "lifetime"],
   "ui.result.cheapestPaved": ["name", "years", "upfront", "lifetime"],
-  "ui.result.close": ["name", "runnerUp", "years", "upfront", "lifetime", "gap"],
+  "ui.result.close": ["name", "runnerUp", "years", "upfront", "lifetime", "gap", "upkeep"],
   "ui.result.pavedClose": ["name", "runnerUp", "years", "upfront", "lifetime", "gap"],
-  "ui.verdict.close": ["name", "runnerUp", "upfrontName", "years", "gap"],
+  "ui.verdict.close": ["name", "runnerUp", "upfrontName", "years", "gap", "upkeep"],
   "ui.verdict.pavedClose": ["name", "runnerUp", "upfrontName", "years", "gap"],
   "ui.result.tearOut": ["existing", "cost"],
   "ui.verdict.same": ["name", "years", "runnerUp", "gap"],
@@ -197,6 +213,10 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "ui.breakdown.everyOne": ["event", "every", "count", "when", "cost", "total"],
   "ui.breakdown.once": ["event", "count", "when", "cost", "total"],
   "ui.breakdown.replace": ["event", "life", "count", "when", "cost", "total"],
+  "ui.breakdown.replaceSingle": ["event", "life", "count", "when", "cost", "total"],
+  "ui.breakdown.everySingle": ["event", "every", "count", "when", "cost", "total"],
+  "ui.breakdown.restart": ["restartYears"],
+  "ui.breakdown.restartOne": ["restartYear"],
   "ui.slabcalcNote": ["slabcalcUrl"],
   "ui.dataBasis": ["YEAR"],
   "ui.copyText.header": ["date"],
@@ -205,8 +225,8 @@ export const TEMPLATE_TOKENS: Record<string, string[]> = {
   "ui.copyText.cheapest": ["upfrontName", "horizonName", "years"],
   "ui.copyText.paved": ["name", "years"],
   "ui.copyText.footer": ["url"],
-  "widget.teaser": ["length", "width", "upfrontName", "upfront", "horizonName", "years", "lifetime", "climate"],
-  "widget.teaserClose": ["length", "width", "upfrontName", "upfront", "horizonName", "runnerUp", "years", "lifetime", "gap", "climate"],
+  "widget.teaser": ["size", "length", "width", "upfrontName", "upfront", "horizonName", "years", "lifetime", "climate", "upkeep"],
+  "widget.teaserClose": ["size", "length", "width", "upfrontName", "upfront", "horizonName", "runnerUp", "years", "lifetime", "gap", "climate", "upkeep"],
   "methodology.units.years": ["n"],
   "methodology.units.yearsOne": ["n"],
   "methodology.units.every": ["n"],
@@ -359,6 +379,7 @@ export function copyShapeErrors(
     flat("climateInline", expect.climates);
     flat("climateHints", expect.climates);
     flat("upkeepOptions", expect.upkeepModes);
+    flat("upkeepInline", expect.upkeepModes);
     flat("existingOptions", expect.existing);
     flat("existingInline", TEAR_OUT_SURFACES);
     flat("regionOptions", expect.regions);
@@ -369,9 +390,9 @@ export function copyShapeErrors(
     flat("compareTable", ["heading", "material", "perSqft", "upfront", "lifetime", "life", "notRanked"]);
     flat("chart", ["heading", "upfront", "upkeep", "replace", "note"]);
     flat("running", ["heading", "material", "install", "year"]);
-    flat("breakdown", ["heading", "every", "everyOne", "once", "replace", "none"]);
+    flat("breakdown", ["heading", "every", "everyOne", "everySingle", "once", "replace", "replaceSingle", "restart", "restartOne", "none"]);
     flat("copyText", ["header", "project", "line", "cheapest", "paved", "footer"]);
-    const known = ["projectHeading", "yearsOption", "calculate", "lifeYears", "lifeOngoing", "cta", "slabcalcNote", "dataBasis", "upkeepHint", "units", "inputs", "climateOptions", "climateInline", "climateHints", "upkeepOptions", "existingOptions", "existingInline", "regionOptions", "materials", "events", "result", "verdict", "compareTable", "chart", "running", "breakdown", "copyText"];
+    const known = ["projectHeading", "yearsOption", "calculate", "lifeYears", "lifeOngoing", "cta", "slabcalcNote", "dataBasis", "upkeepHint", "units", "inputs", "climateOptions", "climateInline", "climateHints", "upkeepOptions", "upkeepInline", "existingOptions", "existingInline", "regionOptions", "materials", "events", "result", "verdict", "compareTable", "chart", "running", "breakdown", "copyText"];
     for (const k of Object.keys(u)) if (!known.includes(k)) errs.push(`ui.${k}: unexpected key`);
   }
   keys(c.widget, "widget", ["heading", "length", "width", "submit", "teaser", "teaserClose", "handoff"], str);

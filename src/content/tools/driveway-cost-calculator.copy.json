@@ -268,6 +268,10 @@
       "diy": "ui.upkeepOptions.diy",
       "pro": "ui.upkeepOptions.pro"
     },
+    "upkeepInline": {
+      "diy": "ui.upkeepInline.diy",
+      "pro": "ui.upkeepInline.pro"
+    },
     "upkeepHint": "ui.upkeepHint",
     "existingOptions": {
       "none": "ui.existingOptions.none",
@@ -402,8 +406,12 @@
       "heading": "ui.breakdown.heading",
       "every": "ui.breakdown.every",
       "everyOne": "ui.breakdown.everyOne",
+      "everySingle": "ui.breakdown.everySingle",
       "once": "ui.breakdown.once",
       "replace": "ui.breakdown.replace",
+      "replaceSingle": "ui.breakdown.replaceSingle",
+      "restart": "ui.breakdown.restart",
+      "restartOne": "ui.breakdown.restartOne",
       "none": "ui.breakdown.none"
     },
     "cta": "ui.cta",
@@ -457,6 +465,9 @@
       "exposedSealYears": "methodology.rows.exposedSealYears",
       "permeableCleanCost": "methodology.rows.permeableCleanCost",
       "permeableCleanYears": "methodology.rows.permeableCleanYears",
+      "relevelCost": "methodology.rows.relevelCost",
+      "relevelShare": "methodology.rows.relevelShare",
+      "relevelYears": "methodology.rows.relevelYears",
       "gridTopUpCost": "methodology.rows.gridTopUpCost",
       "gridTopUpYears": "methodology.rows.gridTopUpYears",
       "unitRemoval": "methodology.rows.unitRemoval",

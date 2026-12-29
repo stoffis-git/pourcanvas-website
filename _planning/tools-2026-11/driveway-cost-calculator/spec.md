@@ -93,7 +93,18 @@ concrete 8,010 vs asphalt 9,900: not close.
 ## Display rules
 - Upkeep table: interval per climate (freeze-thaw / hot / mild columns; a dash where the job does not exist),
   a rebuild row for surfaces rebuilt within 30 years, cost per job at the default size.
-- Breakdown lines use whole dollars without quote rounding, so count × cost = total as shown.
+- One rounding rule for per-job costs (engine `schedule`, roundCost: $10 / $50 / $100 steps) for upkeep jobs
+  and rebuilds; upkeep table, breakdown (count × job = total, exact) and running totals share the figure.
+- Breakdown: singular templates (everySingle, replaceSingle) when a job falls in exactly one year; restart
+  note (restart / restartOne, tokens restartYears / restartYear) when a rebuild falls between two jobs of a
+  recurring schedule.
+- Sizes always width x length (sizeText; tokens defaultSize, longSize, runtime {{size}}); SIZES are [w, l].
+- Copied summary date: US format (December 29, 2026).
+- Build specs: gravel's 4–12 in is total layer depth, so it sits in the surface/layer column (base = dash);
+  paver thickness 60 mm (2⅜ in).
+- Paver releveling on /methodology: cost per sq ft verified (Angi, HomeGuide, Fixr), share and 10-year
+  interval pending.
+- {{upkeep}} (ui.upkeepInline) in the close-call templates and the widget teasers.
 - Installed rates show cents whenever an end is fractional (driveway multiplier, region), so rate × area
   reproduces the upfront within rounding; equal-ended ranges show one value.
 - Cost-factor table lists only costs on top of the price (tear-out asphalt, tear-out concrete, grading);

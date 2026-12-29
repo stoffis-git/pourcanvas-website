@@ -365,14 +365,16 @@ export const MILLINGS_PER_SQFT: SourcedRange = {
 };
 /** Base depth and surface thickness per surface, inches (paver thickness in mm). null = no source. */
 export const DRIVE_BUILD_SPECS: Record<DriveMaterial, { base: [number, number] | null; surface: string | null; sources: Source[]; note?: string }> = {
-  gravel: { base: [4, 12], surface: null, sources: [S.lsGravel], note: "LawnStarter: at least 4 in deep, experts recommend 8–12 in, in about 4 in layers (total depth)." },
+  // Gravel has no separate base course in the sources: LawnStarter's 4–12 in is the total depth of the gravel
+  // layers, so it sits in the surface (layer thickness) column, not in the compacted-base column.
+  gravel: { base: null, surface: "4–12 in", sources: [S.lsGravel], note: "LawnStarter: at least 4 in deep, experts recommend 8–12 in, in about 4 in layers (total depth of all gravel layers; no separate base course)." },
   "grid-pavers": { base: null, surface: null, sources: [] },
   "tar-and-chip": { base: [6, 8], surface: "0.5–0.75 in", sources: [S.hunkerTarChip], note: "Hunker: 6–8 in compacted gravel, then bitumen and ½–¾ in stone chips." },
   asphalt: { base: [6, 8], surface: "2–3 in", sources: [S.usecalcproAvc], note: "UseCalcPro: 6–8 in of compacted gravel base; standard 2–3 in asphalt." },
   "plain-concrete": { base: [4, 6], surface: "4–5 in", sources: [S.usecalcproAvc, S.muthler], note: "UseCalcPro: 4–6 in base, 4 in slab; Muthler: 4–6 in crushed stone; Concrete Network: 5 in typical for driveways (STAMPED_SLAB_IN)." },
   "exposed-aggregate": { base: [4, 6], surface: "4–5 in", sources: [S.usecalcproAvc, S.muthler], note: "Same pour as plain concrete." },
   "stamped-concrete": { base: [4, 6], surface: "4–5 in", sources: [S.usecalcproAvc, S.muthler], note: "Same pour as plain concrete." },
-  "concrete-pavers": { base: [6, 8], surface: "60 mm", sources: [S.muthler], note: "Muthler citing ICPI: 6–8 in compacted aggregate base under paver driveways; 60 mm pavers are rated for residential driveways (PAVER_THICKNESS)." },
+  "concrete-pavers": { base: [6, 8], surface: "60 mm (2⅜ in)", sources: [S.muthler], note: "Muthler citing ICPI: 6–8 in compacted aggregate base under paver driveways; 60 mm pavers are rated for residential driveways (PAVER_THICKNESS)." },
   "permeable-pavers": { base: null, surface: null, sources: [] },
 };
 

@@ -1,6 +1,7 @@
 // Driveway material cost comparison: upfront vs lifetime cost of every common driveway surface
 // for one size, region, climate and ownership horizon. Pure functions; no wording lives here
 // (labels come from src/content/tools/driveway-cost-calculator.copy.json).
+import { roundCost } from "@/lib/format";
 import { DRIVEWAY_MULTIPLIER, INSTALLED, REGION_MULTIPLIER, REMOVAL_PER_SQFT, type Range, type Region } from "./data/paving";
 import {
   LIFESPAN_YEARS,
@@ -142,6 +143,8 @@ export interface EventResult {
   count: number;
   /** Years (within the horizon) in which the event falls. */
   years: number[];
+  /** Rebuild years inside the horizon after which this recurring job's schedule starts again (empty if none). */
+  restartYears: number[];
   perEvent: Range;
   total: Range;
 }
@@ -352,8 +355,11 @@ export function schedule(spec: MaterialSpec, area: number, region: number): Date
   if (area <= 0) return [];
   const out: Dated[] = [];
   const cap = (r: Range, c?: Range): Range => (c ? { low: Math.min(r.low, round(c.low * region)), typical: Math.min(r.typical, round(c.typical * region)), high: Math.min(r.high, round(c.high * region)) } : r);
+  // One rounding rule for every per-job cost (upkeep and rebuilds): quote-like figures (roundCost), so the
+  // tables, the breakdown (n × job = total) and the running totals all use the same displayed job figure.
+  const quote = (r: Range): Range => mapRange(r, roundCost);
   const job = (e: EventSpec): Range =>
-    e.perJob ? mapRange(e.perJob, (n) => round(n * region)) : cap(mapRange(e.perSqft ?? ZERO, (n) => round(n * area * (e.share ?? 1) * region)), e.jobCap);
+    quote(e.perJob ? mapRange(e.perJob, (n) => round(n * region)) : cap(mapRange(e.perSqft ?? ZERO, (n) => round(n * area * (e.share ?? 1) * region)), e.jobCap));
   // A ceiling that binds on the typical value makes the job rest on it (the jobCap is a planning value).
   const pendingJob = (e: EventSpec) => !!e.pending || (!!e.jobCap && !e.perJob && round((e.perSqft?.typical ?? 0) * area * region) > round(e.jobCap.typical * region));
   const install = installCost(spec, area, region);
@@ -370,7 +376,7 @@ export function schedule(spec: MaterialSpec, area: number, region: number): Date
       }
     }
     if (end === Infinity || end > DRIVE_MAX_YEARS) break;
-    out.push({ key: "replace", year: end, cost: addRange(install, removal), every: spec.life, pending: !!spec.lifePending });
+    out.push({ key: "replace", year: end, cost: quote(addRange(install, removal)), every: spec.life, pending: !!spec.lifePending });
     start = end;
   }
   return out.sort((a, b) => a.year - b.year);
@@ -395,6 +401,10 @@ function materialResult(spec: MaterialSpec, area: number, years: number, region:
       every: key === "replace" ? spec.life : (specEvent?.every ?? null),
       count: ds.length,
       years: ds.map((d) => d.year),
+      restartYears:
+        key === "replace" || !ds.length
+          ? []
+          : inHorizon.filter((d) => d.key === "replace" && d.year > ds[0].year && d.year < ds[ds.length - 1].year).map((d) => d.year),
       perEvent,
       total: ds.reduce((s, d) => addRange(s, d.cost), ZERO),
     };
