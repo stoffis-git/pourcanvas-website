@@ -207,14 +207,18 @@ export interface DriveResult {
 
 /**
  * Close-call rule: the horizon winner's lead over the runner-up is a near tie when the gap is below
- * CLOSE_CALL_SHARE of the winner's total, or below the planning-value (pending) cost inside either of the two
- * totals (a planning value alone could flip the order). Default: 150 gap vs 5% of 6,210 = 310 and the
- * tar-and-chip spot repairs (pending) of 360, so it is a close call.
+ * CLOSE_CALL_SHARE of the winner's total, or when it is below the planning-value (pending) cost inside either of
+ * the two totals (a planning value alone could flip the order) AND at most CLOSE_CALL_PENDING_MAX_SHARE of the
+ * winner's total (so a large lead is never called a near tie, however large the planning values are).
+ * Default: 150 gap vs 5% of 6,210 = 310, so it is a close call.
  */
 export const CLOSE_CALL_SHARE = 0.05;
+export const CLOSE_CALL_PENDING_MAX_SHARE = 0.15;
 export function isCloseCall(winner: MaterialResult, runnerUp: MaterialResult, years: number): boolean {
-  const gap = runnerUp.cumulative[years] - winner.cumulative[years];
-  return gap < CLOSE_CALL_SHARE * winner.cumulative[years] || gap < Math.max(winner.pendingCost, runnerUp.pendingCost);
+  const total = winner.cumulative[years];
+  const gap = runnerUp.cumulative[years] - total;
+  if (gap < CLOSE_CALL_SHARE * total) return true;
+  return gap < Math.max(winner.pendingCost, runnerUp.pendingCost) && gap <= CLOSE_CALL_PENDING_MAX_SHARE * total;
 }
 
 const round = (n: number, d = 0) => Math.round(n * 10 ** d) / 10 ** d;
@@ -522,11 +526,8 @@ export function driveInputsFromParams(params: URLSearchParams, defaults: DriveIn
     const n = Number(raw);
     if (raw !== null && raw !== "" && Number.isFinite(n) && n > 0 && n <= DRIVE_MAX_SIDE_FT) out[k] = n;
   }
-  // A pair of sides whose area exceeds the cap falls back to the defaults, like any other bad value.
-  if (out.length * out.width > DRIVE_MAX_AREA_SQFT) {
-    out.length = defaults.length;
-    out.width = defaults.width;
-  }
+  // Sides over the area cap are kept as typed: calculateDriveway clamps the priced area, so the UI, the URL it
+  // writes and a reload of that URL all show the same inputs and the same (capped) result.
   const cl = get("climate");
   if (cl && ALLOWED.climate.includes(cl)) out.climate = cl as DriveClimate;
   const rg = get("region");

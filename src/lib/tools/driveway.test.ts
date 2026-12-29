@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   calculateDriveway,
   CLOSE_CALL_SHARE,
+  CLOSE_CALL_PENDING_MAX_SHARE,
   isCloseCall,
   crossing,
   DRIVE_CLIMATES,
@@ -286,11 +287,14 @@ describe("lifetime cost", () => {
 
 describe("close-call rule", () => {
   const mk = (total: number, pendingCost: number) => ({ cumulative: Array(31).fill(total), pendingCost }) as unknown as Parameters<typeof isCloseCall>[0];
-  it("is a near tie below 5% of the winner's total or below the planning-value cost in either total", () => {
+  it("is a near tie below 5% of the winner's total, or below the planning-value cost in either total and at most 15%", () => {
     expect(isCloseCall(mk(10000, 0), mk(10400, 0), 20)).toBe(true); // 4%
     expect(isCloseCall(mk(10000, 0), mk(10600, 0), 20)).toBe(false); // 6%, no planning values
     expect(isCloseCall(mk(10000, 0), mk(10600, 700), 20)).toBe(true); // gap 600 < runner-up's 700 pending
+    expect(isCloseCall(mk(10000, 0), mk(11500, 3000), 20)).toBe(true); // 15%: below pending and at the limit
+    expect(isCloseCall(mk(10000, 0), mk(11600, 3000), 20)).toBe(false); // 16%: below pending but too large a lead
     expect(CLOSE_CALL_SHARE).toBe(0.05);
+    expect(CLOSE_CALL_PENDING_MAX_SHARE).toBe(0.15);
     const d = run();
     expect(d.byId["tar-and-chip"].pendingCost).toBe(2 * TARCHIP_REPAIR_PER_SQFT.typical * 600);
   });
@@ -397,11 +401,31 @@ describe("QA round 2", () => {
     }
   });
 
-  it("caps the priced area and drops URL sides whose area exceeds the cap", () => {
+  it("caps the priced area; over-cap URL sides round-trip and reproduce the same capped result", () => {
     expect(run({ length: 2000, width: 2000 }).area).toBe(DRIVE_MAX_AREA_SQFT);
-    const p = driveInputsFromParams(new URLSearchParams("l=2000&w=2000"));
-    expect([p.length, p.width]).toEqual([DRIVE_DEFAULT_INPUTS.length, DRIVE_DEFAULT_INPUTS.width]);
+    const typed = { ...DRIVE_DEFAULT_INPUTS, length: 1000, width: 100 };
+    const p = driveInputsFromParams(driveParamsFromInputs(typed, DRIVE_DEFAULT_INPUTS));
+    expect([p.length, p.width]).toEqual([1000, 100]);
+    expect(calculateDriveway(p).byId.gravel.lifetime).toEqual(calculateDriveway(typed).byId.gravel.lifetime);
+    expect(calculateDriveway(p).area).toBe(DRIVE_MAX_AREA_SQFT);
     const ok = driveInputsFromParams(new URLSearchParams("l=1000&w=12"));
     expect([ok.length, ok.width]).toEqual([1000, 12]);
+  });
+});
+
+describe("QA round 2 re-check: close calls", () => {
+  it("never calls a lead above CLOSE_CALL_PENDING_MAX_SHARE of the winner's total a close call", () => {
+    for (const climate of DRIVE_CLIMATES)
+      for (const years of DRIVE_HORIZONS)
+        for (const upkeep of ["diy", "pro"] as const)
+          for (const [length, width] of [[30, 20], [36, 24], [100, 12], [200, 12], [1000, 12]]) {
+            const r = run({ climate, years, upkeep, length, width });
+            const total = r.byId[r.cheapestLifetime].cumulative[years];
+            if (r.closeCall) expect(r.gap).toBeLessThanOrEqual(CLOSE_CALL_PENDING_MAX_SHARE * total);
+            if (r.gap < CLOSE_CALL_SHARE * total) expect(r.closeCall).toBe(true);
+          }
+  });
+  it("is not a close call for tar and chip vs gravel at 30 years in hot and mild at the default size", () => {
+    for (const climate of ["hot", "mild"] as const) expect(run({ climate, years: 30 }).closeCall).toBe(false);
   });
 });

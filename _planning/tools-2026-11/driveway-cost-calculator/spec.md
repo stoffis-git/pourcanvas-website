@@ -82,18 +82,24 @@ Asphalt vs plain concrete crossing: freeze-thaw 13, hot 13, mild 18. Hot / mild 
 3,690, gravel 4,820. Hired-out gravel upkeep: 9,480 / 18,960 / 28,440. 12 × 1,000 ft hired-out gravel
 20 years: 199,200 (was 379,200 before the ceiling; the hired top-ups are now the largest part).
 
-## Close-call rule (`isCloseCall`, `CLOSE_CALL_SHARE` in the engine)
+## Close-call rule (`isCloseCall`; constants `CLOSE_CALL_SHARE` = 0.05, `CLOSE_CALL_PENDING_MAX_SHARE` = 0.15)
 The horizon winner and the runner-up (and the paved pair) are a near tie when the gap is below 5% of the
-winner's total, or below the planning-value (pending) cost inside either of the two totals: a planning value
-alone could flip the order. Pending cost = jobs whose cost or interval is pending, rebuilds with a pending
-climate life, and hired regrades where the pending ceiling binds. Then ui.result.close, ui.verdict.close,
-widget.teaserClose (and the paved variants) replace the normal templates. Default: tar and chip 6,210 vs
-gravel 6,360, gap 150 < 5% (310) and < the pending cost (gravel refresh 1,200; tar and chip spot repairs 360):
-close. Paved default: concrete 8,010 vs asphalt 9,450: not close. (Displayed: 6,200 / 6,350 / 8,000 / 9,450.)
+winner's total (CLOSE_CALL_SHARE), OR when the gap is below the planning-value (pending) cost inside either of
+the two totals (a planning value alone could flip the order) AND at most 15% of the winner's total
+(CLOSE_CALL_PENDING_MAX_SHARE; QA round 2 re-check M2: without it, a pending gravel refresh made leads of
+20–48% "nearly tied"). Pending cost = jobs whose cost or interval is pending, rebuilds with a pending climate
+life or price (gravel refresh), and hired regrades where the pending ceiling binds. Then ui.result.close,
+ui.verdict.close, widget.teaserClose (and the paved variants) replace the normal templates.
+Default: tar and chip 6,210 vs gravel 6,360, gap 150 < 5% (310): close. Paved default: concrete 8,010 vs
+asphalt 9,450: not close. (Displayed: 6,200 / 6,350 / 8,000 / 9,450.)
+Verdict matrix (126 cases): 24 close (overall), 8 close (paved). Default size, close: freeze-thaw 20 y DIY
+(2.4%), freeze-thaw 30 y DIY and pro (tar and chip vs plain concrete, 8.1%); paved close: hot 10 y DIY and pro
+(asphalt vs concrete, 13.5%). Hot and mild 30 y (tar and chip vs gravel, 48%) are not close.
+The rule is not shown on /methodology (the driveway rows list inputs only).
 
 QA round 2 engine rules: no tar-and-chip spot repair in a re-chip year and no asphalt sealcoat or crack fill
-in an overlay year (EventSpec.skipWith); priced area capped at DRIVE_MAX_AREA_SQFT = 50,000 (URL sides whose
-area exceeds it fall back to the defaults).
+in an overlay year (EventSpec.skipWith); priced area capped at DRIVE_MAX_AREA_SQFT = 50,000. Over-cap sides
+are kept as typed (inputs and URL), the engine prices the capped area, so a reload reproduces the result.
 
 ## Display rules
 - Upkeep table: interval per climate (freeze-thaw / hot / mild columns; a dash where the job does not exist),
