@@ -1,0 +1,8 @@
+{
+  // Redirect-only worker for www.pourcanvas.com. Deploy: npx wrangler@4 deploy -c worker/www/wrangler.jsonc
+  "name": "pourcanvas-www",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "www.pourcanvas.com", "custom_domain": true }]
+}

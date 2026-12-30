@@ -33,3 +33,6 @@ image-gen/__pycache__/
 image-gen/generated_images/
 image-gen/chatgpt/payload.js
 __pycache__/
+
+# wrangler local state
+.wrangler/
