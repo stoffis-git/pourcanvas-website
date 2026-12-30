@@ -474,7 +474,7 @@ export function buildDrivewayTool(copy: DrivewayCopy): ToolConfig {
     metaDescription: fs(copy.metaDescription),
     intro: fs(copy.intro),
     datePublished: "2026-12-29",
-    lastUpdated: "2026-12-29",
+    lastUpdated: "2026-12-30",
     driveDefaults: {},
     copyPlaceholder: placeholder,
     tips: copy.tips.map(fs),
@@ -770,7 +770,7 @@ export function drivewayMethodology(copy: DrivewayCopy = drivewayCopy): { title:
       copy,
     ),
     gravelRegradeYears: climateVal(copy, GRAVEL_REGRADE_YEARS, yrs),
-    // Interval (sourced) plus the refresh price, flagged as a planning value (install price as proxy).
+    // Interval (sourced) plus the refresh price (sourced).
     gravelRefreshYears: (() => {
       const years = climateVal(copy, DRIVE_LIFE.gravel, yrs);
       const cost = rangeVal(copy, GRAVEL_REFRESH_PER_SQFT, "$", " / sq ft");

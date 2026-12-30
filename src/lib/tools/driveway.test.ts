@@ -32,6 +32,7 @@ import {
   DRIVE_LIFE,
   EXPOSED_SEAL_YEARS,
   GRAVEL_REFRESH_PER_SQFT,
+  UNIT_REMOVAL_PER_SQFT,
   GRAVEL_REGRADE,
   GRAVEL_REGRADE_YEARS,
   GRAVEL_TOPUP_PER_SQFT,
@@ -374,19 +375,22 @@ describe("crossing", () => {
 });
 
 describe("QA round 2", () => {
-  it("marks the gravel refresh price as a planning value (install price as proxy), so it counts in pendingCost", () => {
-    expect(GRAVEL_REFRESH_PER_SQFT.status).toBe("pending");
-    expect([GRAVEL_REFRESH_PER_SQFT.low, GRAVEL_REFRESH_PER_SQFT.typical, GRAVEL_REFRESH_PER_SQFT.high]).toEqual([DRIVE_INSTALLED.gravel.low, DRIVE_INSTALLED.gravel.typical, DRIVE_INSTALLED.gravel.high]);
+  it("prices the gravel refresh and paver removal from DOT bids, so the refresh does not count in pendingCost", () => {
+    for (const r of [GRAVEL_REFRESH_PER_SQFT, UNIT_REMOVAL_PER_SQFT]) {
+      expect(r.status).toBe("verified");
+      expect(r.sources.length).toBeGreaterThan(1);
+    }
+    expect([GRAVEL_REFRESH_PER_SQFT.low, GRAVEL_REFRESH_PER_SQFT.typical, GRAVEL_REFRESH_PER_SQFT.high]).toEqual([1, 2, 3]);
+    expect([UNIT_REMOVAL_PER_SQFT.low, UNIT_REMOVAL_PER_SQFT.typical, UNIT_REMOVAL_PER_SQFT.high]).toEqual([2, 4, 6]);
     const spec = materialSpecs("freeze-thaw").find((s) => s.id === "gravel")!;
     const refresh = schedule(spec, 600, 1).filter((d) => d.key === "replace");
     expect(refresh.length).toBeGreaterThan(0);
     for (const d of refresh) {
-      expect(d.pending).toBe(true);
-      expect(d.cost.typical).toBe(DRIVE_INSTALLED.gravel.typical * 600);
+      expect(d.pending).toBe(false);
+      expect(d.cost.typical).toBe(GRAVEL_REFRESH_PER_SQFT.typical * 600);
     }
     const g = run({ years: 30 }).byId.gravel;
-    const refreshCost = g.events.find((e) => e.key === "replace")!.total.typical;
-    expect(g.pendingCost).toBeGreaterThanOrEqual(refreshCost);
+    expect(g.pendingCost).toBe(0);
   });
 
   it("skips a tar-and-chip spot repair in a re-chip year and asphalt crack filling and sealcoat in an overlay year", () => {

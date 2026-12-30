@@ -50,6 +50,9 @@ const S = {
   dropcurbRemoval: { label: "Dropcurb: driveway removal cost (cites Angi, Forbes)", url: "https://dropcurb.com/blog/driveway-removal-cost", date: "2026-04-04" },
   hdMillings: { label: "House Digest: gravel vs asphalt millings", url: "https://www.housedigest.com/1873480/gravel-vs-asphalt-millings-which-best-material-driveway-pros-cons", date: "2025-06-03" },
   muthler: { label: "Muthler Landscaping: driveway paving guide (PA contractor, cites ICPI)", url: "https://muthlerlandscaping.com/guides/driveway-paving/", date: "2026" },
+  mdotBids: { label: "Michigan DOT: bid tabulations 2023–2026", url: "https://mdotjboss.state.mi.us/BidLetting/BidLettingHome.htm", date: "2026-10-12" },
+  idotBids: { label: "Illinois DOT: pay item reports 2023–2026", url: "https://webapps1.dot.illinois.gov/WCTB/LbHome", date: "2026-10-12" },
+  mndotBids: { label: "Minnesota DOT: bid abstracts 2023–2026", url: "https://www.dot.state.mn.us/bidlet/", date: "2026-10-12" },
 } satisfies Record<string, Source>;
 
 export const DRIVEWAY_SOURCES: Source[] = Object.values(S);
@@ -110,13 +113,12 @@ export const DRIVE_INSTALLED: Record<"gravel" | "tar-and-chip" | "asphalt" | "pe
 
 /**
  * Cost of one full gravel refresh (new surface stone every DRIVE_LIFE.gravel years), per sq ft, national.
- * The sources back only the refresh interval, not its price: the install price is used as a proxy, so the
- * value is a planning value (status pending) and enters the close-call rule (MaterialResult.pendingCost).
+ * Read as a new 4–6 in aggregate surface course, priced from state DOT bids (see the note).
  */
 export const GRAVEL_REFRESH_PER_SQFT: SourcedRange = {
-  low: DRIVE_INSTALLED.gravel.low, typical: DRIVE_INSTALLED.gravel.typical, high: DRIVE_INSTALLED.gravel.high, status: "pending",
-  sources: [],
-  note: "Planning value: no source prices a full gravel refresh. The install price ($1–3 per sq ft) is used as a proxy; the interval (DRIVE_LIFE.gravel) is sourced.",
+  low: 1, typical: 2, high: 3, status: "verified",
+  sources: [S.mdotBids, S.idotBids],
+  note: "Aggregate surface course bids, Michigan and Illinois DOT, lettings 2023–2026, contract medians per sq ft (converted from sq yd): 4 in, 9 contracts, quartiles $1.29–2.46, median $1.70; 6 in, 78 contracts, $1.78–4.00, median $2.33. Typical $2 sits between the two medians. Public-works prices, not adjusted; SlabCalc's residential factors for these states (0.66–0.69) would put the medians at about $1.10–1.60, still inside $1–3.",
 };
 
 /** Published lifespan range per surface, years (shown as the range; the model uses DRIVE_LIFE). */
@@ -353,11 +355,11 @@ export const PERMEABLE_CLEAN_YEARS: Record<DriveClimate, SourcedValue> = {
   hot: v(1, "verified", [S.belgardPicp, S.stormwaterPicp], "Annual."),
   mild: v(1, "verified", [S.belgardPicp, S.stormwaterPicp], "Annual."),
 };
-/** Lifting out grid or paver units at replacement; concrete removal used as a proxy. */
+/** Lifting out grid or paver units at replacement, from state DOT brick-paver removal bids. */
 export const UNIT_REMOVAL_PER_SQFT: SourcedRange = {
-  low: 2, typical: 4, high: 6, status: "pending",
-  sources: [S.dcgRemoval, S.dropcurbRemoval],
-  note: "Proxy: concrete driveway removal (DrivewayCostGuide $3–8, Dropcurb $2–7). No source prices lifting out pavers or grids.",
+  low: 2, typical: 4, high: 6, status: "verified",
+  sources: [S.mdotBids, S.idotBids, S.mndotBids],
+  note: "Paver removal bids, Michigan, Illinois and Minnesota DOT, lettings 2023–2026, 40 contracts of 300–5,000 sq ft, contract medians: quartiles $2.81–7.37, median $5.00 per sq ft. SlabCalc's public-to-residential factors for Chicago, Detroit and Minneapolis (0.66–0.69) put the median at $3.30–3.45, so typical $4 sits between the adjusted and raw medians. The bids are for pavers; grids use the same figure.",
 };
 
 /* ---------- Cost factors and build specs (tables only, not in the totals) ---------- */
