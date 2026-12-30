@@ -1,6 +1,6 @@
 {
   // pourcanvas.com on Cloudflare Workers Static Assets (moved off Vercel 2026-12-30).
-  // Build first (npm run build), then: npx wrangler@4 deploy
+  // Deploy with: npm run deploy (see CLAUDE.md). Pushing to git does not deploy.
   // Secrets (set once): AIRTABLE_INSPIRE_BASE_ID, AIRTABLE_INSPIRE_TABLE_ID, AIRTABLE_PAT,
   // RESEND_API_KEY, OUTRANK_WEBHOOK_TOKEN, OUTRANK_GITHUB_TOKEN via `wrangler secret put`.
   "$schema": "node_modules/wrangler/config-schema.json",

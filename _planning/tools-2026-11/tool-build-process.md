@@ -40,3 +40,7 @@ Commit on the worktree branch (no push), with a message in the repo style. Repor
 - Add ≥3 contextual links from indexed pages (`_data/gsc/<latest>/api/url_inspection.csv`) to the new tool, plus the hub. FROZEN pages get additive links only.
 - Put the new URL at the top of `_data/gsc/indexing/priority.txt`.
 - Re-check GSC 2–4 weeks later.
+
+## Publishing (since 2026-12-30)
+
+Pushing to `main` no longer deploys (the site moved from Vercel to Cloudflare Workers). After merge and push, the main session runs `npm run deploy` from a checkout at `origin/main` and waits for `LIVE:`. Only then do live QA or request indexing.
